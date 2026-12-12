@@ -6,7 +6,7 @@ Este archivo explica el proyecto a Claude Code. Léelo completo antes de escribi
 
 - **Evento:** Hackathon GovTech 2026 (Bogotá, 12–13 de diciembre), reto de Justicia propuesto por **MinJusticia**.
 - **Plazo:** 24 horas. La entrega cierra el **domingo 13 de diciembre a las 09:50**. Se entrega un repositorio público y un video de pitch de máximo 3 minutos.
-- **Equipo:** 3 abogados y **1 solo desarrollador**. El tiempo de desarrollo es el recurso más escaso: prioriza siempre lo simple y funcional sobre lo elegante, y respeta el orden de prioridades de la sección 14.
+- **Equipo:** 3 abogados y **1 solo desarrollador**. El tiempo de desarrollo es el recurso más escaso: prioriza siempre lo simple y funcional sobre lo elegante, y respeta el orden de prioridades de la sección 15.
 - **Regla del evento:** solo cuenta lo construido durante el evento. Todo el código se escribe ahora.
 
 ## 2. El reto
@@ -86,12 +86,16 @@ Categorías especiales:
 - `no_se`: no encaja o es ambiguo → remitir a una persona.
 - `riesgo`: violencia, amenazas o peligro → contactos de emergencia primero (paso 4).
 
-Ampliaciones solo si los abogados las completan y verifican: `laboral`, `consumo`, `servicios_publicos`, `familia_otros`.
+Ampliaciones solo si los abogados las completan y verifican, en este orden:
+
+1. `danos`: daños causados por un hecho puntual, sin contrato de por medio (choques y accidentes de tránsito, algo que otra persona rompió o dañó). Subcategorías sugeridas: `accidente_transito`, `danos_a_bienes`. Regla para no cruzarse con `convivencia`: si el daño es parte de un problema de convivencia entre vecinos, va en `convivencia`; si es un hecho puntual, va en `danos`.
+2. `laboral`, `consumo`, `servicios_publicos`, `familia_otros`.
 
 Reglas:
 - La lista real de categorías y subcategorías se lee de `rutas.json`; no se escribe en el código.
 - El intérprete recibe, por categoría, su descripción y 2–3 relatos de ejemplo (columna `ejemplos` de la tabla).
 - Las variantes de un mismo conflicto se modelan con `condiciones`, no con categorías nuevas.
+- **Tipo de responsabilidad:** cada fila tiene la columna `tipo_responsabilidad` (`contractual`, `extracontractual` o `no_aplica`), que llenan los abogados. **El LLM nunca la elige ni la infiere**: se copia de la fila elegida, igual que la subcategoría. No es un nivel de clasificación (la persona no habla en esos términos y no decide la autoridad); sirve para que los abogados revisen la tabla y para el panel para entidades.
 
 ## 7. Consentimiento y privacidad
 
@@ -131,6 +135,7 @@ En web: pantalla inicial con los avisos y un botón "Empezar"; usar `st.session_
 - Máximo 5 intentos fallidos de login; luego bloqueo de 15 minutos. Cada acceso al panel se registra (usuario, fecha y hora, región consultada).
 - Contenido del panel:
   - conflictos más frecuentes por municipio, categoría y subcategoría;
+  - distribución por tipo de responsabilidad (contractual / extracontractual / no aplica);
   - tendencia en el tiempo;
   - porcentaje de casos remitidos y su motivo (dónde la oferta de justicia no es clara);
   - número de consultas que aceptaron estadísticas (transparencia);
@@ -195,6 +200,7 @@ Los abogados trabajan en una hoja compartida; un script (`scripts/hoja_a_json.py
 | `id` | Nombre corto, sin espacios |
 | `categoria` | De la lista cerrada |
 | `subcategoria` | Valor fijo definido por los abogados (p. ej. `deposito_no_devuelto`) |
+| `tipo_responsabilidad` | `contractual`, `extracontractual` o `no_aplica`; la definen los abogados, nunca el LLM |
 | `descripcion_corta` | El caso en una frase sencilla |
 | `ejemplos` | 2–3 relatos de ejemplo, separados por `;` |
 | `condiciones` | `clave=valor`, separadas por `;` (p. ej. `hay_menores=si`) |
@@ -219,6 +225,7 @@ Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia
 
 ```
 registros_anonimos   fecha (día), municipio (DIVIPOLA), departamento, categoria, subcategoria,
+                     tipo_responsabilidad (copiado de la fila; null si no hubo ruta),
                      ruta_id, remitido, motivo_remision, riesgo, canal (web/whatsapp), simulado
                      -- sin teléfono, sin id de usuario, sin relato
 
