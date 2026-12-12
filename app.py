@@ -1,7 +1,7 @@
 """Orientación (web): cuenta tu problema y te decimos a qué puerta tocar."""
 import streamlit as st
 
-from core import flujo, rutas, ubicacion
+from core import db, divipola, flujo, registro, rutas, ubicacion
 
 MAX_CARACTERES = 2000
 MENSAJES_REMISION = {
@@ -18,8 +18,14 @@ def volver_a_empezar() -> None:
     st.session_state.pop("resultado", None)
 
 
+def guardar_resultado(r: flujo.Resultado) -> None:
+    st.session_state.resultado = r
+    if st.session_state.get("acepto_estadisticas"):
+        registro.guardar(r, "web", st.session_state.get("municipio_elegido"))
+
+
 def responder(valor: str) -> None:
-    st.session_state.resultado = flujo.responder(st.session_state.resultado, valor)
+    guardar_resultado(flujo.responder(st.session_state.resultado, valor))
 
 
 def mostrar_consentimiento() -> None:
@@ -27,8 +33,22 @@ def mostrar_consentimiento() -> None:
     with st.container(border=True):
         st.markdown("**Antes de empezar**")
         st.write(rutas.cargar("textos_legales")["aviso_uso"])
+    estadisticas, municipio = False, None
+    if db.disponible():
+        estadisticas = st.checkbox(rutas.cargar("textos_legales")["estadisticas"])
+        if estadisticas:
+            nombres = divipola.municipios()
+            municipio = st.selectbox(
+                "¿En qué municipio estás? (opcional)",
+                sorted(nombres, key=nombres.get),
+                index=None,
+                format_func=lambda m: f"{nombres[m]} ({divipola.departamentos()[m[:2]]})",
+                placeholder="Elige tu municipio",
+            )
     if st.button("Acepto y quiero empezar", type="primary", width="stretch"):
         st.session_state.acepto_aviso = True
+        st.session_state.acepto_estadisticas = estadisticas
+        st.session_state.municipio_elegido = municipio
         st.rerun()
 
 
@@ -47,7 +67,7 @@ def mostrar_formulario() -> None:
         st.warning("Cuéntanos un poco más para poder orientarte.")
         return
     with st.spinner("Buscando a qué puerta tocar…"):
-        st.session_state.resultado = flujo.iniciar(relato)
+        guardar_resultado(flujo.iniciar(relato))
     st.rerun()
 
 
@@ -79,6 +99,9 @@ def mostrar_pregunta(r: flujo.Resultado) -> None:
 
 def pedir_municipio(r: flujo.Resultado) -> str:
     conocido = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
+    elegido = st.session_state.get("municipio_elegido")
+    if conocido in ("", rutas.DESCONOCIDO) and elegido:
+        conocido = divipola.municipios()[elegido]
     return st.text_input(
         "¿En qué municipio estás? (opcional)",
         value="" if conocido == rutas.DESCONOCIDO else conocido,
@@ -144,23 +167,32 @@ def mostrar_remision(r: flujo.Resultado) -> None:
             )
 
 
-st.title("¿A qué puerta toco?")
-if rutas.hay_datos_de_prueba():
-    st.warning("Versión en construcción: usa datos de PRUEBA. No la uses para un caso real.")
+def orientacion() -> None:
+    st.title("¿A qué puerta toco?")
+    if rutas.hay_datos_de_prueba():
+        st.warning("Versión en construcción: usa datos de PRUEBA. No la uses para un caso real.")
 
-if not st.session_state.get("acepto_aviso"):
-    mostrar_consentimiento()
-    st.stop()
+    if not st.session_state.get("acepto_aviso"):
+        mostrar_consentimiento()
+        return
 
-resultado = st.session_state.get("resultado")
-if resultado is None:
-    mostrar_formulario()
-else:
-    if resultado.riesgo:
-        mostrar_emergencia()
-    {"pregunta": mostrar_pregunta, "ruta": mostrar_ruta, "remision": mostrar_remision}[
-        resultado.tipo
-    ](resultado)
-    st.button("Volver a empezar", on_click=volver_a_empezar, width="stretch")
+    resultado = st.session_state.get("resultado")
+    if resultado is None:
+        mostrar_formulario()
+    else:
+        if resultado.riesgo:
+            mostrar_emergencia()
+        {"pregunta": mostrar_pregunta, "ruta": mostrar_ruta, "remision": mostrar_remision}[
+            resultado.tipo
+        ](resultado)
+        st.button("Volver a empezar", on_click=volver_a_empezar, width="stretch")
 
-st.caption("Esto es orientación, no asesoría jurídica.")
+    st.caption("Esto es orientación, no asesoría jurídica.")
+
+
+st.navigation(
+    [
+        st.Page(orientacion, title="Orientación", icon="🚪", default=True),
+        st.Page("paginas/panel_entidades.py", title="Panel para entidades", icon="📊"),
+    ]
+).run()

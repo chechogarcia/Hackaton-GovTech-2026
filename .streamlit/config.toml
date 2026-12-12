@@ -1,3 +1,7 @@
+# Los errores van a los logs; la persona no ve detalles técnicos.
+[client]
+showErrorDetails = "none"
+
 [browser]
 gatherUsageStats = false
 

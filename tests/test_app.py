@@ -2,7 +2,7 @@
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from core import llm
+from core import db, llm, registro
 
 EXPLICACION = {"por_que": "Motivo.", "antes": "Previo.", "siguiente_paso": "Paso."}
 
@@ -42,3 +42,22 @@ def test_recorrido_completo(pagina):
     assert "PRUEBA Autoridad C" in textos(pagina) and "Motivo." in textos(pagina)
     next(b for b in pagina.button if b.label == "Volver a empezar").click().run()
     assert pagina.text_area and not pagina.error
+
+
+@pytest.mark.parametrize("acepta", [True, False])
+def test_solo_registra_si_acepta_estadisticas(pagina, monkeypatch, acepta):
+    guardados = []
+    monkeypatch.setattr(db, "disponible", lambda: True)
+    monkeypatch.setattr(registro, "guardar", lambda *datos: guardados.append(datos))
+    pagina.run()
+    assert pagina.checkbox[0].value is False  # desmarcado por defecto
+    if acepta:
+        pagina.checkbox[0].check().run()
+        pagina.selectbox[0].select("25754").run()
+    pagina.button[0].click().run()
+    pagina.text_area[0].input("El papá del niño no paga la cuota")
+    pagina.button[0].click().run()
+    next(b for b in pagina.button if b.label == "Sí").click().run()
+    assert not pagina.exception
+    finales = [registro.a_fila(*d) for d in guardados if d[0].tipo != "pregunta"]
+    assert [f["municipio"] for f in finales] == (["25754"] if acepta else [])
