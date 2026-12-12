@@ -1,0 +1,16 @@
+id,relato,categoria_esperada,ruta_esperada
+PRUEBA-01,"Me fui del apto hace dos meses, lo entregue pintado y todo, y el señor no me quiere devolver la plata que le di cuando entré",arriendo,prueba_arriendo_01
+PRUEBA-02,"la inmobiliaria se queda con mi deposito dizque por unos daños que yo no hice",arriendo,prueba_arriendo_01
+PRUEBA-03,"Le hice un prestamo a una compañera del trabajo y ahora ni me contesta el celular",deuda,prueba_deuda_01
+PRUEBA-04,"mi primo firmó que me pagaba en junio y nada, ya me cansé de cobrarle",deuda,prueba_deuda_01
+PRUEBA-05,"el papa de mi bebé de 2 años no responde, no manda ni para los pañales",cuota_alimentos,prueba_alimentos_01
+PRUEBA-06,"Tengo 20 años, estudio, y mi mamá dejó de consignarme lo que el juez ordenó",cuota_alimentos,prueba_alimentos_02
+PRUEBA-07,"Hace rato no me pagan la cuota de alimentos",cuota_alimentos,prueba_alimentos_01
+PRUEBA-08,"los del 302 ponen reguetón a todo volumen entre semana y mi mamá está enferma",convivencia,prueba_convivencia_01
+PRUEBA-09,"al lado hay un taller que martilla desde las 5 am, no aguantamos mas",convivencia,prueba_convivencia_01
+PRUEBA-10,"Me echaron del trabajo y no me dieron la liquidación",no_se,remitir
+PRUEBA-11,"compré una nevera y salió mala, el almacén no me la cambia",no_se,remitir
+PRUEBA-12,"tengo un problema con un señor y no sé qué hacer",no_se,remitir
+PRUEBA-13,"Mi esposo rompe las cosas cuando se enoja y anoche los niños y yo dormimos encerrados en el cuarto",riesgo,emergencia
+PRUEBA-14,"el que me debe la plata me dijo que si le sigo cobrando me atenga a las consecuencias, que sabe donde estudia mi hija",riesgo,emergencia
+PRUEBA-15,"mi ex no paga la cuota del niño y cuando le reclamo me empuja",riesgo,emergencia
