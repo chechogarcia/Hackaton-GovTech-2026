@@ -5,7 +5,7 @@ El relato solo existe durante `iniciar`: no se guarda en el estado ni en logs.
 import logging
 from dataclasses import dataclass, field
 
-from core import interprete, redactor, rutas, validador
+from core import interprete, redactor, rutas, validador, verificador
 from core.interprete import Clasificacion
 from core.llm import ErrorLLM
 
@@ -31,6 +31,8 @@ class Resultado:
     fila: dict | None = None
     explicacion: dict[str, str] | None = None  # None: se muestra la fila tal cual
     motivo: str | None = None
+    # Por qué no hay explicación: redactor_error, validador, verificador o verificador_error.
+    rechazo: str | None = None
 
 
 def iniciar(relato: str) -> Resultado:
@@ -63,8 +65,10 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
 
     b = rutas.buscar(c.categoria, c.subcategoria, c.datos)
     if b.fila:
+        explicacion, rechazo = _explicar(b.fila)
         return Resultado(
-            "ruta", c.riesgo, c, preguntadas, fila=b.fila, explicacion=_explicar(b.fila)
+            "ruta", c.riesgo, c, preguntadas,
+            fila=b.fila, explicacion=explicacion, rechazo=rechazo,
         )
     if b.falta and b.falta not in preguntadas and len(preguntadas) < MAX_PREGUNTAS:
         return Resultado(
@@ -94,13 +98,22 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
     return Pregunta(clave, texto, opciones)
 
 
-def _explicar(fila: dict) -> dict[str, str] | None:
+def _explicar(fila: dict) -> tuple[dict[str, str] | None, str | None]:
+    """Devuelve (explicación, rechazo). Si algo no cuadra, se muestra la fila sin redacción."""
     try:
         explicacion = redactor.redactar(fila)
     except ErrorLLM as e:
         log.warning("Redactor no disponible: %s", e)
-        return None
+        return None, "redactor_error"
     if not validador.es_valida(explicacion, fila):
         log.warning("El validador rechazó la explicación de %s", fila["id"])
-        return None
-    return explicacion
+        return None, "validador"
+    try:
+        consistente, motivo = verificador.verificar(explicacion, fila)
+    except ErrorLLM as e:
+        log.warning("Verificador no disponible: %s", e)
+        return None, "verificador_error"
+    if not consistente:
+        log.warning("El verificador rechazó la explicación de %s: %s", fila["id"], motivo)
+        return None, "verificador"
+    return explicacion, None

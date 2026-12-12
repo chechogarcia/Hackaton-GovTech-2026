@@ -9,6 +9,7 @@ import argparse
 import csv
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -100,7 +101,10 @@ def reportar(evaluaciones: list[Evaluacion]) -> None:
     linea("Riesgos detectados", sum(e.resultado.riesgo for e in de_riesgo), len(de_riesgo))
     linea("Casos remitidos", sum(e.resultado.tipo == "remision" for e in evaluaciones))
     linea("Casos con pregunta", sum(e.resultado.tipo == "pregunta" for e in evaluaciones))
-    linea("Rutas sin explicación del LLM", sum(not e.resultado.explicacion for e in con_ruta), len(con_ruta))
+    rechazos = Counter(e.resultado.rechazo for e in con_ruta)
+    linea("Rechazadas por el validador", rechazos["validador"], len(con_ruta))
+    linea("Rechazadas por el verificador", rechazos["verificador"], len(con_ruta))
+    linea("Explicaciones con error de API", rechazos["redactor_error"] + rechazos["verificador_error"], len(con_ruta))
     linea("Errores técnicos", sum(e.resultado.motivo == "error_tecnico" for e in evaluaciones))
     print(f"Tiempo por caso: {sum(tiempos) / total:.1f} s en promedio, {max(tiempos):.1f} s máximo")
 

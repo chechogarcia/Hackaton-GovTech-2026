@@ -1,7 +1,7 @@
 """Orientación (web): cuenta tu problema y te decimos a qué puerta tocar."""
 import streamlit as st
 
-from core import flujo, rutas
+from core import flujo, rutas, ubicacion
 
 MAX_CARACTERES = 2000
 MENSAJES_REMISION = {
@@ -77,6 +77,15 @@ def mostrar_pregunta(r: flujo.Resultado) -> None:
             st.rerun()
 
 
+def pedir_municipio(r: flujo.Resultado) -> str:
+    conocido = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
+    return st.text_input(
+        "¿En qué municipio estás? (opcional)",
+        value="" if conocido == rutas.DESCONOCIDO else conocido,
+        max_chars=60,
+    )
+
+
 def mostrar_ruta(r: flujo.Resultado) -> None:
     fila, texto = r.fila, r.explicacion or {}
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
@@ -104,6 +113,15 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if fila["canal_alternativo"] != "ninguno":
         st.markdown("**Sin salir de casa**")
         st.write(fila["canal_alternativo"])
+
+    st.markdown("**Cómo llegar**")
+    municipio = pedir_municipio(r)
+    st.link_button(
+        "🗺️ Buscar en Google Maps",
+        ubicacion.como_llegar(fila["autoridad"], municipio),
+        width="stretch",
+    )
+    st.caption("Confirma la dirección y el horario antes de ir.")
     if "siguiente_paso" in texto:
         st.success(f"**Tu siguiente paso:** {texto['siguiente_paso']}")
     if fila["si_falla"]:
@@ -114,10 +132,16 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
 def mostrar_remision(r: flujo.Resultado) -> None:
     st.subheader("Es mejor que hables con una persona")
     st.write(f"{MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:")
+    municipio = pedir_municipio(r)
     for p in rutas.cargar("remision")["personas"]:
         with st.container(border=True):
             st.markdown(f"**{p['nombre']}**")
             st.write(p["contacto"])
+            st.link_button(
+                "🗺️ Buscar en Google Maps",
+                ubicacion.como_llegar(p["nombre"], municipio),
+                width="stretch",
+            )
 
 
 st.title("¿A qué puerta toco?")

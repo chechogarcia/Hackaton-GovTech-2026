@@ -44,8 +44,11 @@ ESQUEMA = {
 }
 
 
+def ficha(fila: dict) -> str:
+    return json.dumps({c: fila[c] for c in CAMPOS}, ensure_ascii=False, indent=2)
+
+
 def redactar(fila: dict) -> dict[str, str]:
-    ficha = json.dumps({c: fila[c] for c in CAMPOS}, ensure_ascii=False, indent=2)
     return llm.pedir_json(
-        llm.modelo_redactor(), SISTEMA, f"<ficha>\n{ficha}\n</ficha>", ESQUEMA
+        llm.modelo_redactor(), SISTEMA, f"<ficha>\n{ficha(fila)}\n</ficha>", ESQUEMA
     )

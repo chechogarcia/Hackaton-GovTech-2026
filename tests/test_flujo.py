@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from core import flujo, interprete, llm, rutas, validador
+from core import flujo, interprete, llm, rutas, ubicacion, validador
 
 
 def fila(id, categoria, subcategoria, condiciones=None, letra="A"):
@@ -32,7 +32,8 @@ def simular(monkeypatch):
     original = rutas.cargar
     monkeypatch.setattr(rutas, "cargar", lambda n: TABLA if n == "rutas" else original(n))
 
-    def _simular(categoria="arriendo", subcategoria="deposito", explicacion=BUENA, **extra):
+    def _simular(categoria="arriendo", subcategoria="deposito", explicacion=BUENA,
+                 verificacion=(True, "ninguna"), **extra):
         datos = {"hay_menores": extra.pop("hay_menores", "desconocido")}
         clasificacion = {
             "categoria": categoria, "subcategoria": subcategoria, "confianza": "alta",
@@ -40,7 +41,13 @@ def simular(monkeypatch):
         }
 
         def pedir_json(modelo, sistema, mensaje, esquema):
-            r = clasificacion if "categoria" in esquema["properties"] else explicacion
+            if "consistente" in esquema["properties"]:
+                assert "RELATO" not in mensaje
+                r = verificacion
+                if not isinstance(r, Exception):
+                    return dict(zip(("consistente", "motivo"), r))
+            else:
+                r = clasificacion if "categoria" in esquema["properties"] else explicacion
             if isinstance(r, Exception):
                 raise r
             return r
@@ -124,14 +131,25 @@ def test_alerta_exige_palabras_completas():
     assert not interprete.hay_alerta("el perro come pegado a mi puerta")
 
 
-@pytest.mark.parametrize("explicacion", [
-    llm.ErrorLLM("x"),
-    {**BUENA, "por_que": "Lo dice la Ley 820 de 2003."},
+@pytest.mark.parametrize("cambio,rechazo", [
+    ({"explicacion": llm.ErrorLLM("x")}, "redactor_error"),
+    ({"explicacion": {**BUENA, "por_que": "Lo dice la Ley 820 de 2003."}}, "validador"),
+    ({"verificacion": (False, "inventa un plazo")}, "verificador"),
+    ({"verificacion": llm.ErrorLLM("x")}, "verificador_error"),
 ])
-def test_explicacion_mala_muestra_la_fila(simular, explicacion):
-    simular(explicacion=explicacion)
-    r = flujo.iniciar("no me devuelven el depósito")
-    assert (r.tipo, r.fila["id"], r.explicacion) == ("ruta", "a1", None)
+def test_explicacion_mala_muestra_la_fila(simular, cambio, rechazo):
+    simular(**cambio)
+    r = flujo.iniciar("RELATO no me devuelven el depósito")
+    assert (r.tipo, r.fila["id"], r.explicacion, r.rechazo) == ("ruta", "a1", None, rechazo)
+
+
+def test_como_llegar():
+    assert ubicacion.como_llegar("Casa & Justicia", "Bogotá").endswith(
+        "search/?api=1&query=Casa%20%26%20Justicia%2C%20Bogot%C3%A1%2C%20Colombia")
+    assert "desconocido" not in ubicacion.como_llegar("Casa", "desconocido")
+    con_direccion = ubicacion.como_llegar("Casa", "Cali", "Calle 5 # 10-20")
+    assert "dir/?api=1&destination=Calle%205%20%23%2010-20%2C%20Cali" in con_direccion
+    assert con_direccion.endswith("&travelmode=transit")
 
 
 @pytest.mark.parametrize("texto,valida", [

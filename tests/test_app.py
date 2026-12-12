@@ -10,6 +10,8 @@ EXPLICACION = {"por_que": "Motivo.", "antes": "Previo.", "siguiente_paso": "Paso
 @pytest.fixture
 def pagina(monkeypatch):
     def pedir_json(modelo, sistema, mensaje, esquema):
+        if "consistente" in esquema["properties"]:
+            return {"consistente": True, "motivo": "ninguna"}
         if "categoria" not in esquema["properties"]:
             return EXPLICACION
         return {
