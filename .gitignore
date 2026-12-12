@@ -1,0 +1,11 @@
+# Secretos: nunca al repositorio (es público)
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/

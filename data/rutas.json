@@ -1,0 +1,121 @@
+[
+  {
+    "id": "prueba_arriendo_01",
+    "categoria": "arriendo",
+    "subcategoria": "deposito_no_devuelto",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "No me devuelven el depósito del arriendo",
+    "ejemplos": [
+      "Entregué el apartamento y el dueño no me devuelve el depósito",
+      "La señora de la casa se quedó con la plata que le di de garantía"
+    ],
+    "condiciones": {},
+    "autoridad": "PRUEBA Autoridad A",
+    "requisito_previo": "PRUEBA Requisito A",
+    "norma": "PRUEBA Ley 0001 de 1900, art. 1",
+    "texto_norma": "PRUEBA Texto de la norma A",
+    "si_falla": "PRUEBA Alternativa A",
+    "llevar": [
+      "PRUEBA Documento A1",
+      "PRUEBA Documento A2"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "PRUEBA"
+  },
+  {
+    "id": "prueba_deuda_01",
+    "categoria": "deuda",
+    "subcategoria": "prestamo_personal",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Presté plata y no me la pagan",
+    "ejemplos": [
+      "Le presté plata a un amigo y no me paga",
+      "Mi cuñado me debe dos millones hace un año"
+    ],
+    "condiciones": {},
+    "autoridad": "PRUEBA Autoridad B",
+    "requisito_previo": "PRUEBA Requisito B",
+    "norma": "PRUEBA Ley 0002 de 1900, art. 2",
+    "texto_norma": "PRUEBA Texto de la norma B",
+    "si_falla": "PRUEBA Alternativa B",
+    "llevar": [
+      "PRUEBA Documento B1",
+      "PRUEBA Documento B2"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "PRUEBA"
+  },
+  {
+    "id": "prueba_alimentos_01",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "incumplimiento",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "No pagan la cuota de alimentos de un menor de edad",
+    "ejemplos": [
+      "El papá de mi hijo no me da plata para el niño desde hace 6 meses",
+      "Llevo meses sin recibir la cuota de mi niña"
+    ],
+    "condiciones": {
+      "hay_menores": "si"
+    },
+    "autoridad": "PRUEBA Autoridad C",
+    "requisito_previo": "PRUEBA Requisito C",
+    "norma": "PRUEBA Ley 0003 de 1900, art. 3",
+    "texto_norma": "PRUEBA Texto de la norma C",
+    "si_falla": "PRUEBA Alternativa C",
+    "llevar": [
+      "PRUEBA Documento C1",
+      "PRUEBA Documento C2"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "PRUEBA"
+  },
+  {
+    "id": "prueba_alimentos_02",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "incumplimiento",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "No pagan la cuota de alimentos de una persona mayor de edad",
+    "ejemplos": [
+      "Estoy en la universidad y mi papá dejó de pasarme la cuota",
+      "Mi hijo no me ayuda y yo ya estoy viejo y no puedo trabajar"
+    ],
+    "condiciones": {
+      "hay_menores": "no"
+    },
+    "autoridad": "PRUEBA Autoridad D",
+    "requisito_previo": "PRUEBA Requisito D",
+    "norma": "PRUEBA Ley 0004 de 1900, art. 4",
+    "texto_norma": "PRUEBA Texto de la norma D",
+    "si_falla": "PRUEBA Alternativa D",
+    "llevar": [
+      "PRUEBA Documento D1",
+      "PRUEBA Documento D2"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "PRUEBA"
+  },
+  {
+    "id": "prueba_convivencia_01",
+    "categoria": "convivencia",
+    "subcategoria": "ruido",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Un vecino hace mucho ruido",
+    "ejemplos": [
+      "Mi vecino pone música hasta las 3 de la mañana",
+      "En la casa de al lado hacen fiestas todos los días y no puedo dormir"
+    ],
+    "condiciones": {},
+    "autoridad": "PRUEBA Autoridad E",
+    "requisito_previo": "PRUEBA Requisito E",
+    "norma": "PRUEBA Ley 0005 de 1900, art. 5",
+    "texto_norma": "PRUEBA Texto de la norma E",
+    "si_falla": "PRUEBA Alternativa E",
+    "llevar": [
+      "PRUEBA Documento E1",
+      "PRUEBA Documento E2"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "PRUEBA"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "estado": "PRUEBA",
+  "personas": [
+    {
+      "nombre": "PRUEBA Consultorio jurídico",
+      "contacto": "PRUEBA Teléfono y dirección",
+      "fuente": "PRUEBA"
+    }
+  ],
+  "emergencia": [
+    {
+      "nombre": "Emergencias",
+      "telefono": "123",
+      "fuente": "PRUEBA: falta verificar"
+    },
+    {
+      "nombre": "Orientación a mujeres víctimas de violencia",
+      "telefono": "155",
+      "fuente": "PRUEBA: falta verificar"
+    },
+    {
+      "nombre": "ICBF, cuando hay niños, niñas o adolescentes",
+      "telefono": "141",
+      "fuente": "PRUEBA: falta verificar"
+    }
+  ]
+}

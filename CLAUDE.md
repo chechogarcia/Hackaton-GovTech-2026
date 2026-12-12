@@ -156,9 +156,10 @@ En web: pantalla inicial con los avisos y un botón "Empezar"; usar `st.session_
 - **Claude API** (SDK `anthropic`), con créditos del patrocinador redimidos en Claude Console. Dos modelos configurables:
   - `CLAUDE_MODEL_RAPIDO` (sugerido: `claude-haiku-5-5`) para intérprete y verificador.
   - `CLAUDE_MODEL` (sugerido: `claude-sonnet-5-5`) para el redactor.
-  - Intérprete: tool use / salida estructurada con `enum` generado desde `rutas.json`, temperatura 0.
-  - Redactor: temperatura baja; el prompt de sistema prohíbe citar normas fuera de la ruta entregada.
-  - Verificador: temperatura 0, salida `{"consistente": true|false, "motivo": "..."}`; no ve el relato.
+  - **No enviar `temperature`, `top_p` ni `top_k`**: Haiku 5.5 y Sonnet 5.5 responden error 400. Tampoco forzar `tool_choice` en Sonnet 5.5. El comportamiento se controla con el prompt, `effort` y salidas estructuradas (`output_config.format`).
+  - Intérprete: salida estructurada con `enum` generado desde `rutas.json`.
+  - Redactor: salida estructurada; el prompt de sistema prohíbe citar normas fuera de la ruta entregada.
+  - Verificador: salida estructurada `{"consistente": true|false, "motivo": "..."}`; no ve el relato.
   - Material de referencia del taller: https://github.com/pachocamacho1990/build-day-govtech-renta (solo como ejemplo de patrones Claude + Croma).
 - **Croma API:** base `https://api.croma.run`, `Authorization: Bearer $CROMA_API_KEY`, POST con JSON. **No inventes rutas de endpoints**: consulta https://docs.usecroma.com (SUIT: https://docs.usecroma.com/es/guides/colombia/suit; Rama Judicial: https://docs.usecroma.com/es/guides/colombia/rama-judicial; TerriData: https://docs.usecroma.com/es/guides/colombia/terridata). Plan Hobby durante el evento (20.000 créditos; consulta en vivo = 10, datasets = 1). Cachear por (entidad, municipio) y por radicado; no llamar a Croma en bucles ni en pruebas automáticas.
 - **Cómo llegar:** enlaces de Google Maps, sin API key ni GPS:

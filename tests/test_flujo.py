@@ -1,0 +1,168 @@
+"""Pruebas sin red: el LLM se reemplaza por respuestas fijas."""
+import json
+
+import pytest
+
+from core import flujo, interprete, llm, rutas, validador
+
+
+def fila(id, categoria, subcategoria, condiciones=None, letra="A"):
+    return {
+        "id": id, "categoria": categoria, "subcategoria": subcategoria,
+        "tipo_responsabilidad": "no_aplica", "descripcion_corta": f"Caso {id}", "ejemplos": ["x"],
+        "condiciones": condiciones or {}, "autoridad": f"PRUEBA Autoridad {letra}",
+        "requisito_previo": "ninguno", "norma": f"PRUEBA Ley {ord(letra)} de 1900, art. 7",
+        "texto_norma": "PRUEBA", "si_falla": "", "llevar": [], "canal_alternativo": "ninguno",
+        "fuente": "PRUEBA",
+    }
+
+
+TABLA = [
+    fila("a1", "arriendo", "deposito", letra="A"),
+    fila("a2", "arriendo", "desalojo", letra="B"),
+    fila("c1", "cuota", "incumplimiento", {"hay_menores": "si"}, "C"),
+    fila("c2", "cuota", "incumplimiento", {"hay_menores": "no"}, "D"),
+    fila("m1", "ruido", "ruido", {"municipio": "Bogotá"}, "E"),
+]
+BUENA = {"por_que": "Porque sí.", "antes": "Ve directo.", "siguiente_paso": "Ve hoy."}
+
+
+@pytest.fixture
+def simular(monkeypatch):
+    original = rutas.cargar
+    monkeypatch.setattr(rutas, "cargar", lambda n: TABLA if n == "rutas" else original(n))
+
+    def _simular(categoria="arriendo", subcategoria="deposito", explicacion=BUENA, **extra):
+        datos = {"hay_menores": extra.pop("hay_menores", "desconocido")}
+        clasificacion = {
+            "categoria": categoria, "subcategoria": subcategoria, "confianza": "alta",
+            "riesgo": False, "municipio": "desconocido", "datos": datos, **extra,
+        }
+
+        def pedir_json(modelo, sistema, mensaje, esquema):
+            r = clasificacion if "categoria" in esquema["properties"] else explicacion
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+        monkeypatch.setattr(llm, "pedir_json", pedir_json)
+
+    return _simular
+
+
+def test_ruta_directa(simular):
+    simular()
+    r = flujo.iniciar("no me devuelven el depósito")
+    assert (r.tipo, r.fila["id"], r.explicacion, r.riesgo) == ("ruta", "a1", BUENA, False)
+
+
+@pytest.mark.parametrize("extra", [{"categoria": "no_se"}, {"confianza": "baja"}])
+def test_sin_certeza_remite(simular, extra):
+    simular(**extra)
+    r = flujo.iniciar("algo raro")
+    assert (r.tipo, r.motivo) == ("remision", "sin_categoria")
+
+
+@pytest.mark.parametrize("valor,esperada", [("si", "c1"), ("no", "c2")])
+def test_pregunta_y_continua(simular, valor, esperada):
+    simular("cuota", "incumplimiento")
+    r = flujo.iniciar("no me pagan la cuota")
+    assert (r.tipo, r.pregunta.clave) == ("pregunta", "hay_menores")
+    assert flujo.responder(r, valor).fila["id"] == esperada
+
+
+def test_no_sabe_remite_sin_repetir_la_pregunta(simular):
+    simular("cuota", "incumplimiento")
+    r = flujo.responder(flujo.iniciar("no me pagan la cuota"), "desconocido")
+    assert (r.tipo, r.motivo) == ("remision", "datos_insuficientes")
+
+
+def test_subcategoria_desconocida_se_pregunta(simular):
+    simular(subcategoria="ninguna")
+    r = flujo.iniciar("tengo un lío con el dueño")
+    assert r.pregunta.clave == "subcategoria"
+    assert flujo.responder(r, "desalojo").fila["id"] == "a2"
+    r = flujo.iniciar("tengo un lío con el dueño")
+    assert flujo.responder(r, "ninguna").tipo == "remision"
+
+
+def test_subcategoria_de_otra_categoria_se_descarta(simular):
+    simular(subcategoria="incumplimiento")
+    assert flujo.iniciar("un lío con el dueño").pregunta.clave == "subcategoria"
+
+
+def test_municipio_se_compara_sin_tildes(simular):
+    simular("ruido", "ruido")
+    r = flujo.iniciar("el vecino hace ruido")
+    assert r.pregunta.clave == "municipio"
+    assert flujo.responder(r, "bogota").fila["id"] == "m1"
+    r = flujo.iniciar("el vecino hace ruido")
+    assert flujo.responder(r, "Cali").tipo == "remision"
+
+
+def test_filas_iguales_con_rutas_distintas_remiten(simular, monkeypatch):
+    simular()
+    monkeypatch.setattr(rutas, "rutas", lambda: [*TABLA, fila("a3", "arriendo", "deposito", letra="Z")])
+    assert flujo.iniciar("no me devuelven el depósito").motivo == "varias_rutas"
+
+
+def test_alerta_marca_riesgo_aunque_el_llm_no_lo_vea(simular):
+    simular()
+    assert flujo.iniciar("El dueño ME AMENAZO, y no devuelve el depósito").riesgo
+
+
+def test_alerta_funciona_si_falla_el_llm(simular, monkeypatch):
+    def falla(*_):
+        raise llm.ErrorLLM("x")
+
+    monkeypatch.setattr(llm, "pedir_json", falla)
+    r = flujo.iniciar("mi pareja me pega")
+    assert (r.tipo, r.motivo, r.riesgo) == ("remision", "error_tecnico", True)
+
+
+def test_alerta_exige_palabras_completas():
+    assert not interprete.hay_alerta("el perro come pegado a mi puerta")
+
+
+@pytest.mark.parametrize("explicacion", [
+    llm.ErrorLLM("x"),
+    {**BUENA, "por_que": "Lo dice la Ley 820 de 2003."},
+])
+def test_explicacion_mala_muestra_la_fila(simular, explicacion):
+    simular(explicacion=explicacion)
+    r = flujo.iniciar("no me devuelven el depósito")
+    assert (r.tipo, r.fila["id"], r.explicacion) == ("ruta", "a1", None)
+
+
+@pytest.mark.parametrize("texto,valida", [
+    ("Lo dice la Ley 65 de 1900, artículo 7.", True),
+    ("Lo dice la Ley 65.", True),
+    ("Lo dice la Ley 65 de 1991.", False),
+    ("Lo dice el Decreto 65 de 1900.", False),
+    ("Mira el artículo 8.", False),
+    ("Mira los artículos 7 y 9.", False),
+    ("Según el Código Civil.", False),
+    ("Según la Constitución.", False),
+    ("Ve a la PRUEBA Autoridad B.", False),
+])
+def test_validador(simular, texto, valida):
+    simular()
+    assert validador.es_valida({"por_que": texto}, TABLA[0]) is valida
+
+
+def test_el_relato_no_queda_en_el_resultado(simular):
+    simular("cuota", "incumplimiento")
+    assert "SECRETO" not in repr(flujo.iniciar("SECRETO no me pagan la cuota"))
+
+
+def test_tabla_real_bien_formada():
+    filas = rutas.rutas()
+    assert len({f["id"] for f in filas}) == len(filas)
+    columnas = set(fila("x", "y", "z"))
+    preguntas = rutas.cargar("preguntas")
+    for f in filas:
+        assert set(f) == columnas, f["id"]
+        assert f["tipo_responsabilidad"] in ("contractual", "extracontractual", "no_aplica")
+        assert f["categoria"] in rutas.cargar("categorias")
+        assert all(c in preguntas for c in f["condiciones"])
+    json.dumps(interprete._esquema())

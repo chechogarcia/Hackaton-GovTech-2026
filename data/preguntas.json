@@ -1,0 +1,15 @@
+{
+  "subcategoria": {
+    "pregunta": "¿Cuál de estas situaciones se parece más a la tuya?"
+  },
+  "municipio": {
+    "pregunta": "¿En qué municipio pasó?"
+  },
+  "hay_menores": {
+    "pregunta": "¿La cuota es para una persona menor de 18 años?",
+    "opciones": {
+      "si": "Sí",
+      "no": "No"
+    }
+  }
+}
