@@ -1,4 +1,4 @@
-# ¿A qué puerta toco? — Contexto del proyecto
+# CercanIA — Contexto del proyecto
 
 Este archivo explica el proyecto a Claude Code. Léelo completo antes de escribir código. Si ya lo habías leído, vuelve a leerlo: cambió.
 

@@ -60,7 +60,7 @@ def solo_texto() -> str:
 
 
 def aviso() -> str:
-    partes = ["🚪 *¿A qué puerta toco?*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
+    partes = ["🚪 *CercanIA*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
     if rutas.en_revision():
         partes.append(
             "⚠️ Versión en construcción: nuestros abogados todavía están revisando la información. "

@@ -11,7 +11,7 @@ log = logging.getLogger(__name__)
 
 MAX_CARACTERES = 2000
 
-st.set_page_config(page_title="¿A qué puerta toco?", page_icon="🚪", layout="centered")
+st.set_page_config(page_title="CercanIA", page_icon="🚪", layout="centered")
 
 
 def volver_a_empezar() -> None:
@@ -371,7 +371,7 @@ def mostrar_remision(r: flujo.Resultado) -> None:
 
 
 def orientacion() -> None:
-    st.title("¿A qué puerta toco?")
+    st.title("CercanIA")
     if rutas.en_revision():
         st.warning(
             "Versión en construcción: nuestros abogados todavía están revisando la información. "
