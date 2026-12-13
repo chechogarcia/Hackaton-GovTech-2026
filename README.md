@@ -95,7 +95,7 @@ Cuando a la persona le falta un papel o una información que tiene una entidad, 
 6. **Seguimiento:** con Mi pasaporte abierto, la pestaña **Mis peticiones** muestra cuántos días faltan y permite marcar «Ya me respondieron» o registrar una prórroga (máximo el doble del plazo). Solo se guardan la entidad, el tipo, el radicado y las fechas. El escrito, el nombre y el documento no se guardan.
 7. **Avisos por WhatsApp: preparados, pero desactivados.** WhatsApp exige una plantilla aprobada por Meta para escribirle a alguien días después. La web no los promete: pide anotar la fecha.
 
-Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato está pendiente de aprobación de los abogados (`"aprobada": false`).
+Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato lo aprobó el abogado Esteban Arce ese mismo día.
 
 ## Cómo elige la sede
 
