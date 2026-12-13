@@ -53,7 +53,7 @@ const PERIODOS = {
 
 // ---------- Estado ----------
 let raiz, lienzo, titulo, chip, sub, alcance, barraPestanas, contenido, zonaMapa, globo, avisoLateral, usuario, botonOir;
-let barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null, mapaPendiente = null;
+let pantallaAcceso, barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null, mapaPendiente = null;
 let ctx = null;
 let vista = null; // 'consultas' | 'zonas' | 'guia'
 let pestana = 'resumen';
@@ -141,7 +141,8 @@ function construir(contenedor) {
     else if (e.data.evento === 'sobre') marcarFila(e.data.pieza);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vista === 'zonas') mandarMapa('atras'); });
-  raiz = h('div', { class: 'tablero' }, lateral, lienzo, globo);
+  pantallaAcceso = h('div', { class: 'acceso-t' });
+  raiz = h('div', { class: 'tablero' }, lateral, lienzo, pantallaAcceso, globo);
   contenedor.replaceChildren(raiz);
   activarGlobos();
   activarFoco();
@@ -166,6 +167,16 @@ function irA(id) {
 function pintar() {
   const d = ultimo;
   const dentro = d.pantalla === 'panel';
+  // Sin sesión, todo el portal queda detrás de la pantalla de acceso.
+  const acceso = d.pantalla === 'acceso';
+  raiz.classList.toggle('tablero--acceso', acceso);
+  if (acceso) {
+    pantallaAcceso.replaceChildren(...vistaAcceso(d));
+    const correo = pantallaAcceso.querySelector('input');
+    if (correo && matchMedia('(min-width: 901px)').matches) correo.focus({ preventScroll: true });  // en celular no abre el teclado de una
+    return;
+  }
+  pantallaAcceso.replaceChildren();
   for (const [id, b] of Object.entries(navBotones)) {
     if (id === vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
@@ -648,6 +659,83 @@ function vistaEntrar(d) {
     h('h3', {}, 'Lo que vas a ver'),
     h('ul', {}, items.map(([i, t]) => h('li', {}, h('span', { class: 'entrada__ico' }, ico(i)), t))));
   return h('section', { class: 'panel entrada' }, form, lado);
+}
+
+/** Curvas de nivel alrededor de un pico: el mismo lenguaje de las zonas calientes. */
+function curvas() {
+  const svg = h('svg', { class: 'acceso-t__curvas', viewBox: '-300 -300 600 600', 'aria-hidden': 'true' });
+  for (let k = 1; k <= 11; k++) {
+    const r = 22 + k * 25;
+    const pts = [];
+    for (let i = 0; i <= 96; i++) {
+      const a = (i / 96) * Math.PI * 2;
+      const w = 1 + 0.07 * Math.sin(3 * a + k * 0.7) + 0.05 * Math.sin(5 * a - k * 0.4) + 0.03 * Math.cos(7 * a + k);
+      pts.push(`${(Math.cos(a) * r * w * 1.12).toFixed(1)},${(Math.sin(a) * r * w).toFixed(1)}`);
+    }
+    svg.append(h('path', { d: `M${pts.join('L')}Z`, class: k <= 2 ? 'caliente' : null, style: `--i:${k}` }));
+  }
+  return svg;
+}
+
+function vistaAcceso(d) {
+  const correoC = campoT('Correo', 'text', 'username');
+  correoC.entrada.setAttribute('inputmode', 'email');
+  correoC.entrada.setAttribute('placeholder', 'nombre@entidad.gov.co');
+  const claveC = campoT('Contraseña', 'password', 'current-password');
+  const boton = h('button', { type: 'submit', class: 't-boton' }, 'Entrar', ico('flecha'));
+  const form = h('form', { class: 'acceso-t__form', novalidate: true },
+    h('h2', {}, 'Entrar al portal'),
+    h('p', { class: 'nota-t' }, 'Con el correo y la contraseña que te entregó el equipo de cercanIA.'),
+    d.mensaje ? h('p', { class: 'entrada__aviso' }, ico('info'), d.mensaje) : null,
+    correoC.nodo, claveC.nodo, boton);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = correoC.entrada.value.trim();
+    if (!u || !claveC.entrada.value) { (u ? claveC : correoC).entrada.focus(); return; }
+    boton.setAttribute('aria-busy', 'true');
+    boton.disabled = true;
+    const acceso = { usuario: u, clave: claveC.entrada.value };
+    claveC.entrada.value = '';
+    ctx.enviar('portal.entrar', acceso).then((v) => {
+      boton.removeAttribute('aria-busy');
+      boton.disabled = false;
+      // Lo último que se envió no debe ser la contraseña: se reemplaza enseguida.
+      if (v && v.datos && v.datos.pantalla === 'panel') ctx.enviar('general.ir', { seccion: 'portal' });
+      else claveC.entrada.focus();
+    });
+  });
+
+  let demo = null;
+  if (d.demo) {
+    const usar = h('button', { type: 'button', class: 't-boton t-boton--secundario' }, 'Entrar con esta cuenta');
+    usar.addEventListener('click', () => {
+      correoC.entrada.value = d.demo.correo;
+      claveC.entrada.value = d.demo.clave;
+      form.requestSubmit();
+    });
+    demo = h('div', { class: 'demo-t' },
+      h('p', { class: 'demo-t__titulo' }, ico('persona'), 'Cuenta de demostración'),
+      h('dl', {},
+        h('div', {}, h('dt', {}, 'Correo'), h('dd', { class: 'num' }, d.demo.correo)),
+        h('div', {}, h('dt', {}, 'Contraseña'), h('dd', { class: 'num' }, d.demo.clave))),
+      h('p', { class: 'nota-t' }, 'Ve todo el país con los datos simulados de la demostración.'),
+      usar);
+  }
+
+  const lado = h('section', { class: 'acceso-t__lado' },
+    curvas(),
+    h('a', { class: 'acceso-t__marca', href: '/', target: '_top', 'aria-label': 'cercanIA, ir al inicio' },
+      h('span', { class: 'acceso-t__logo' }, h('img', { src: 'img/marca.png', alt: '', width: 380, height: 380 })),
+      h('span', {}, h('b', {}, 'Portal de entidades'), h('small', {}, 'cercanIA'))),
+    h('div', { class: 'acceso-t__texto' },
+      h('h1', {}, 'Qué consulta la gente y dónde la justicia queda lejos.'),
+      h('p', {}, 'Un tablero para alcaldías, gobernaciones y entidades de justicia: decidan dónde abrir una casa de justicia o llevar una jornada.')),
+    h('dl', { class: 'acceso-t__datos' },
+      h('div', {}, h('dd', { class: 'num' }, '1.120'), h('dt', {}, 'municipios con datos oficiales de 2025')),
+      h('div', {}, h('dd', { class: 'num' }, '10'), h('dt', {}, 'casos mínimo por grupo: nadie puede ser reconocido')),
+      h('div', {}, h('dd', { class: 'num' }, '0'), h('dt', {}, 'relatos, nombres o teléfonos guardados'))));
+
+  return [lado, h('section', { class: 'acceso-t__derecha' }, h('div', { class: 'acceso-t__caja' }, form, demo))];
 }
 
 function vistaGuia() {

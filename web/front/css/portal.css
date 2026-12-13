@@ -337,6 +337,47 @@ body.app-completa::before { opacity: .03; }
 .estado { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 26px; }
 .estado p { margin: 0; flex: 1; min-width: 240px; color: var(--t-tinta); }
 
+/* ---------- Pantalla de acceso: tapa todo el portal hasta entrar ---------- */
+.acceso-t { display: none; }
+.tablero--acceso { grid-template-columns: minmax(0, 1fr); }
+.tablero--acceso > .lateral, .tablero--acceso > .lienzo { display: none; }
+.tablero--acceso > .acceso-t { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.acceso-t__lado {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 28px;
+  padding: clamp(28px, 4vw, 56px); background: #063D2A; color: #F6F0E4;
+}
+.acceso-t__curvas { position: absolute; right: -24%; top: -24%; width: 92%; pointer-events: none; }
+.acceso-t__curvas path { fill: none; stroke: #A9BDA8; stroke-width: 1.1; opacity: calc(.34 - var(--i) * .022); }
+.acceso-t__curvas path.caliente { stroke: #C8795B; stroke-width: 1.6; opacity: .85; }
+.acceso-t__marca { position: relative; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.acceso-t__logo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: #F6F0E4; }
+.acceso-t__logo img { width: 40px; height: 40px; object-fit: contain; }
+.acceso-t__marca b { display: block; font-size: 15px; font-weight: 600; }
+.acceso-t__marca small { display: block; font-size: 13px; color: rgba(246, 240, 228, .62); }
+.acceso-t__texto { position: relative; margin-top: auto; }
+.acceso-t__texto h1 { margin: 0; max-width: 17ch; color: #F6F0E4; font: 600 clamp(32px, 3.6vw, 50px)/1.06 var(--texto-fuente); letter-spacing: -.035em; }
+.acceso-t__texto p { margin: 18px 0 0; max-width: 46ch; color: rgba(246, 240, 228, .7); font-size: 16px; line-height: 1.55; }
+.acceso-t__datos { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 8px 0 0; border-top: 1px solid rgba(246, 240, 228, .14); }
+.acceso-t__datos > div { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 0 0; }
+.acceso-t__datos > div + div { padding-left: 18px; border-left: 1px solid rgba(246, 240, 228, .14); }
+.acceso-t__datos dd { margin: 0; font: 500 30px/1 var(--t-mono); letter-spacing: -.04em; color: #F6F0E4; }
+.acceso-t__datos dt { font-size: 13px; line-height: 1.4; color: rgba(246, 240, 228, .62); }
+.acceso-t__derecha { display: grid; place-items: center; padding: clamp(24px, 4vw, 56px); }
+.acceso-t__caja { width: min(400px, 100%); display: grid; gap: 22px; }
+.acceso-t__form { display: grid; gap: 16px; }
+.acceso-t__form h2 { margin: 0; font-size: 24px; letter-spacing: -.025em; }
+.acceso-t__form > .nota-t { margin-top: -8px; font-size: 14.5px; }
+.acceso-t__form .t-boton { margin-top: 4px; }
+.demo-t { display: grid; gap: 12px; padding: 18px; border-radius: 16px; background: var(--t-panel); border: 1px dashed rgba(29, 37, 32, .22); }
+.demo-t__titulo { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; }
+.demo-t__titulo svg { width: 17px; height: 17px; color: var(--t-verde); }
+.demo-t dl { display: grid; gap: 0; margin: 0; border-radius: 10px; border: 1px solid var(--t-linea); overflow: hidden; }
+.demo-t dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 12px; background: #fff; }
+.demo-t dl > div + div { border-top: 1px solid var(--t-linea); }
+.demo-t dt { font-size: 13px; color: var(--t-suave); }
+.demo-t dd { margin: 0; font-size: 14px; user-select: all; overflow-wrap: anywhere; }
+.demo-t .nota-t { margin: 0; font-size: 13px; }
+
 /* ---------- Cómo leer los datos ---------- */
 .guia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .guia article { padding: 26px; border-top: 1px solid var(--t-linea); border-left: 1px solid var(--t-linea); }
@@ -460,6 +501,14 @@ body.app-completa::before { opacity: .03; }
   .guia article:nth-child(2n+1) { border-left: 0; }
 }
 @media (max-width: 900px) {
+  .tablero--acceso > .acceso-t { grid-template-columns: minmax(0, 1fr); }
+  .acceso-t__lado { gap: 22px; padding: 22px 20px 26px; }
+  .acceso-t__texto { margin-top: 18px; }
+  .acceso-t__texto h1 { font-size: 30px; }
+  .acceso-t__texto p { font-size: 15px; }
+  .acceso-t__datos dd { font-size: 22px; }
+  .acceso-t__datos dt { font-size: 12px; }
+  .acceso-t__derecha { padding: 26px 18px 40px; }
   .tablero { grid-template-columns: minmax(0, 1fr); }
   .lateral {
     position: sticky; top: 0; z-index: 30; height: auto; flex-direction: row; align-items: center; gap: 4px;

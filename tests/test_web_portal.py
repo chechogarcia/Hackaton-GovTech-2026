@@ -17,6 +17,7 @@ from core import db, divipola, panel
 from scripts import simular_registros
 from web import portal, puente
 
+CUENTA_DEMO = portal.cuenta_demo
 TITULOS = [
     "Casos por semana", "Conflictos más frecuentes", "Detalle por tipo de conflicto",
     "De qué podrían tratarse los otros temas", "Conflictos por municipio",
@@ -31,6 +32,7 @@ def estado(monkeypatch):
     monkeypatch.setattr(puente.st, "session_state", sesion)
     monkeypatch.setattr(portal.st, "session_state", sesion)
     monkeypatch.setattr(portal, "ABIERTO", False)
+    monkeypatch.setattr(portal, "cuenta_demo", lambda: None)
     return sesion
 
 
@@ -345,6 +347,26 @@ def test_abierto_muestra_el_pais_sin_usuario_ni_registro(base, estado, monkeypat
     v = entrar(NACIONAL)  # un funcionario que entra sigue con su usuario y su registro
     assert v["pantalla"] == "panel" and not v["abierto"]
     assert accesos()[0][0] == NACIONAL
+
+
+@con_base
+def test_cuenta_demo_entra_y_no_se_puede_bloquear(base, estado, monkeypatch):
+    monkeypatch.setattr(portal, "cuenta_demo", CUENTA_DEMO)
+    monkeypatch.setenv("DEMO_CORREO", "Demo@Prueba.test")
+    monkeypatch.setenv("DEMO_CLAVE", CLAVE)
+    v = portal.vista()
+    assert v["pantalla"] == "acceso" and v["demo"] == {"correo": "demo@prueba.test", "clave": CLAVE}
+
+    for _ in range(auth.MAX_INTENTOS):  # alguien la bloquea a propósito
+        accion("entrar", {"usuario": "demo@prueba.test", "clave": "otra-clave-cualquiera"})
+    accion("entrar", {"usuario": " DEMO@prueba.test", "clave": CLAVE})
+    v = portal.vista()
+    assert v["pantalla"] == "panel" and not v["abierto"]
+    assert v["funcionario"]["region"] == "Nacional" and estado["funcionario"] == "demo@prueba.test"
+
+    monkeypatch.setenv("DEMO_CORREO", "no")
+    accion("salir", {})
+    assert portal.vista() == {"pantalla": "acceso", "mensaje": None}
 
 
 def test_etiquetas_con_tildes():

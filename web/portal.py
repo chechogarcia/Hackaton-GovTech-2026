@@ -8,6 +8,7 @@ Nada que salga de aquí describe a menos de panel.MINIMO casos: todos los conteo
 panel.por_campo, panel.por_dos_campos, panel.tendencia o panel.porcentaje_remitidos.
 """
 import functools
+import hmac
 import logging
 import time
 from typing import Callable
@@ -17,7 +18,7 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 
 from core import auth_funcionarios as auth
-from core import db, divipola, panel, rutas
+from core import config, db, divipola, panel, rutas
 from core.interprete import NO_SE
 from web import puente
 
@@ -34,7 +35,7 @@ MOTIVOS = {
 }
 
 ERROR_ACCESO = (
-    "No pudimos darte acceso. Revisa el usuario y la contraseña. Después de "
+    "No pudimos darte acceso. Revisa el correo y la contraseña. Después de "
     f"{auth.MAX_INTENTOS} intentos fallidos hay que esperar {auth.MINUTOS_BLOQUEO} minutos."
 )
 ERROR_BASE = "No pudimos conectarnos a la base de datos. Intenta de nuevo en unos minutos."
@@ -52,10 +53,14 @@ DEPARTAMENTO = "portal_departamento"
 MUNICIPIO = "portal_municipio"
 TERMINADA = "portal_sesion_terminada"
 
-# Para la demostración el tablero se abre sin usuario ni contraseña, con todo el país. Siguen
-# valiendo las mismas reglas: solo datos anónimos y ningún grupo de menos de panel.MINIMO casos.
-# Un funcionario que entra con su usuario sigue viendo solo su región. Con False, vuelve a pedir acceso.
-ABIERTO = True
+# Con True el tablero se abre sin usuario ni contraseña, con todo el país (mismas reglas: solo datos
+# anónimos y ningún grupo de menos de panel.MINIMO casos). Con False pide correo y contraseña.
+ABIERTO = False
+# Cuenta pública de demostración: la pantalla de acceso la muestra para que el jurado pueda entrar.
+# Solo ve datos anónimos y agregados de todo el país. Se cambia con los secretos DEMO_CORREO y
+# DEMO_CLAVE; con DEMO_CORREO = "no" no hay cuenta de demostración.
+DEMO_CORREO = "demo@cercania.test"
+DEMO_CLAVE = "cercania-demo-2026"
 VISITANTE = {"usuario": None, "nombre": "Acceso abierto", "entidad": "Demostración", "region": auth.NACIONAL}
 
 
@@ -103,6 +108,21 @@ def con_nombres(r: dict, municipios: dict[str, str] | None = None, areas: dict |
         "municipio": municipios.get(r["municipio"], "Sin municipio"),
         "motivo_remision": MOTIVOS.get(r["motivo_remision"], "Otro motivo"),
     }
+
+
+def cuenta_demo() -> dict | None:
+    correo = config.obtener("DEMO_CORREO", DEMO_CORREO).strip().lower()
+    clave = config.obtener("DEMO_CLAVE", DEMO_CLAVE)
+    if correo in ("", "no") or not auth.LARGO_MINIMO <= len(clave.encode()) <= 72:
+        return None
+    return {"correo": correo, "clave": clave}
+
+
+def _es_demo(usuario: str, clave: str) -> bool:
+    demo = cuenta_demo()
+    return bool(demo) and usuario.strip().lower() == demo["correo"] and hmac.compare_digest(
+        clave.encode(), demo["clave"].encode()
+    )
 
 
 # --- Sesión -----------------------------------------------------------------------------
@@ -187,9 +207,14 @@ def _con_base(funcion: Callable[[dict], None]) -> Callable[[dict], None]:
 @_con_base
 def _entrar(datos: dict) -> None:
     usuario, clave = datos.get("usuario"), datos.get("clave")
-    funcionario = auth.entrar(
-        usuario if isinstance(usuario, str) else "", clave if isinstance(clave, str) else ""
-    )
+    usuario = usuario if isinstance(usuario, str) else ""
+    clave = clave if isinstance(clave, str) else ""
+    if _es_demo(usuario, clave):
+        # Se crea la primera vez y, como la clave es pública, nadie puede dejarla bloqueada.
+        demo = cuenta_demo()
+        auth.crear(demo["correo"], "Cuenta de demostración", "Entidad de demostración", auth.NACIONAL,
+                   demo["clave"])
+    funcionario = auth.entrar(usuario, clave)
     if funcionario is None:
         puente.avisar(ERROR_ACCESO)
         return
@@ -372,7 +397,11 @@ def vista() -> dict:
             terminada = st.session_state.pop(TERMINADA, False)
             if ABIERTO:
                 return _vista_panel(VISITANTE)
-            return {"pantalla": "acceso", "mensaje": SESION_TERMINADA if terminada else None}
+            acceso = {"pantalla": "acceso", "mensaje": SESION_TERMINADA if terminada else None}
+            demo = cuenta_demo()
+            if demo:
+                acceso["demo"] = demo
+            return acceso
         return _vista_panel(funcionario)
     except (psycopg.Error, PoolTimeout) as e:
         log.error("Error de base de datos en el portal (%s)", type(e).__name__)
