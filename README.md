@@ -86,7 +86,7 @@ Los arma el código con la ficha de los abogados y la explicación ya validada: 
 
 ## Papeles que faltan
 
-Debajo de «Qué llevar», la web deja marcar los papeles que la persona ya tiene. El código ([`core/papeles.py`](core/papeles.py)), sin IA, muestra los que faltan, quién los tiene y cómo conseguirlos. Si un papel lo tiene una entidad, el botón «Pedir este papel» abre el derecho de petición con el pedido ya escrito. Lo que se marca no se guarda. En los casos de peligro no aparece: no se espera a reunir documentos. **Los abogados todavía deben aprobar cómo se consigue cada papel** ([`data/papeles.json`](data/papeles.json)) y la página lo dice.
+Debajo de «Qué llevar», la web deja marcar los papeles que la persona ya tiene. El código ([`core/papeles.py`](core/papeles.py)), sin IA, muestra los que faltan, quién los tiene y cómo conseguirlos. Si un papel lo tiene una entidad, el botón «Pedir este papel» abre el derecho de petición con el pedido ya escrito. Lo que se marca no se guarda. En los casos de peligro no aparece: no se espera a reunir documentos. Los abogados del equipo aprobaron cómo se consigue cada papel ([`data/papeles.json`](data/papeles.json)) el 13 de diciembre de 2026.
 
 ## Derecho de petición con seguimiento
 

@@ -1,6 +1,6 @@
 {
-  "estado": "Borrador del desarrollador (13 de diciembre de 2026), con los papeles que los abogados ya pusieron en la tabla y en las guías. Los abogados deben revisar quién tiene cada papel y cómo se consigue, y cambiar «aprobada» a true.",
-  "aprobada": false,
+  "estado": "Aprobado por los abogados del equipo el 13 de diciembre de 2026. Los nombres de los papeles salen de la tabla de rutas y de las guías.",
+  "aprobada": true,
   "tipos": {
     "peticion": "Pídelo a la entidad",
     "juzgado": "Pídelo en el juzgado",

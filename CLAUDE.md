@@ -234,7 +234,7 @@ Reglas de coincidencia:
 
 **Derecho de petición:** `paginas/peticion.py` y `core/peticion.py` arman el escrito con código, sin LLM, desde `data/peticion.json` (mientras `aprobada` sea false, la página lo dice). El nombre, el documento y el contacto viven solo en la sesión: nunca se guardan ni van a la IA. La persona entrega el escrito. No se prometen avisos por WhatsApp: exigen una plantilla aprobada por Meta.
 
-**Papeles que faltan:** `core/papeles.py` compara lo que la persona marca con los papeles de su ruta y dice cómo conseguir los demás desde `data/papeles.json` (pendiente de aprobación). Solo ofrece la petición cuando una entidad tiene el papel (`tipo` = `peticion`). Si cambia el nombre de un papel en la tabla o en las guías, hay que agregarlo ahí: una prueba lo revisa. Nunca aparece con riesgo.
+**Papeles que faltan:** `core/papeles.py` compara lo que la persona marca con los papeles de su ruta y dice cómo conseguir los demás desde `data/papeles.json` (aprobado). Solo ofrece la petición cuando una entidad tiene el papel (`tipo` = `peticion`). Si cambia el nombre de un papel en la tabla o en las guías, hay que agregarlo ahí: una prueba lo revisa. Nunca aparece con riesgo.
 
 Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
 
