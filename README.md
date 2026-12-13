@@ -75,7 +75,7 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 | Medida | Resultado |
 | --- | --- |
-| Categoría correcta | 63 de 63 |
+| Categoría correcta | Entre 62 y 63 de 63 |
 | Ruta correcta | Entre 62 y 63 de 63 |
 | Riesgos detectados | 14 de 14 |
 | Tiempo promedio por caso | 5 segundos |
@@ -84,7 +84,7 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 **Cómo leer estas cifras:** el equipo escribió los 63 casos de la primera tabla mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
 
-El modelo no siempre responde igual. El caso que falló en una de las dos corridas es una amenaza que menciona a la hija de la persona: la app mostró los contactos de emergencia, pero luego dio la ruta de protección de menores en vez de remitir a una persona.
+El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 y 62 casos, y los fallos fueron distintos. En uno dio la ruta de protección de menores, después de mostrar los contactos de emergencia, en vez de remitir a una persona. En el otro remitió a una persona un caso de daños que sí tiene ruta.
 
 ## Privacidad
 
@@ -110,7 +110,7 @@ El modelo no siempre responde igual. El caso que falló en una de las dos corrid
 ### Límites actuales
 
 - **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
-- Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Lo demás se remite a una persona.
+- Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Para otros temas (trabajo, salud, consumo, custodia, divorcio, herencias, estafas y comparendos, entre otros) da una orientación breve tomada de las fichas de los abogados ([`data/temas.json`](data/temas.json)) y remite a una persona. El resto se remite directamente.
 - Solo muestra dirección, horario y teléfono de tres sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
 - No recibe notas de voz.
 

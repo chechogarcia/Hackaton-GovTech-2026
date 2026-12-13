@@ -224,7 +224,7 @@ Reglas de coincidencia:
 - Condición necesaria en `"desconocido"` → pregunta de aclaración.
 - Ninguna fila o varias filas con rutas distintas → remitir a una persona.
 
-Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
+Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
 
 ### 12.2 Base de datos (Supabase)
 

@@ -380,3 +380,50 @@ def test_del_monto_solo_se_conserva_el_numero(prestamo):
     assert r.clasificacion.datos["monto"] == "3000000" and "SECRETO" not in repr(r.clasificacion)
     r = flujo.responder(flujo.responder(prestamo(), "bastante"), "SECRETO")
     assert r.clasificacion.datos["monto"] == "desconocido"
+
+
+# --- Temas sin ruta completa y accidentes ---
+def test_tema_claro_sin_ruta_orienta_y_remite(simular):
+    simular(categoria="no_se", subcategoria="ninguna", tema="garantia")
+    r = flujo.iniciar("la nevera nueva no enfría")
+    assert (r.tipo, r.motivo) == ("remision", "sin_categoria")
+    texto = mensajes.resultado(r)
+    assert flujo.tema(r)["resuelve"] in texto and "*Para empezar:*" in texto
+    assert "Defensoría" in texto and "Preferimos no adivinar" not in texto
+
+
+def test_tema_con_peligro_no_propone_hablar_con_la_otra_persona(simular):
+    simular(categoria="no_se", subcategoria="ninguna", tema="visitas", riesgo=True)
+    assert flujo.tema(flujo.iniciar("x"))["primer_paso"] == ""
+    simular(categoria="no_se", subcategoria="ninguna", tema="salud_o_derecho_urgente", riesgo=True)
+    assert flujo.tema(flujo.iniciar("x"))["primer_paso"]
+
+
+def test_sin_tema_remite_como_siempre(simular):
+    simular(categoria="no_se", subcategoria="ninguna", tema="ninguno")
+    r = flujo.iniciar("algo raro")
+    assert flujo.tema(r) is None and "Preferimos no adivinar" in mensajes.resultado(r)
+
+
+def test_temas_bien_formados():
+    for t in rutas.cargar("temas").values():
+        assert t["resuelve"] and t["ayuda"] and t["norma"] and t["fuente"]
+        assert t["enlace"]["url"].startswith("https://")
+
+
+def test_accidente_muestra_emergencias_y_tambien_la_ruta(tabla_reglas):
+    c = Clasificacion("deuda", "prestamo", "alta", True, {}, solo_accidente=True)
+    r = flujo._avanzar(c, [])
+    assert r.riesgo and r.fila["id"] == "acuerdo"
+
+
+def test_una_amenaza_nunca_cuenta_como_accidente(simular):
+    simular(riesgo=True, riesgo_solo_accidente=True)
+    assert flujo.iniciar("el perro me mordió y el dueño me amenazó").clasificacion.solo_accidente is False
+    assert flujo.iniciar("el perro me mordió").clasificacion.solo_accidente is True
+
+
+def test_corte_de_servicios_solo_alerta_si_lo_hace_una_persona():
+    assert not interprete.hay_alerta("me cortaron la luz y yo pagué")
+    assert interprete.hay_alerta("el dueño me cortó la luz")
+    assert interprete.hay_alerta("me cortaron el agua para sacarme")

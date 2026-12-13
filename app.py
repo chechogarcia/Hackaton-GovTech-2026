@@ -249,9 +249,27 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
                 st.caption(m["fundamento"])
 
 
+def mostrar_tema(tema: dict) -> None:
+    st.write(flujo.TEMA_SIN_RUTA)
+    with st.container(border=True):
+        st.markdown(f"**Entendimos:** {tema['nombre']}")
+        st.markdown(f"**Quién lo resuelve:** {tema['resuelve']}")
+        if tema["primer_paso"]:
+            st.markdown(f"**Para empezar:** {tema['primer_paso']}")
+        st.markdown(f"**Ayuda gratis:** {tema['ayuda']}")
+        st.caption(f"Norma: {tema['norma'].replace(' | ', '; ')}")
+        if not tema["aprobada"]:
+            st.caption("Información en revisión por los abogados del equipo.")
+        st.link_button(f"📋 {tema['enlace']['nombre']}", tema["enlace"]["url"], width="stretch")
+
+
 def mostrar_remision(r: flujo.Resultado) -> None:
     st.subheader("Es mejor que hables con una persona")
-    st.write(flujo.mensaje_remision(r.motivo))
+    if tema := flujo.tema(r):
+        mostrar_tema(tema)
+        st.markdown("**También te pueden ayudar**")
+    else:
+        st.write(flujo.mensaje_remision(r.motivo))
     municipio = pedir_municipio(r)
     for p in rutas.cargar("remision")["personas"]:
         with st.container(border=True):

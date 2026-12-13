@@ -25,6 +25,21 @@ MENSAJES_REMISION = {
 }
 
 
+TEMA_SIN_RUTA = (
+    "Todavía no tenemos una ruta completa para este tema. Esto te sirve para empezar, pero "
+    "confirma tu caso con una persona."
+)
+
+
+def tema(r: "Resultado") -> dict | None:
+    """Orientación breve cuando el problema es claro pero la tabla no lo cubre."""
+    if r.motivo != "sin_categoria" or r.clasificacion is None:
+        return None
+    t = rutas.tema(r.clasificacion.tema)
+    # Con señales de peligro no se propone un paso que exija hablar con la otra persona.
+    return {**t, "primer_paso": ""} if t and r.riesgo and t["evitar_con_riesgo"] else t
+
+
 def mensaje_remision(motivo: str) -> str:
     adivinar = "" if motivo in ("riesgo", PERSONA) else " Preferimos no adivinar."
     return f"{MENSAJES_REMISION[motivo]}{adivinar} Aquí te pueden ayudar:"
@@ -59,7 +74,10 @@ def iniciar(relato: str) -> Resultado:
     except ErrorLLM as e:
         log.warning("Intérprete no disponible: %s", e)
         return Resultado("remision", riesgo=alerta, motivo="error_tecnico")
-    c.riesgo = c.riesgo or alerta or rutas.de_proteccion(c.datos) is not None
+    proteccion = rutas.de_proteccion(c.datos) is not None
+    c.riesgo = c.riesgo or alerta or proteccion
+    if proteccion or interprete.hay_alerta(relato, accidentes=False):
+        c.solo_accidente = False
     return _avanzar(c, [])
 
 
@@ -103,7 +121,9 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
     if c.categoria == interprete.NO_SE or c.confianza == "baja":
         return remitir("sin_categoria")
 
-    if c.riesgo and not any(
+    # En un accidente (p. ej. una mordida) sí se puede buscar un acuerdo con la otra persona.
+    peligro = c.riesgo and not c.solo_accidente
+    if peligro and not any(
         rutas.apta_con_riesgo(f)
         for f in rutas.rutas()
         if (f["categoria"], f["subcategoria"]) == (c.categoria, c.subcategoria)
@@ -112,7 +132,7 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
 
     b = rutas.buscar(c.categoria, c.subcategoria, c.datos)
     if b.fila:
-        if c.riesgo and not rutas.apta_con_riesgo(b.fila):
+        if peligro and not rutas.apta_con_riesgo(b.fila):
             return remitir("riesgo")
         return mostrar(b.fila)
     if b.falta and b.falta not in preguntadas and len(preguntadas) < MAX_PREGUNTAS:

@@ -1,6 +1,6 @@
 """Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
 from core import monto, rutas, ubicacion
-from core.flujo import Pregunta, Resultado, mensaje_remision
+from core.flujo import TEMA_SIN_RUTA, Pregunta, Resultado, mensaje_remision, tema
 
 PIE = "_Esto es orientación, no asesoría jurídica._"
 PEDIR_RELATO = (
@@ -110,6 +110,21 @@ def _ruta(r: Resultado, municipio: str) -> str:
     return "\n\n".join(p for p in partes if p)
 
 
+def _tema(t: dict) -> list[str]:
+    partes = [
+        TEMA_SIN_RUTA,
+        f"*Entendimos:* {t['nombre']}",
+        f"⚖️ *Quién lo resuelve:* {t['resuelve']}",
+        f"*Para empezar:* {t['primer_paso']}" if t["primer_paso"] else "",
+        f"*Ayuda gratis:* {t['ayuda']}",
+        f"*{t['enlace']['nombre']}:*\n{t['enlace']['url']}",
+        f"*Norma:* {t['norma'].replace(' | ', '; ')}",
+        "" if t["aprobada"] else "_Información en revisión por los abogados del equipo._",
+        "*También te pueden ayudar*",
+    ]
+    return [p for p in partes if p]
+
+
 def _remision(r: Resultado, municipio: str) -> str:
     personas = [
         f"*{p['nombre']}*\n{p['contacto']}\n{ubicacion.como_llegar(p['nombre'], municipio)}"
@@ -118,7 +133,7 @@ def _remision(r: Resultado, municipio: str) -> str:
     return "\n\n".join(
         [
             "*Es mejor que hables con una persona*",
-            mensaje_remision(r.motivo),
+            *(_tema(t) if (t := tema(r)) else [mensaje_remision(r.motivo)]),
             *personas,
             PIE,
         ]
