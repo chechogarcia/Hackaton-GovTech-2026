@@ -1,0 +1,355 @@
+{
+  "estado": "Aprobado por los abogados del equipo el 13 de diciembre de 2026. Los nombres de los papeles salen de la tabla de rutas y de las guías.",
+  "aprobada": true,
+  "tipos": {
+    "peticion": "Pídelo a la entidad",
+    "juzgado": "Pídelo en el juzgado",
+    "tramite": "Se saca con un trámite",
+    "otra_persona": "Pídelo a quien lo tiene",
+    "tuyo": "Lo puedes buscar o hacer tú",
+    "preguntar": "Pregunta primero"
+  },
+  "textos": {
+    "titulo": "✅ Revisa qué papeles te faltan",
+    "explica": "Marca los que ya tienes. Te decimos cómo conseguir los demás. No guardamos lo que marques.",
+    "boton": "Ver qué me falta",
+    "completo": "Tienes todos los papeles de esta lista.",
+    "falta": "Te falta",
+    "faltan": "Te faltan",
+    "no_esperes": "Si te falta alguno, igual puedes ir a pedir ayuda. No dejes pasar el tiempo por un papel.",
+    "pedir": "Pedir este papel",
+    "quien": "Quién lo tiene",
+    "revision": "Los abogados todavía están revisando cómo se consigue cada papel."
+  },
+  "papeles": {
+    "cedula": {
+      "tipo": "tramite",
+      "como": "Si la perdiste, saca el duplicado en la Registraduría. Pregunta si mientras tanto te reciben otro documento.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Tu cédula",
+        "La cédula de tu mamá o tu papá"
+      ]
+    },
+    "registro_nacimiento": {
+      "tipo": "tramite",
+      "como": "Pide la copia en la notaría o la oficina de la Registraduría donde registraron el nacimiento.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "El registro civil de nacimiento de tu hijo o hija",
+        "Tu registro civil de nacimiento",
+        "Registros civiles de nacimiento de los hijos"
+      ]
+    },
+    "registro_matrimonio": {
+      "tipo": "tramite",
+      "como": "Pide la copia en la notaría o la oficina donde registraron el matrimonio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "registro de matrimonio"
+      ]
+    },
+    "matricula_mercantil": {
+      "tipo": "tramite",
+      "como": "Pide el certificado en la cámara de comercio donde está registrado el negocio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "matrícula"
+      ]
+    },
+    "representacion_conjunto": {
+      "tipo": "tramite",
+      "como": "Pregunta en la alcaldía cómo sacar el certificado del conjunto o edificio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "representación legal",
+        "constancia de inscripción si existe"
+      ]
+    },
+    "decision_cuota": {
+      "tipo": "peticion",
+      "como": "Si la decidió un juez, no uses esta petición: pide la copia directamente en el juzgado.",
+      "quien": "La entidad donde firmaron el acuerdo o tomaron la decisión. Por ejemplo, un centro de conciliación, una comisaría o el ICBF.",
+      "pedido": "Que me entreguen copia del acta de conciliación o de la decisión donde quedó fijada la cuota de alimentos.",
+      "nombres": [
+        "El papel donde quedó la cuota",
+        "El acuerdo firmado o la decisión que fijó la cuota",
+        "acta o fallo"
+      ]
+    },
+    "certificacion_autoridad": {
+      "tipo": "peticion",
+      "como": "Si ninguna autoridad atendió el problema, pueden servir personas que lo vieron.",
+      "quien": "La autoridad que atendió el problema en la vivienda, si alguna fue.",
+      "pedido": "Que me entreguen copia de los informes o certificaciones sobre los hechos que atendieron en la vivienda.",
+      "nombres": [
+        "certificaciones de la autoridad o testimonios"
+      ]
+    },
+    "informe_autoridad": {
+      "tipo": "peticion",
+      "como": "Si ninguna autoridad atendió el hecho, sigue con las fotos, las facturas y las personas que lo vieron.",
+      "quien": "La autoridad que atendió el hecho, si alguna fue.",
+      "pedido": "Que me entreguen copia del informe sobre el hecho que atendieron.",
+      "nombres": [
+        "informe"
+      ]
+    },
+    "decision_judicial": {
+      "tipo": "juzgado",
+      "como": "Pide la copia en el juzgado donde está el proceso. Si no hubo proceso, no la necesitas ahora.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "sentencia o demanda si existe"
+      ]
+    },
+    "contrato_arriendo": {
+      "tipo": "otra_persona",
+      "como": "Pídele copia a la otra persona que firmó o a la inmobiliaria. Si el acuerdo fue de palabra, junta recibos y mensajes.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "El contrato de arriendo",
+        "El contrato con las firmas",
+        "contrato",
+        "contratos",
+        "contrato y prórrogas",
+        "El contrato de arriendo o la escritura de la vivienda"
+      ]
+    },
+    "correo_certificado": {
+      "tipo": "otra_persona",
+      "como": "Pide copia de la guía a la empresa de correo. Si todavía no has enviado el aviso, pregunta primero cómo hacerlo.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "El aviso y la prueba del envío, si ya lo mandaste",
+        "aviso postal",
+        "aviso y guía postal",
+        "aviso",
+        "aviso y causal"
+      ]
+    },
+    "banco": {
+      "tipo": "otra_persona",
+      "como": "Pídelo en tu banco o descárgalo de su aplicación.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "El comprobante de la transferencia o del retiro",
+        "Los recibos de cada envío de plata",
+        "La respuesta del banco",
+        "transferencia",
+        "soporte de consignación",
+        "consignación",
+        "Cuentas del banco y cartas de cobro"
+      ]
+    },
+    "estudio": {
+      "tipo": "otra_persona",
+      "como": "Pídelo en la universidad o el instituto donde estudias.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Un certificado de estudio de este semestre",
+        "El recibo de la matrícula"
+      ]
+    },
+    "laboral_estudio": {
+      "tipo": "otra_persona",
+      "como": "Pídela en la empresa o el lugar de estudio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "constancias laborales o de estudio"
+      ]
+    },
+    "trabajo": {
+      "tipo": "otra_persona",
+      "como": "Pídelo en la empresa donde trabajas o trabajabas.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "La carta de despido o el papel del último pago"
+      ]
+    },
+    "salud": {
+      "tipo": "otra_persona",
+      "como": "Pide copia en el hospital, la clínica o la farmacia donde atendieron a tu familiar.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Fórmulas médicas y recibos de salud"
+      ]
+    },
+    "conjunto": {
+      "tipo": "otra_persona",
+      "como": "Pídelo por escrito a la administración del conjunto o edificio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "reglamento",
+        "actas",
+        "acta",
+        "convocatoria",
+        "certificado de deuda",
+        "Las reglas del conjunto, si las tienes"
+      ]
+    },
+    "negocio": {
+      "tipo": "otra_persona",
+      "como": "Pide copia a la tienda, la empresa o la persona con quien hiciste el negocio.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "La factura o el papel del negocio",
+        "factura",
+        "acuse y recibo de bienes o servicio",
+        "aceptación"
+      ]
+    },
+    "presupuesto": {
+      "tipo": "otra_persona",
+      "como": "Pídele a quien hace el arreglo que te escriba cuánto cuesta.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Cuentas o precios del arreglo",
+        "Precios del arreglo",
+        "facturas y avalúos",
+        "facturas veterinarias o de reparación"
+      ]
+    },
+    "recibos": {
+      "tipo": "tuyo",
+      "como": "Busca recibos, transferencias o mensajes donde se vea el pago. Si no tienes, haz una lista con fechas y valores.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Los recibos del arriendo",
+        "Recibos de los pagos que llegaron",
+        "Recibos del arriendo y del agua",
+        "recibos",
+        "Los pagos que has recibido",
+        "Recibos o fotos de las facturas",
+        "Recibos de antes y de ahora",
+        "Recibos de la cuota",
+        "Recibos de lo que sí pagaron",
+        "abonos",
+        "facturas",
+        "Facturas sin pagar"
+      ]
+    },
+    "lista": {
+      "tipo": "tuyo",
+      "como": "La puedes hacer tú ahora, en una hoja, con fechas y valores.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Una lista de los meses sin pago",
+        "Arriendos y servicios pendientes",
+        "Una lista de lo que ya te devolvieron",
+        "Una lista de las deudas",
+        "Una lista de gastos del mes",
+        "Una lista de lo que tienes",
+        "Tus gastos de un mes",
+        "Una lista de los gastos nuevos",
+        "Una lista por mes",
+        "Una lista de los pagos recibidos",
+        "Una lista de los días y las horas del ruido",
+        "gastos"
+      ]
+    },
+    "ingresos": {
+      "tipo": "tuyo",
+      "como": "Busca un recibo de pago o los movimientos de tu cuenta. Si trabajas por tu cuenta, haz una lista de lo que recibes.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Lo que recibes cada mes",
+        "Algo que muestre cuánto ganas ahora",
+        "ingresos"
+      ]
+    },
+    "mensajes": {
+      "tipo": "tuyo",
+      "como": "Busca en tu celular. Guarda la conversación completa, sin borrar nada.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Mensajes con quien vive en la casa",
+        "Copia del mensaje o la carta al dueño",
+        "El papel o mensaje de entrega de la casa",
+        "Copia de lo que enviaste para cobrar",
+        "Mensajes donde te prometen pagar",
+        "Mensajes sobre el préstamo",
+        "Mensajes y audios sobre el dinero",
+        "Copia del mensaje a la administración",
+        "Copias de lo que escribiste",
+        "Mensajes o cartas que enviaste",
+        "comunicación del aumento",
+        "mensajes de exigencia",
+        "comunicaciones",
+        "propuestas de renovación"
+      ]
+    },
+    "fotos": {
+      "tipo": "tuyo",
+      "como": "Si es seguro, tómalas hoy y guarda las originales.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "Fotos o videos del daño y del corte",
+        "Audios o videos del ruido, si los tienes",
+        "Fotos o videos con fecha, si los tienes",
+        "Fotos del daño con fecha",
+        "Fotos de antes y de ahora",
+        "fotos"
+      ]
+    },
+    "original_titulo": {
+      "tipo": "tuyo",
+      "como": "Busca el original y no lo entregues sin guardar una copia. Si lo perdiste, cuéntalo al pedir ayuda.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "El pagaré original y una copia",
+        "El cheque original y una copia",
+        "título"
+      ]
+    },
+    "por_preguntar": {
+      "tipo": "preguntar",
+      "como": "Al pedir ayuda, pregunta si lo necesitas y cómo conseguirlo.",
+      "quien": "",
+      "pedido": "",
+      "nombres": [
+        "constancia de caución",
+        "soporte de causal",
+        "prueba de ocupación",
+        "liquidación",
+        "soporte de intereses",
+        "trazabilidad",
+        "pruebas de autonomía"
+      ]
+    }
+  },
+  "datos": [
+    "Dirección, teléfono o trabajo de la otra persona",
+    "Dónde vive la otra persona, si lo sabes",
+    "Nombre de la empresa donde trabaja quien debe, si lo sabes",
+    "Dónde viven o trabajan los hijos, si lo saben",
+    "La dirección de donde viene el ruido",
+    "Los días en que ocurrió",
+    "Dirección de la obra y nombre de quien construye, si lo sabes",
+    "testigos",
+    "fecha de vencimiento",
+    "datos del responsable si se conocen"
+  ]
+}

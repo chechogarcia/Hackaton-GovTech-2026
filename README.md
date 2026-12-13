@@ -29,8 +29,9 @@ Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta vio
 | Módulo | Dónde | Para quién |
 | --- | --- | --- |
 | Orientación | Web y WhatsApp, con el mismo flujo | Ciudadanía |
-| Mi pasaporte | Web | Quien quiera guardar sus orientaciones y seguir sus procesos judiciales |
-| Panel para entidades | Web, con usuario y contraseña | Funcionarios autorizados |
+| Pedir a una entidad | Web | Quien necesite un papel, una información o una respuesta de una entidad |
+| Mi pasaporte | Web | Quien quiera guardar sus orientaciones y seguir sus procesos judiciales y sus peticiones |
+| Panel para entidades | Web, con correo y contraseña | Funcionarios autorizados. Para el jurado hay una cuenta de demostración pública |
 
 ## Cómo evitamos las respuestas inventadas
 
@@ -83,6 +84,10 @@ Cuando hay una ruta clara, la web y el bot de WhatsApp ofrecen dos PDF ([`core/d
 
 Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. En WhatsApp, el bot pregunta antes de enviarlos, y los archivos quedan en el chat y en Kapso. No se envían a las entidades.
 
+## Papeles que faltan
+
+Debajo de «Qué llevar», la web deja marcar los papeles que la persona ya tiene. El código ([`core/papeles.py`](core/papeles.py)), sin IA, muestra los que faltan, quién los tiene y cómo conseguirlos. Si un papel lo tiene una entidad, el botón «Pedir este papel» abre el derecho de petición con el pedido ya escrito. Lo que se marca no se guarda. En los casos de peligro no aparece: no se espera a reunir documentos. Los abogados del equipo aprobaron cómo se consigue cada papel ([`data/papeles.json`](data/papeles.json)) el 13 de diciembre de 2026.
+
 ## Derecho de petición con seguimiento
 
 Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
@@ -113,16 +118,17 @@ Muestra la mejor opción con su motivo y hasta dos alternativas. Si en el munici
 
 | Medida | Resultado |
 | --- | --- |
-| Categoría correcta | 62 de 63 |
-| Ruta correcta | 62 de 63 |
+| Categoría correcta | 63 de 63 |
+| Ruta correcta | 63 de 63 |
 | Riesgos detectados | 14 de 14 |
+| Explicaciones rechazadas por el verificador | 3 de 50; en esos casos se muestra la ficha sin el texto de la IA |
 | Tiempo promedio por caso | 5 segundos |
 
-**Relatos que la app no conocía:** los abogados escribieron aparte 30 relatos ([`data/casos_abogados.csv`](data/casos_abogados.csv)). La primera vez que la app los vio, acertó la ruta en 28 de 30 según el script. Después corregimos una falsa alarma de peligro («no me ha amenazado») y hoy acierta 29 de 30. El que falta no llega a una respuesta equivocada: la app hace una pregunta antes de remitir a una persona.
+**Relatos que la app no conocía:** los abogados escribieron aparte 30 relatos ([`data/casos_abogados.csv`](data/casos_abogados.csv)). La primera vez que la app los vio, acertó la ruta en 28 de 30 según el script. Después corregimos una falsa alarma de peligro («no me ha amenazado») y hoy acierta 29 de 30. En el que falta, los abogados esperaban que la app remitiera de una vez a una persona, y la app hace primero una pregunta. En otros dos muestra los contactos de emergencia aunque los abogados no los marcaron como riesgo: una persona a la que le cambiaron la chapa y otra a la que no le entregan la insulina. Esas rutas sí fueron las esperadas.
 
 **Cómo leer estas cifras:** el equipo escribió los 63 casos de la primera tabla mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
 
-El caso que falla es *"desde que el de al lado empezó a construir se me está rajando la pared de la sala"*: la app no está segura y lo remite a una persona, aunque la tabla sí tiene una ruta. El modelo no siempre responde igual: en otras corridas acertó entre 61 y 63.
+El modelo no siempre responde igual: en otras corridas acertó entre 61 y 63. Por ejemplo, en una de ellas *"desde que el de al lado empezó a construir se me está rajando la pared de la sala"* terminó remitido a una persona, aunque la tabla sí tiene una ruta.
 
 ## Privacidad
 
@@ -146,9 +152,13 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 | --- | --- |
 | Orientación en web y WhatsApp | Real |
 | Tabla de 43 rutas | Preparada por los abogados del equipo y firmada por el abogado Esteban Arce el 13 de diciembre. Si a alguna fila le falta la firma, la app muestra el aviso "Versión en construcción". |
-| Textos de consentimiento | Aprobados por los abogados el 13 de diciembre, salvo el aviso de voz. Falta nombrar al responsable de los datos y un correo de contacto. |
-| Documentos PDF | Reales. Formato pendiente de aprobación de los abogados. |
-| Datos del panel | **Simulados** para la demostración, con un aviso visible |
+| Textos de consentimiento | Aprobados por los abogados el 13 de diciembre, salvo el aviso de voz y la última versión del aviso de uso, que siguen en revisión. Falta nombrar al responsable de los datos y un correo de contacto. |
+| Documentos PDF para llevar | Reales. El formato y la lista de requisitos están pendientes de aprobación de los abogados. |
+| Guías y orientación breve de otros temas | Tomadas de las fichas de los abogados, pendientes de su aprobación final. |
+| Derecho de petición | Real. Formato aprobado por el abogado Esteban Arce. La persona entrega el escrito; la app no lo envía. Los avisos por WhatsApp están desactivados. |
+| Consultas del panel | **Simuladas** para la demostración, con un aviso visible |
+| Cifras del mapa del panel | Datos oficiales de 2025. Fuentes: Rama Judicial (SIERJU), Policía Nacional, MinJusticia y DANE |
+| Cuenta de demostración del panel | **Pública a propósito:** el correo y la contraseña aparecen en la pantalla de acceso para que el jurado pueda entrar. Solo ve datos agregados. Para quitarla, configura el secreto `DEMO_CORREO = "no"`. Las demás cuentas las crea el equipo y su contraseña nunca está en el repositorio. |
 | Estado de procesos judiciales | Consulta real a la Rama Judicial por medio de Croma |
 | Código de acceso al pasaporte | Llega por WhatsApp. Si `DEMO_MODE` está activo, aparece en pantalla con un aviso de "Modo demostración". |
 
@@ -171,7 +181,8 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 
 ```
 app.py            Orientación en la web
-paginas/          Mi pasaporte y Panel para entidades
+paginas/          Pedir a una entidad, Mi pasaporte y Tus datos
+web/              Panel para entidades
 core/             Flujo de orientación, sin depender del canal
 whatsapp/         Bot de WhatsApp
 data/             Rutas, remisiones, alertas, textos y casos
@@ -202,7 +213,7 @@ Con esa clave ya funciona la orientación. Lo demás es opcional:
 
 | Para usar | Configura |
 | --- | --- |
-| Estadísticas, panel y pasaporte | `DATABASE_URL` (PostgreSQL) |
+| Estadísticas, panel, pasaporte y seguimiento de peticiones | `DATABASE_URL` (PostgreSQL) |
 | Procesos judiciales | `CROMA_API_KEY` |
 | Contar el problema con la voz | `GROQ_API_KEY` ([console.groq.com](https://console.groq.com)); para WhatsApp, también en Render |
 | WhatsApp | `KAPSO_API_KEY`, `KAPSO_PHONE_NUMBER_ID` y `KAPSO_WEBHOOK_SECRET` |
@@ -230,6 +241,7 @@ python scripts/simular_registros.py
 pip install pytest httpx -r whatsapp/requirements.txt
 pytest
 python scripts/evaluar.py
+python scripts/evaluar.py --casos data/casos_abogados.csv
 ```
 
 `evaluar.py` llama a Claude y consume créditos. Las pruebas que usan base de datos solo corren si `TEST_DATABASE_URL` apunta a un PostgreSQL local.

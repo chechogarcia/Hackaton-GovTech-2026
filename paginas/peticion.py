@@ -33,10 +33,10 @@ def cambio() -> None:
 
 
 def empezar_de_nuevo() -> None:
-    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada", "pet_grupo"):
-        st.session_state.pop(clave, None)
-    # El estado del envío también pertenece exclusivamente a la petición anterior.
-    for clave in ("pet_enviada", "pet_enviando", "pet_entidad_sugerida"):
+    for clave in (
+        "pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada", "pet_grupo",
+        "pet_pista", "pet_enviada", "pet_enviando", "pet_entidad_sugerida",
+    ):
         st.session_state.pop(clave, None)
 
 
@@ -94,6 +94,9 @@ def preguntar_entidad(p: Peticion) -> None:
     fila = getattr(resultado, "fila", None)
     # El lugar al que enviamos, no el primer paso («Propuesta de pago…»). Vacío si es una línea telefónica.
     sugerida = ubicacion.lugar(fila) if fila and not resultado.riesgo else ""
+    if pista := st.session_state.get("pet_pista"):  # viene de «Pedir este papel»: lo tiene otra entidad
+        st.info(f"**Quién tiene el papel:** {pista}")
+        sugerida = ""
     if sugerida and not p.entidad:
         st.button(f"Usar: {sugerida}", on_click=lambda: setattr(p, "entidad", sugerida) or siguiente(),
                   width="stretch")

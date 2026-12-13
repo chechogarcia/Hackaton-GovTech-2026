@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cercanIA · Dónde se necesita la justicia (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F6F0E4;--papel:#FFFDF8;--verde:#075638;--bosque:#063D2A;--salvia:#A9BDA8;--naranja:#C8795B;--suave:#4E6355;--borde:rgba(6,61,42,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--crema);color:var(--bosque);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.vineta{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 100% at 38% 46%,transparent 52%,rgba(5,59,41,.08))}
+.titular{position:fixed;top:24px;left:32px;z-index:5;pointer-events:none;max-width:min(600px,calc(100% - 430px))}
+.titular small{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.titular small b{font:800 16px/1 Nunito;letter-spacing:-.01em;text-transform:none;color:var(--verde)}
+.migas{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:800 32px/1.1 Nunito;letter-spacing:-.025em;pointer-events:auto}
+.migas button{all:unset;cursor:pointer;color:var(--salvia);transition:color .2s}
+.migas button:hover{color:var(--verde)}
+.migas button.actual{color:var(--bosque);cursor:default;position:relative}
+.migas button.actual::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 90 3, 130 6 S 185 9, 198 4' fill='none' stroke='%23CA6A38' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;animation:subrayar .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes subrayar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.migas i{font-style:normal;color:var(--salvia);font-weight:600;opacity:.7}
+.metricas{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.metricas button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--bosque);background:rgba(252,252,244,.75);border:1px solid var(--borde);transition:background .2s,color .2s,border-color .2s}
+.metricas button:hover{background:var(--papel)}
+.metricas button.on{background:var(--verde);color:var(--papel);border-color:var(--verde)}
+.leyenda{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--suave)}
+.leyenda .rampa{flex:none;height:8px;width:120px;border-radius:4px}
+.ficha{position:fixed;right:28px;top:70px;width:350px;max-height:calc(100% - 200px);overflow:auto;z-index:5;background:var(--papel);border:1px solid var(--borde);border-radius:20px;padding:22px 22px 18px;box-shadow:0 30px 60px -34px rgba(5,59,41,.45);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
+.ficha.oculta{opacity:0;transform:translateY(10px)}
+.ficha .kicker{font-size:13px;font-weight:500;color:var(--suave)}
+.ficha h2{font:800 25px/1.1 Nunito;letter-spacing:-.02em;margin-top:6px}
+.cifra{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
+.cifra b{font:800 44px/1 Nunito;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--naranja)}
+.cifra span{color:var(--suave)}
+.sub{color:var(--suave);margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:14px;background:var(--borde);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.stats div{background:var(--papel);padding:9px 11px}
+.stats small{display:block;font-size:11px;color:var(--suave)}
+.stats b{font:700 17px/1.25 Nunito;font-variant-numeric:tabular-nums}
+.stats .alerta b{color:var(--naranja)}
+.tit-lista{margin-top:18px;font-size:13px;font-weight:600;color:var(--suave)}
+.lista{margin-top:6px;border-top:1px solid var(--borde)}
+.fila{all:unset;display:grid;grid-template-columns:1fr auto;gap:5px 10px;width:100%;padding:9px 0;border-bottom:1px solid var(--borde);cursor:pointer}
+.fila:hover .nom{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px}
+.fila .nom{font-weight:600}
+.fila .num{font-variant-numeric:tabular-nums;color:var(--suave)}
+.fila .barra{grid-column:1/-1;height:6px;border-radius:3px;background:#E6ECE2;overflow:hidden}
+.fila .barra i{display:block;height:100%;background:var(--verde);border-radius:3px;transform-origin:left;animation:crecer .9s cubic-bezier(.2,.8,.2,1) both}
+.fila:first-child .barra i{background:var(--naranja)}
+@keyframes crecer{from{transform:scaleX(0)}}
+.nota{margin-top:12px;font-size:12px;color:var(--suave)}
+.volver{all:unset;cursor:pointer;margin-top:14px;display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:13px;padding:9px 16px;border-radius:999px;background:var(--verde);color:var(--papel)}
+.tip{position:fixed;z-index:6;pointer-events:none;background:var(--bosque);color:var(--papel);border-radius:8px;padding:6px 10px;font-size:12.5px;white-space:nowrap;opacity:0;transform:translate(14px,14px);transition:opacity .15s}
+.tip b{font-weight:600}
+.tip span{opacity:.75;margin-left:6px}
+/* Etiquetas: un punto sobre la pieza, un tallo fino y el texto con halo, sin cajas */
+.etq{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .5s}
+.etq .txt{white-space:nowrap;font:700 13.5px/1.1 Nunito;letter-spacing:-.01em;color:var(--bosque);text-shadow:0 0 3px var(--crema),0 0 8px var(--crema),0 0 14px var(--crema);position:relative}
+.etq .txt span{color:var(--naranja);margin-left:6px;font-variant-numeric:tabular-nums}
+.etq .tallo{width:1px;height:34px;margin-top:5px;background:linear-gradient(var(--bosque),rgba(5,59,41,.25));transform-origin:bottom;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.etq .punto{width:7px;height:7px;border-radius:50%;background:var(--papel);border:1.5px solid var(--bosque);margin-bottom:-3.5px}
+.etq.on .tallo{transform:scaleY(1)}
+.etq svg{position:absolute;right:-24px;top:-18px;width:24px;height:24px;overflow:visible}
+.etq svg path{fill:none;stroke:var(--naranja);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1) .3s}
+.etq.on svg path{stroke-dashoffset:0}
+.ola{position:fixed;left:0;right:0;bottom:0;height:104px;z-index:3;pointer-events:none}
+.ola svg{width:100%;height:100%;display:block}
+.pie{position:fixed;left:32px;right:32px;bottom:15px;z-index:5;display:flex;justify-content:space-between;gap:24px;font-size:11.5px;color:rgba(252,252,244,.8)}
+.pie b{color:var(--papel);font-weight:600}
+.cargando{position:fixed;inset:0;display:grid;place-items:center;z-index:9;color:var(--suave);font:500 15px Inter;background:var(--crema);transition:opacity .6s}
+.lil-gui.root{--background-color:#FCFCF4;--text-color:#053B29;--title-background-color:#F5EEE2;--title-text-color:#053B29;--widget-color:#E9EEE4;--hover-color:#DCE5D6;--focus-color:#C9D6C4;--number-color:#CA6A38;--string-color:#065536;--font-family:Inter,system-ui,sans-serif;border-radius:12px;overflow:hidden;top:18px!important;right:28px!important;box-shadow:0 20px 40px -24px rgba(5,59,41,.45)}
+/* Dentro del portal: el portal pone el título, las cifras, la leyenda y la ficha. Aquí queda solo el territorio. */
+body.embebido .titular,body.embebido .ficha,body.embebido .pie,body.embebido .ola,body.embebido .vineta,body.embebido .lil-gui{display:none!important}
+body.embebido .tip{background:#1D2520;color:#F6F0E4;border-radius:9px;padding:7px 11px;font:400 12.5px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
+body.embebido .tip span{font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:-.02em;opacity:.8}
+body.embebido .etq .txt{font:600 13px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#1D2520}
+body.embebido .etq .txt span{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;letter-spacing:-.03em}
+body.embebido .cargando{font:500 14px Inter,system-ui,sans-serif;color:#646C64}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "lil-gui":"https://cdn.jsdelivr.net/npm/lil-gui@0.20.0/dist/lil-gui.esm.min.js"
+}}
+</script>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has('embebido'))document.body.classList.add('embebido')</script>
+<canvas id="lienzo" tabindex="0"></canvas>
+<div class="vineta"></div>
+<div class="cargando" id="cargando">Cargando el mapa…</div>
+<div class="titular">
+  <small><b>cercanIA</b> Portal de entidades · dónde se necesita la justicia</small>
+  <nav class="migas" id="migas"></nav>
+  <div class="metricas" id="metricas"></div>
+  <div class="leyenda" id="leyenda"></div>
+</div>
+<aside class="ficha oculta" id="ficha"></aside>
+<div class="tip" id="tip"></div>
+<div class="ola"><svg viewBox="0 0 1440 104" preserveAspectRatio="none"><path d="M0 46 C 220 16, 470 78, 720 48 S 1180 18, 1440 42 L1440 104 L0 104 Z" fill="#A8BBA7"/><path d="M0 70 C 260 44, 520 96, 790 70 S 1250 54, 1440 66 L1440 104 L0 104 Z" fill="#065536"/></svg></div>
+<div class="pie"><span><b>Clic</b> para entrar · <b>Esc</b> para salir · <b>arrastra</b> para girar</span><span id="fuente"></span></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import GUI from 'lil-gui';
+
+/*
+ * Cada departamento (y, al entrar, cada municipio) es una pieza con su forma exacta, dibujada como un plano
+ * de arquitecto: color plano sin brillo, contorno de tinta, paredes rayadas a pluma y sombra seca en la mesa.
+ * La altura y el color dicen la cifra elegida. Todas las piezas de un nivel van en una sola malla y las
+ * alturas se mueven en la geometría real, así el clic y la sombra trabajan sobre lo que se ve.
+ */
+
+// ---------- utilidades ----------
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const entero = n => Math.round(n).toLocaleString('es-CO');
+const E = {
+  inOut: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  inOutQuart: t => t < .5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2,
+  out: t => 1 - Math.pow(1 - t, 3),
+  outBack: t => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+};
+const estilo = {
+  fondo: '#F6F0E4', bajo: '#DCE8DC', medio: '#F3EDE0', arena: '#EBCDA4', alto: '#C8795B', cumbre: '#A24E2E', tinta: '#063D2A',
+  altoPiezas: 1, linea: .62, rayado: .2, muro: .8, luzAz: 320, luzAlt: 55, sombras: true, sombraOp: .1, vel: 1,
+};
+const EMBEBIDO = document.body.classList.contains('embebido');
+if (EMBEBIDO) estilo.fondo = '#F5F2EB';
+const tweens = [];
+function tween(obj, key, to, { dur = 900, delay = 0, ease = E.inOut, done } = {}) {
+  for (let i = tweens.length - 1; i >= 0; i--) if (tweens[i].obj === obj && tweens[i].key === key) tweens.splice(i, 1);
+  tweens.push({ obj, key, to, dur: dur / estilo.vel, start: performance.now() + delay / estilo.vel, ease, done, from: null });
+}
+function correrTweens(now) {
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const t = tweens[i];
+    if (now < t.start) continue;
+    if (t.from === null) t.from = t.obj[t.key];
+    const p = clamp((now - t.start) / t.dur);
+    t.obj[t.key] = t.from + (t.to - t.from) * t.ease(p);
+    if (p >= 1) { tweens.splice(i, 1); t.done && t.done(); }
+  }
+}
+
+// ---------- color: rampa en OKLab (sin tonos sucios entre verde y naranja) ----------
+const aLab = c => { const l = Math.cbrt(.4122214708 * c.r + .5363325363 * c.g + .0514459929 * c.b), m = Math.cbrt(.2119034982 * c.r + .6806995451 * c.g + .1073969566 * c.b), s = Math.cbrt(.0883024619 * c.r + .2817188376 * c.g + .6299787005 * c.b);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
+const deLab = ([L, a, b], out) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  return out.setRGB(Math.max(0, 4.0767416621 * l - 3.3077115913 * m + .2309699292 * s), Math.max(0, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s), Math.max(0, -.0041960863 * l - .7034186147 * m + 1.707614701 * s)); };
+const PARADAS = [0, .35, .6, .8, 1];
+let rampaLab = [];
+const prepararRampa = () => { rampaLab = ['bajo', 'medio', 'arena', 'alto', 'cumbre'].map(k => aLab(new THREE.Color(estilo[k]))); };
+function rampa(t, out = new THREE.Color()) {
+  t = clamp(t);
+  let i = 0; while (i < PARADAS.length - 2 && t > PARADAS[i + 1]) i++;
+  const f = (t - PARADAS[i]) / (PARADAS[i + 1] - PARADAS[i]), a = rampaLab[i], b = rampaLab[i + 1];
+  return deLab([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], out);
+}
+
+// ---------- escena ----------
+const lienzo = $('#lienzo');
+const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NoToneMapping;  // los colores salen exactos: no hay luz que los cambie
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;  // sombra de borde seco, como recortada
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(26, innerWidth / innerHeight, 1, 6000);
+const luz = new THREE.DirectionalLight(0xffffff, 1);  // solo proyecta la sombra en la mesa
+luz.castShadow = true;
+luz.shadow.mapSize.set(4096, 4096);
+luz.shadow.bias = -.0008;
+luz.shadow.normalBias = .04;
+scene.add(luz, luz.target);
+const mesa = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshBasicMaterial());
+mesa.rotation.x = -Math.PI / 2; mesa.position.y = -.12;
+const sombraMesa = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.ShadowMaterial({ opacity: .1, color: 0x053b29 }));
+sombraMesa.rotation.x = -Math.PI / 2; sombraMesa.position.y = -.01; sombraMesa.receiveShadow = true;
+scene.add(mesa, sombraMesa);
+
+// Tapas de color plano; paredes un tono más oscuro con rayado diagonal a pluma, fijo en pantalla.
+const tinta = { value: new THREE.Color('#053B29') }, rayado = { value: .2 }, muro = { value: .8 }, paso = { value: 5 };
+const materialPieza = () => new THREE.ShaderMaterial({
+  uniforms: { uTinta: tinta, uRayado: rayado, uMuro: muro, uPaso: paso },
+  vertexColors: true,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,  // la tinta de los bordes queda encima
+  vertexShader: `attribute float aLado; varying vec3 vCol; varying float vLado;
+    void main() { vCol = color; vLado = aLado; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform vec3 uTinta; uniform float uRayado, uMuro, uPaso; varying vec3 vCol; varying float vLado;
+    void main() {
+      vec3 c = vCol;
+      if (vLado > .5) {
+        c = mix(c * uMuro, uTinta, .06);
+        float d = abs(fract((gl_FragCoord.x + gl_FragCoord.y) / uPaso) - .5) * uPaso;
+        c = mix(c, uTinta, (1. - smoothstep(.4, 1.1, d)) * uRayado);
+      }
+      gl_FragColor = vec4(c, 1.);
+      #include <colorspace_fragment>
+    }`,
+});
+
+const controls = new OrbitControls(camera, lienzo);
+Object.assign(controls, { enableDamping: true, dampingFactor: .08, minPolarAngle: .12, maxPolarAngle: 1.2, enablePan: false, rotateSpeed: .5 });
+
+// ---------- proyección y geometría plana ----------
+const LON0 = -73.3, LAT0 = 4.6, ESC = 10, KX = Math.cos(LAT0 * Math.PI / 180);
+const px = lon => (lon - LON0) * KX * ESC, py = lat => (lat - LAT0) * ESC;
+function limites(polys) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of polys) for (const [lo, la] of p[0]) { const x = px(lo), y = py(la); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+}
+const areaAnillo = r => { let a = 0; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; a += x1 * y2 - x2 * y1; } return a / 2; };
+function centroide(polys) {  // centro del anillo más grande
+  const r = polys.map(p => p[0].map(([lo, la]) => [px(lo), py(la)])).sort((a, b) => Math.abs(areaAnillo(b)) - Math.abs(areaAnillo(a)))[0];
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length], f = x1 * y2 - x2 * y1; a += f; cx += (x1 + x2) * f; cy += (y1 + y2) * f; }
+  return { x: cx / (3 * a), y: cy / (3 * a) };
+}
+function simplificar(pts, tol) {  // Douglas–Peucker sobre un anillo
+  const r = pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1] ? pts.slice(0, -1) : pts;
+  if (r.length < 6) return r;
+  const keep = new Uint8Array(r.length); keep[0] = keep[r.length - 1] = 1;
+  const pila = [[0, r.length - 1]];
+  while (pila.length) {
+    const [a, b] = pila.pop(), [ax, ay] = r[a], [bx, by] = r[b], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1e-9;
+    let dmax = 0, im = -1;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs((r[i][0] - ax) * dy - (r[i][1] - ay) * dx) / L; if (d > dmax) { dmax = d; im = i; } }
+    if (dmax > tol) { keep[im] = 1; pila.push([a, im], [im, b]); }
+  }
+  return r.filter((_, i) => keep[i]);
+}
+function chaikin(r, veces = 2) {  // redondea el zigzag de los límites para que las paredes queden limpias
+  for (let v = 0; v < veces; v++) {
+    const o = [];
+    for (let i = 0; i < r.length; i++) { const [ax, ay] = r[i], [bx, by] = r[(i + 1) % r.length]; o.push([ax * .75 + bx * .25, ay * .75 + by * .25], [ax * .25 + bx * .75, ay * .25 + by * .75]); }
+    r = o;
+  }
+  return r;
+}
+// ---------- una capa de piezas ----------
+const tmpC = new THREE.Color(), tintaC = new THREE.Color('#053B29'), fondoC = new THREE.Color();
+class Capa {
+  constructor(piezas, tol, levante) {
+    this.piezas = piezas; this.levante = levante;
+    const minimo = tol * tol * 20, geos = [], lp = [], lk = [], lz = [];
+    piezas.forEach((p, k) => {
+      for (const rings of p.polys) {
+        const anillo = r => simplificar(r.map(([lo, la]) => [px(lo), py(la)]), tol);
+        const ext = anillo(rings[0]);
+        if (ext.length < 3 || Math.abs(areaAnillo(ext)) < minimo) continue;
+        const forma = new THREE.Shape(ext.map(([x, y]) => new THREE.Vector2(x, y))), contornos = [ext];
+        for (const h of rings.slice(1)) { const r = anillo(h); if (r.length >= 3 && Math.abs(areaAnillo(r)) > minimo) { forma.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y)))); contornos.push(r); } }
+        const g = new THREE.ExtrudeGeometry(forma, { depth: 1, steps: 1, curveSegments: 1, bevelEnabled: false });
+        g.deleteAttribute('uv'); g.clearGroups();
+        g.setAttribute('aPieza', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(k), 1));
+        geos.push(g);
+        for (const r of contornos) for (let i = 0; i < r.length; i++) {  // tinta: contorno arriba y abajo de cada pieza
+          const [ax, ay] = r[i], [bx, by] = r[(i + 1) % r.length];
+          for (const z of [0, 1]) { lp.push(ax, 0, -ay, bx, 0, -by); lk.push(k, k); lz.push(z, z); }
+        }
+      }
+    });
+    const geo = mergeGeometries(geos); geos.forEach(g => g.dispose());
+    const P = geo.attributes.position.array, N = geo.attributes.normal.array, n = P.length / 3;
+    this.z = new Float32Array(n); this.pid = geo.attributes.aPieza.array;
+    const lado = new Float32Array(n);
+    for (let i = 0; i < n; i++) {  // de "extruido en Z" a "Y hacia arriba"
+      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+      this.z[i] = z; P[i * 3] = x; P[i * 3 + 1] = 0; P[i * 3 + 2] = -y;
+      lado[i] = Math.abs(N[i * 3 + 2]) > .5 ? 0 : 1;
+    }
+    geo.deleteAttribute('normal');
+    geo.setAttribute('aLado', new THREE.BufferAttribute(lado, 1));
+    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5);
+    this.geo = geo;
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lp), 3));
+    lg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(lp.length), 3));
+    lg.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5);
+    this.lgeo = lg; this.lk = Uint16Array.from(lk); this.lz = Uint8Array.from(lz);
+    this.alto = new Float32Array(piezas.length); this.lev = new Float32Array(piezas.length);
+    this.colA = piezas.map(() => new THREE.Color()); this.colB = piezas.map(() => new THREE.Color());
+    this.e = { mezcla: 1, fade: 0 }; this.hover = -1; this.sel = -1;
+    this.malla = new THREE.Mesh(geo, materialPieza());
+    this.malla.castShadow = true; this.malla.frustumCulled = false;
+    this.tinta = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: estilo.linea, depthWrite: false }));
+    this.tinta.frustumCulled = false; this.tinta.renderOrder = 1;
+    scene.add(this.malla, this.tinta);
+  }
+  colores(fn) {  // fija el color de destino; con mezcla = 0 el cambio se anima
+    this.piezas.forEach((p, k) => { this.colA[k].lerp(this.colB[k], this.e.mezcla); fn(p, this.colB[k]); });
+  }
+  activa() { for (let k = 0; k < this.alto.length; k++) if (this.alto[k] > 1e-4) return true; return false; }
+  actualizar() {
+    const vis = this.activa();
+    this.malla.visible = this.tinta.visible = vis;
+    if (!vis) return;
+    const P = this.geo.attributes.position.array, C = this.geo.attributes.color.array, esc = estilo.altoPiezas, n = P.length / 3, np = this.piezas.length;
+    const pc = new Float32Array(np * 3), lc = new Float32Array(np * 3), H = new Float32Array(np);
+    fondoC.set(estilo.fondo);
+    for (let k = 0; k < np; k++) {
+      tmpC.copy(this.colA[k]).lerp(this.colB[k], this.e.mezcla);
+      if (k === this.hover) tmpC.lerp(tintaC, .1);
+      let f = this.e.fade;
+      if (this.sel >= 0 && k !== this.sel) f = 1 - (1 - f) * .45;
+      tmpC.lerp(fondoC, f);
+      pc[k * 3] = tmpC.r; pc[k * 3 + 1] = tmpC.g; pc[k * 3 + 2] = tmpC.b;
+      tmpC.copy(tintaC).lerp(fondoC, f * .85);
+      lc[k * 3] = tmpC.r; lc[k * 3 + 1] = tmpC.g; lc[k * 3 + 2] = tmpC.b;
+      H[k] = this.alto[k] <= 1e-4 ? -20 : this.alto[k] * esc + this.lev[k] * this.levante;
+    }
+    for (let i = 0; i < n; i++) {
+      const k = this.pid[i];
+      P[i * 3 + 1] = H[k] < 0 ? -20 : this.z[i] * H[k];
+      C[i * 3] = pc[k * 3]; C[i * 3 + 1] = pc[k * 3 + 1]; C[i * 3 + 2] = pc[k * 3 + 2];
+    }
+    const LP = this.lgeo.attributes.position.array, LC = this.lgeo.attributes.color.array;
+    for (let i = 0; i < this.lk.length; i++) {
+      const k = this.lk[i];
+      LP[i * 3 + 1] = H[k] < 0 ? -20 : this.lz[i] ? H[k] : H[k] * .002;
+      LC[i * 3] = lc[k * 3]; LC[i * 3 + 1] = lc[k * 3 + 1]; LC[i * 3 + 2] = lc[k * 3 + 2];
+    }
+    this.geo.attributes.position.needsUpdate = this.geo.attributes.color.needsUpdate = true;
+    this.lgeo.attributes.position.needsUpdate = this.lgeo.attributes.color.needsUpdate = true;
+  }
+  liberar() { scene.remove(this.malla, this.tinta); this.geo.dispose(); this.lgeo.dispose(); this.malla.material.dispose(); this.tinta.material.dispose(); }
+}
+
+// ---------- datos ----------
+const datos = await fetch('datos-reales.json').then(r => r.json());
+$('#fuente').textContent = 'Fuentes: ' + datos.fuente + ' San Andrés y Providencia aún no está en el mapa.';
+const mpios = datos.mpios.map(m => ({
+  id: m.c, nombre: m.n, dptoId: m.d, polys: m.p, nivel: 'mpio',
+  v: Object.fromEntries(datos.k.map((k, i) => [k, m.v[i]])), pos: { x: px(m.lon), y: py(m.lat) },
+}));
+const dptos = datos.dptos.map((d, k) => {
+  const b = limites(d.p);
+  return { id: d.c, nombre: d.n, polys: d.p, nivel: 'dpto', idx: k, b, R: Math.hypot(b.w, b.h) / 2, idxProm: d.idx, pos: centroide(d.p), mpios: mpios.filter(m => m.dptoId === d.c) };
+});
+for (const d of dptos) d.mpios.forEach((m, k) => { m.idx = k; m.padre = d; });
+const PAIS = (() => { const b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (const d of dptos) { b.x0 = Math.min(b.x0, d.b.x0); b.x1 = Math.max(b.x1, d.b.x1); b.y0 = Math.min(b.y0, d.b.y0); b.y1 = Math.max(b.y1, d.b.y1); } return { ...b, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, w: b.x1 - b.x0, h: b.y1 - b.y0 }; })();
+const R_PAIS = Math.hypot(PAIS.w, PAIS.h) / 2;
+mesa.position.y = -R_PAIS * .002;
+
+// Las cifras que puede mostrar el mapa. En todas, más alto = más urgente.
+const METRICAS = {
+  idx:  { corto: 'Zona caliente', largo: 'Índice de zona caliente', unidad: 'de 100', unidadPais: 'de 100 · promedio municipal', desc: 'Mezcla demanda, distancia a la ayuda gratuita y hogares sin internet', gamma: 1.6, lo: 20, hi: 84 },
+  d100: { corto: 'Demanda', largo: 'Demanda de justicia por habitante', unidad: 'por 100.000 hab.', unidadPais: 'por 100.000 hab.', desc: 'Procesos, denuncias y conciliaciones por cada 100.000 habitantes', gamma: 1.2 },
+  ipj:  { corto: 'Congestión', largo: 'Procesos represados por juzgado', unidad: 'procesos por juzgado', unidadPais: 'procesos por juzgado', desc: 'Procesos en inventario al cierre de 2025, por juzgado', gamma: 1.2 },
+  km:   { corto: 'Lejanía', largo: 'Distancia a la ayuda gratuita', unidad: 'al consultorio gratuito', unidadPais: 'promedio por habitante', desc: 'Km en línea recta al consultorio jurídico gratuito más cercano', gamma: 1 },
+  dem:  { corto: 'Volumen', largo: 'Demanda de justicia 2025', unidad: 'procesos y solicitudes', unidadPais: 'procesos y solicitudes', desc: 'Total de procesos, denuncias y conciliaciones del año', gamma: 1.8, log: true },
+};
+for (const [k, M] of Object.entries(METRICAS)) {
+  M.tr = M.log ? v => Math.log10(1 + v) : v => v;
+  const vals = mpios.map(m => m.v[k]).filter(v => v != null).map(M.tr).sort((a, b) => a - b);
+  M.lo ??= M.log ? vals[Math.floor(vals.length * .02)] : 0;
+  M.hi ??= M.log ? vals[vals.length - 1] : vals[Math.floor(vals.length * .97)];
+  M.t = v => v == null ? 0 : Math.pow(clamp((M.tr(v) - M.lo) / (M.hi - M.lo)), M.gamma);
+}
+const P75 = {};
+for (const k of ['d100', 'ipj', 'km', 'sinnet']) { const v = mpios.map(m => m.v[k]).filter(x => x != null).sort((a, b) => a - b); P75[k] = v[Math.floor(v.length * .75)]; }
+function agregado(k, ms, d) {
+  const s = key => ms.reduce((a, m) => a + (m.v[key] || 0), 0);
+  if (k === 'idx') return d?.idxProm ?? ms.reduce((a, m) => a + m.v.idx, 0) / ms.length;
+  if (k === 'dem') return s('dem');
+  if (k === 'd100') return s('dem') / Math.max(1, s('pob')) * 1e5;
+  if (k === 'ipj') return s('inv') / Math.max(1, s('juz'));
+  if (k === 'km') return ms.reduce((a, m) => a + (m.v.km || 0) * (m.v.pob || 0), 0) / Math.max(1, s('pob'));
+}
+const fmtV = (k, v) => v == null ? '—' : k === 'idx' ? v.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : k === 'sinnet' ? Math.round(v) + ' %' : k === 'km' ? entero(v) + ' km' : entero(v);
+let metrica = 'idx';
+function ordenar() {
+  const M = METRICAS[metrica];
+  for (const d of dptos) d.val = agregado(metrica, d.mpios, d);
+  const tv = dptos.map(d => M.tr(d.val)), lo = Math.min(...tv), hi = Math.max(...tv);
+  for (const d of dptos) d.t = Math.pow((M.tr(d.val) - lo) / Math.max(1e-9, hi - lo), 1.15);  // entre departamentos
+  [...dptos].sort((a, b) => b.val - a.val).forEach((d, i) => d.rank = i + 1);
+  for (const m of mpios) { m.val = m.v[metrica]; m.t = M.t(m.val); }  // escala nacional de municipios
+  [...mpios].sort((a, b) => (b.val ?? -1) - (a.val ?? -1)).forEach((m, i) => m.rank = i + 1);
+}
+const altoDpto = d => R_PAIS * (.008 + .07 * d.t);
+const altoMpio = m => Math.max(m.padre.R, 5) * (.012 + .15 * m.t);
+const GHOST = () => R_PAIS * .0026;
+
+// ---------- capas ----------
+let nacional = null;
+const capas = {};
+const capaDe = d => capas[d.id] ??= new Capa(d.mpios, Math.max(d.R, 5) * .0012, Math.max(d.R, 5) * .018);
+
+// ---------- cámara ----------
+function encuadre(b, elev = 50, hmax = 0, az = -14) {
+  const A = innerWidth / innerHeight, f = THREE.MathUtils.degToRad(camera.fov) / 2, el = THREE.MathUtils.degToRad(elev);
+  const panel = EMBEBIDO ? 0 : innerWidth > 640 ? ($('#ficha').offsetWidth || 350) + 50 : 0, arriba = EMBEBIDO ? 70 : 150, abajo = EMBEBIDO ? 64 : 96;  // deja libre el espacio de la ficha
+  const util = (innerWidth - panel - (EMBEBIDO ? 24 : 60)) / innerWidth, utilV = (innerHeight - arriba - abajo) / innerHeight;
+  const azr = THREE.MathUtils.degToRad(az), ca = Math.abs(Math.cos(azr)), sa = Math.abs(Math.sin(azr));
+  const halfW = (b.w * ca + b.h * sa) / 2 * 1.06, halfD = (b.w * sa + b.h * ca) / 2 * 1.06;
+  const dV = (halfD * Math.sin(el) + hmax * Math.cos(el) * .6) / (Math.tan(f) * utilV);
+  const dH = halfW / (Math.tan(f) * A * util);
+  const d = Math.max(dV, dH) * 1.03;
+  const target = new THREE.Vector3(b.cx, hmax * .2, -b.cy);
+  const visW = 2 * d * Math.tan(f) * A, visH = 2 * d * Math.tan(f);
+  target.addScaledVector(new THREE.Vector3(Math.cos(azr), 0, -Math.sin(azr)), visW * (panel / innerWidth) / 2);
+  target.addScaledVector(new THREE.Vector3(Math.sin(azr), 0, Math.cos(azr)), -visH * ((arriba - abajo) / 2 / innerHeight) / Math.sin(el));
+  const pos = new THREE.Vector3(Math.sin(azr) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(azr) * Math.cos(el) * d).add(target);
+  return { pos, target, d };
+}
+let vuelo = null;
+function volar(enc, dur = 1600) {
+  vuelo = { p0: camera.position.clone(), t0: controls.target.clone(), p1: enc.pos, t1: enc.target, start: performance.now(), dur: dur / estilo.vel };
+  controls.enabled = false; controls.minDistance = enc.d * .4; controls.maxDistance = enc.d * 1.8;
+}
+function correrVuelo(now) {
+  if (!vuelo) return;
+  const p = clamp((now - vuelo.start) / vuelo.dur), e = E.inOutQuart(p);
+  camera.position.lerpVectors(vuelo.p0, vuelo.p1, e);
+  camera.position.y += Math.sin(Math.PI * e) * vuelo.p0.distanceTo(vuelo.p1) * .1;
+  controls.target.lerpVectors(vuelo.t0, vuelo.t1, e);
+  camera.lookAt(controls.target);
+  if (p >= 1) { vuelo = null; controls.enabled = true; }
+}
+const encPais = () => encuadre(PAIS, 50, R_PAIS * .07 * estilo.altoPiezas);
+const encDpto = d => encuadre(d.b, 54, Math.max(d.R, 5) * .17 * estilo.altoPiezas);
+const masAlto = ms => ms.reduce((a, m) => (m.val ?? -1) > (a?.val ?? -1) ? m : a, null);
+
+// ---------- coreografía ----------
+// Las piezas suben en ola desde un punto; cada una con un leve rebote.
+function subir(capa, piezas, alturaDe, origen, radio, { base = 0, paso = 650, dur = 1000 } = {}) {
+  piezas.forEach((p, k) => {
+    const d = Math.hypot(p.pos.x - origen.x, p.pos.y - origen.y) / radio;
+    tween(capa.alto, k, alturaDe(p), { dur, delay: base + clamp(d) * paso, ease: E.inOutQuart });
+  });
+}
+let nivel = 'pais', dptoActual = null, mpioActual = null;
+function colorearNacional() { nacional.colores((d, c) => rampa(d.t, c)); }
+function colorearDpto(d) { capaDe(d).colores((m, c) => rampa(m.t, c)); }
+function animarColor(capa, dur = 900) { capa.e.mezcla = 0; tween(capa.e, 'mezcla', 1, { dur }); }
+function irPais() {
+  const d = dptoActual;
+  nivel = 'pais'; dptoActual = null; mpioActual = null;
+  if (d) {
+    const c = capaDe(d); c.sel = -1;
+    c.piezas.forEach((_, k) => tween(c.alto, k, 0, { dur: 450, delay: Math.random() * 150, ease: E.inOut }));
+    nacional.alto[d.idx] = 0;
+  }
+  tween(nacional.e, 'fade', 0, { dur: 700, delay: 200 });
+  subir(nacional, dptos, altoDpto, d ? d.pos : { x: PAIS.cx, y: PAIS.cy }, R_PAIS * 1.4, { base: 250, paso: 500, dur: 900 });
+  volar(encPais());
+  ui();
+}
+function entrarDpto(d) {
+  const antes = dptoActual;
+  nivel = 'dpto'; dptoActual = d; mpioActual = null;
+  if (antes && antes !== d) { const ca = capaDe(antes); ca.sel = -1; ca.piezas.forEach((_, k) => tween(ca.alto, k, 0, { dur: 400 })); }
+  dptos.forEach((x, k) => tween(nacional.alto, k, 0, { dur: x === d ? 350 : 700, delay: x === d ? 0 : 100 + Math.random() * 200, ease: E.inOut }));  // el departamento queda solo en la mesa
+  const c = capaDe(d);
+  c.sel = -1;
+  colorearDpto(d); c.e.mezcla = 1;
+  const pico = masAlto(d.mpios) || d;
+  subir(c, d.mpios, altoMpio, pico.pos, d.R * 1.6, { base: 300, paso: 700, dur: 950 });
+  volar(encDpto(d));
+  ui();
+}
+function entrarMpio(m) {
+  nivel = 'mpio'; mpioActual = m;
+  const c = capaDe(dptoActual);
+  c.sel = m.idx;
+  const b = limites(m.polys), lado = dptoActual.R * .9;
+  volar(encuadre({ ...b, w: Math.max(b.w * 2, lado), h: Math.max(b.h * 2, lado) }, 58, Math.max(dptoActual.R, 5) * .235), 1300);
+  ui(); pedir();
+}
+function salirMpio() {
+  nivel = 'dpto'; mpioActual = null;
+  capaDe(dptoActual).sel = -1;
+  volar(encDpto(dptoActual), 1300);
+  ui(); pedir();
+}
+function atras() { if (nivel === 'mpio') salirMpio(); else if (nivel === 'dpto') irPais(); }
+function cambiarMetrica(k) {
+  if (k === metrica) return;
+  metrica = k;
+  ordenar();
+  colorearNacional(); animarColor(nacional);
+  const orden = [...dptos].sort((a, b) => a.rank - b.rank);
+  if (nivel === 'pais') orden.forEach((d, i) => tween(nacional.alto, d.idx, altoDpto(d), { dur: 1000, delay: i * 18, ease: E.inOut }));
+  if (dptoActual) {
+    const c = capaDe(dptoActual);
+    colorearDpto(dptoActual); animarColor(c);
+    [...dptoActual.mpios].sort((a, b) => a.rank - b.rank).forEach((m, i) => tween(c.alto, m.idx, altoMpio(m), { dur: 1000, delay: Math.min(i * 8, 500), ease: E.inOut }));
+  }
+  etqLista = null;
+  pintarMetricas(); leyenda(); ui();
+}
+
+// ---------- panel ----------
+function pintarMetricas() {
+  $('#metricas').innerHTML = Object.entries(METRICAS).map(([k, M]) => `<button class="${k === metrica ? 'on' : ''}" data-metrica="${k}">${M.corto}</button>`).join('');
+}
+function leyenda() {
+  const paradas = PARADAS.map(t => `#${rampa(t).getHexString(THREE.SRGBColorSpace)} ${t * 100}%`).join(',');
+  $('#leyenda').innerHTML = `<span class="rampa" style="background:linear-gradient(90deg,${paradas})"></span><span>${METRICAS[metrica].desc}. Más alto, más urgente.</span>`;
+}
+function filas(items, max = 7) {
+  const lista = items.filter(h => h.val != null).sort((a, b) => b.val - a.val).slice(0, max);
+  const tope = Math.max(1e-9, ...lista.map(h => h.val));
+  return `<div class="lista">${lista.map((h, i) => `<button class="fila" data-pieza="${h.nivel}:${h.id}"><span class="nom">${h.nombre}</span><span class="num">${fmtV(metrica, h.val)}</span><span class="barra"><i style="width:${h.val / tope * 100}%;animation-delay:${i * 60}ms"></i></span></button>`).join('')}</div>`;
+}
+const STATS = [['dem', 'Demanda 2025'], ['d100', 'Por 100.000 hab.'], ['juz', 'Juzgados'], ['ipj', 'Represados por juzgado'], ['casas', 'Casas de justicia'], ['cons', 'Consultorios jurídicos'], ['km', 'Ayuda gratuita a'], ['sinnet', 'Hogares sin internet']];
+const celda = (k, nombre, v) => `<div class="${P75[k] != null && v != null && v >= P75[k] && v > 0 ? 'alerta' : ''}"><small>${nombre}</small><b>${fmtV(k, v)}</b></div>`;
+function contenidoFicha() {
+  const M = METRICAS[metrica];
+  if (nivel === 'pais') {
+    return `<div class="kicker">Colombia · 2025</div><h2>${M.largo}</h2><div class="cifra"><b>${fmtV(metrica, agregado(metrica, mpios))}</b><span>${M.unidadPais}</span></div>
+      <p class="sub">${entero(mpios.length)} municipios · ${entero(agregado('dem', mpios))} procesos y solicitudes en el año</p>
+      <div class="tit-lista">Departamentos más altos</div>${filas(dptos)}`;
+  }
+  const d = dptoActual;
+  if (nivel === 'dpto') {
+    const sinCasa = d.mpios.filter(m => !m.v.casas).length, s = k => d.mpios.reduce((a, m) => a + (m.v[k] || 0), 0);
+    return `<div class="kicker">Departamento · puesto ${d.rank} de ${dptos.length}</div><h2>${d.nombre}</h2>
+      <div class="cifra"><b>${fmtV(metrica, d.val)}</b><span>${M.unidad}</span></div>
+      <div class="stats"><div><small>Demanda 2025</small><b>${entero(s('dem'))}</b></div><div><small>Juzgados</small><b>${entero(s('juz'))}</b></div>
+      <div><small>Casas de justicia</small><b>${entero(s('casas'))}</b></div><div><small>Consultorios jurídicos</small><b>${entero(s('cons'))}</b></div></div>
+      <p class="nota">${sinCasa} de ${d.mpios.length} municipios no tienen casa de justicia.</p>
+      <div class="tit-lista">Municipios más altos</div>${filas(d.mpios)}<button class="volver" data-ir="pais">← Colombia</button>`;
+  }
+  const m = mpioActual;
+  return `<div class="kicker">Municipio · ${d.nombre}</div><h2>${m.nombre}</h2>
+    <div class="cifra"><b>${fmtV(metrica, m.val)}</b><span>${M.unidad}</span></div>
+    <p class="sub">Puesto ${entero(m.rank)} de ${entero(mpios.length)} municipios</p>
+    <div class="stats">${STATS.map(([k, n]) => celda(k, n, m.v[k])).join('')}</div>
+    <p class="nota">En naranja, lo que está en el cuarto más alto del país. Población: censo 2018; distancias en línea recta.</p>
+    <button class="volver" data-ir="dpto">← ${d.nombre}</button>`;
+}
+function ui() {
+  const migas = [`<button class="${nivel === 'pais' ? 'actual' : ''}" data-ir="pais">Colombia</button>`];
+  if (dptoActual) migas.push(`<i>/</i><button class="${nivel === 'dpto' ? 'actual' : ''}" data-ir="dpto">${dptoActual.nombre}</button>`);
+  if (mpioActual) migas.push(`<i>/</i><button class="actual">${mpioActual.nombre}</button>`);
+  $('#migas').innerHTML = migas.join('');
+  $('#tip').style.opacity = 0;  // al cambiar de nivel, el nombre bajo el puntero se vuelve a calcular
+  const ficha = $('#ficha');
+  ficha.classList.add('oculta');
+  clearTimeout(ui.t);
+  ui.t = setTimeout(() => { ficha.innerHTML = contenidoFicha(); ficha.scrollTop = 0; ficha.classList.remove('oculta'); }, 420);
+  etqLista = null;
+  avisar({ evento: 'estado', estado: estadoMapa() });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir],[data-pieza],[data-metrica]');
+  if (!b) return;
+  if (b.dataset.metrica) cambiarMetrica(b.dataset.metrica);
+  else if (b.dataset.ir === 'pais' && nivel !== 'pais') irPais();
+  else if (b.dataset.ir === 'dpto' && nivel === 'mpio') salirMpio();
+  else if (b.dataset.pieza) {
+    const [tipo, id] = b.dataset.pieza.split(':');
+    if (tipo === 'dpto') entrarDpto(dptos.find(d => d.id === id));
+    else entrarMpio(dptoActual.mpios.find(m => m.id === id));
+  }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') atras(); });
+
+// ---------- puente con el portal (solo embebido) ----------
+// El portal dibuja la ficha con sus propios componentes; el mapa le cuenta qué se ve y obedece sus clics.
+function avisar(msg) { if (EMBEBIDO) parent.postMessage({ tipo: 'cercania-mapa', ...msg }, location.origin); }
+const hex = t => '#' + rampa(t).getHexString(THREE.SRGBColorSpace);
+const suma = (ms, k) => ms.reduce((a, m) => a + (m.v[k] || 0), 0);
+function comparar(v, nat) {
+  if (metrica === 'dem' || v == null || !nat) return null;
+  const r = v / nat - 1;
+  if (Math.abs(r) < .03) return { texto: 'Igual al promedio del país', tono: 'igual' };
+  return { texto: `${Math.round(Math.abs(r) * 100)} % ${r > 0 ? 'más alto' : 'más bajo'} que el país`, tono: r > 0 ? 'alto' : 'bajo' };
+}
+function statsDe(ms) {
+  const sinCasa = ms.filter(m => !m.v.casas).length;
+  return [['Demanda 2025', entero(suma(ms, 'dem'))], ['Juzgados', entero(suma(ms, 'juz'))], ['Casas de justicia', entero(suma(ms, 'casas'))],
+    ['Sin casa de justicia', `${entero(sinCasa)} de ${entero(ms.length)}`, sinCasa / ms.length > .5]].map(([nombre, valor, alerta]) => ({ nombre, valor, alerta: !!alerta }));
+}
+function listaDe(items) {
+  const l = items.filter(h => h.val != null).sort((a, b) => b.val - a.val), tope = Math.max(1e-9, l[0]?.val || 0);
+  return l.map(h => ({ pieza: `${h.nivel}:${h.id}`, nombre: h.nombre, valor: fmtV(metrica, h.val), ancho: h.val / tope, color: hex(h.t) }));
+}
+function repartoMpios() {
+  const N = 32, bins = Array.from({ length: N }, (_, i) => ({ n: 0, sel: 0, color: hex((i + .5) / N) }));
+  const bin = t => Math.min(N - 1, Math.floor(t * N));
+  for (const m of mpios) if (m.val != null) { const b = bins[bin(m.t)]; b.n++; if (dptoActual && m.padre === dptoActual) b.sel++; }
+  return { bins, marca: mpioActual && mpioActual.val != null ? bin(mpioActual.t) : null, total: mpios.filter(m => m.val != null).length, sel: dptoActual ? dptoActual.nombre : null };
+}
+function estadoMapa() {
+  const M = METRICAS[metrica], nat = agregado(metrica, mpios);
+  const ruta = [{ ir: 'pais', nombre: 'Colombia' }];
+  if (dptoActual) ruta.push({ ir: 'dpto', nombre: dptoActual.nombre });
+  if (mpioActual) ruta.push({ ir: null, nombre: mpioActual.nombre });
+  let ficha;
+  if (nivel === 'pais') {
+    ficha = { kicker: 'Colombia, 2025', titulo: M.largo, cifra: fmtV(metrica, nat), unidad: M.unidadPais,
+      nota: `${entero(mpios.length)} municipios y ${entero(suma(mpios, 'dem'))} procesos y solicitudes en el año.`,
+      stats: statsDe(mpios), listaTitulo: 'Departamentos', lista: listaDe(dptos) };
+  } else if (nivel === 'dpto') {
+    const d = dptoActual;
+    ficha = { kicker: `Departamento, puesto ${d.rank} de ${dptos.length}`, titulo: d.nombre, cifra: fmtV(metrica, d.val), unidad: M.unidad,
+      comparado: comparar(d.val, nat), stats: statsDe(d.mpios), listaTitulo: 'Municipios', lista: listaDe(d.mpios) };
+  } else {
+    const m = mpioActual;
+    ficha = { kicker: `Municipio de ${dptoActual.nombre}`, titulo: m.nombre, cifra: fmtV(metrica, m.val), unidad: M.unidad,
+      comparado: comparar(m.val, nat), nota: `Puesto ${entero(m.rank)} de ${entero(mpios.length)} municipios. En naranja, lo que está en el cuarto más alto del país. Población: censo 2018; distancias en línea recta.`,
+      stats: STATS.map(([k, n]) => ({ nombre: n, valor: fmtV(k, m.v[k]), alerta: P75[k] != null && m.v[k] != null && m.v[k] >= P75[k] && m.v[k] > 0 })) };
+  }
+  return { nivel, metrica, metricas: Object.entries(METRICAS).map(([id, X]) => ({ id, corto: X.corto, largo: X.largo, desc: X.desc })),
+    ruta, ficha, reparto: repartoMpios(), rampa: PARADAS.map(hex), fuente: datos.fuente, dpto: dptoActual ? dptoActual.id : null };
+}
+function resaltar(clave) {
+  const [tipo, id] = (clave || ':').split(':');
+  const capa = tipo === 'dpto' ? nacional : dptoActual ? capaDe(dptoActual) : null;
+  const p = tipo === 'dpto' ? dptos.find(d => d.id === id) : dptoActual?.mpios.find(m => m.id === id);
+  for (const c of [nacional, ...Object.values(capas)]) { if (c.hover >= 0) tween(c.lev, c.hover, 0, { dur: 320, ease: E.out }); c.hover = -1; }
+  if (p && capa) { capa.hover = p.idx; tween(capa.lev, p.idx, 1, { dur: 260, ease: E.out }); }
+  sobre = p || null; pedir();
+}
+if (EMBEBIDO) addEventListener('message', e => {
+  if (e.source !== parent || e.origin !== location.origin || e.data?.tipo !== 'cercania-mapa') return;
+  const { accion, valor } = e.data;
+  if (accion === 'metrica' && METRICAS[valor]) cambiarMetrica(valor);
+  else if (accion === 'atras') atras();
+  else if (accion === 'ir') { if (valor === 'pais' && nivel !== 'pais') irPais(); else if (valor === 'dpto' && nivel === 'mpio') salirMpio(); }
+  else if (accion === 'pieza') {
+    const [tipo, id] = String(valor).split(':');
+    if (tipo === 'dpto') { const d = dptos.find(x => x.id === id); if (d && d !== dptoActual) entrarDpto(d); else if (d && nivel === 'mpio') salirMpio(); }
+    else { const m = dptoActual?.mpios.find(x => x.id === id); if (m && m !== mpioActual) entrarMpio(m); }
+  }
+  else if (accion === 'resaltar') resaltar(valor);
+  else if (accion === 'estado') avisar({ evento: 'estado', estado: estadoMapa() });
+});
+
+// ---------- etiquetas: las tres piezas más altas ----------
+const CHISPA = '<svg viewBox="0 0 24 24"><path d="M3 13 L9 16"/><path d="M8 3 L12 10"/><path d="M20 4 L16 11"/></svg>';
+const etqs = [0, 1, 2].map(() => { const el = document.createElement('div'); el.className = 'etq'; document.body.appendChild(el); return el; });
+let etqLista = null;
+function elegirEtiquetas() {
+  if (nivel === 'mpio') return [mpioActual];
+  const ps = (nivel === 'pais' ? dptos : dptoActual.mpios).filter(m => m.val != null).sort((a, b) => b.val - a.val);
+  const sep = (nivel === 'pais' ? R_PAIS * .2 : dptoActual.R * .34), out = [];
+  for (const m of ps) { if (out.every(o => Math.hypot(o.pos.x - m.pos.x, o.pos.y - m.pos.y) > sep)) out.push(m); if (out.length === 3) break; }
+  return out;
+}
+function etiquetas() {
+  const capa = nivel === 'pais' ? nacional : capaDe(dptoActual);
+  etqLista ??= elegirEtiquetas();
+  const v = new THREE.Vector3();
+  etqs.forEach((el, i) => {
+    const p = etqLista[i];
+    const h = p ? capa.alto[p.idx] * estilo.altoPiezas : 0;
+    const ver = !!p && !vuelo && h > (nivel === 'pais' ? altoDpto(p) : altoMpio(p)) * estilo.altoPiezas * .97 && capa.e.mezcla === 1;
+    el.style.opacity = ver ? 1 : 0;
+    el.classList.toggle('on', ver);
+    if (!p) return;
+    const clave = metrica + p.id;
+    if (el.dataset.clave !== clave) { el.dataset.clave = clave; el.innerHTML = `<div class="txt">${p.nombre}<span>${fmtV(metrica, p.val)}</span>${i === 0 ? CHISPA : ''}</div><div class="tallo"></div><div class="punto"></div>`; }
+    v.set(p.pos.x, h, -p.pos.y).project(camera);
+    el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px';
+    el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+  });
+}
+
+// ---------- puntero ----------
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const tip = $('#tip');
+let sobre = null, abajo = null, ultimoPtr = null;
+function tocar(capa, piezas) {
+  if (!capa.malla.visible) return null;
+  const hit = ray.intersectObject(capa.malla, false).find(h => h.point.y > -1);
+  return hit ? piezas[capa.pid[hit.face.a]] : null;
+}
+function elegir(e) {
+  ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  if (nivel !== 'pais') { const m = tocar(capaDe(dptoActual), dptoActual.mpios); if (m) return { capa: capaDe(dptoActual), pieza: m }; }
+  const d = tocar(nacional, dptos);
+  return d && d !== dptoActual ? { capa: nacional, pieza: d } : null;
+}
+function moverPuntero(e) {
+  const h = vuelo ? null : elegir(e);
+  const p = h?.pieza || null;
+  if (p !== sobre) {
+    for (const c of [nacional, ...Object.values(capas)]) { if (c.hover >= 0) tween(c.lev, c.hover, 0, { dur: 320, ease: E.out }); c.hover = -1; }
+    if (h) { h.capa.hover = p.idx; tween(h.capa.lev, p.idx, 1, { dur: 260, ease: E.out }); }
+    sobre = p; pedir();
+    avisar({ evento: 'sobre', pieza: p ? `${p.nivel}:${p.id}` : null });
+  }
+  lienzo.style.cursor = p ? 'pointer' : 'grab';
+  tip.style.opacity = p ? 1 : 0;
+  if (p) { tip.innerHTML = `<b>${p.nombre}</b><span>${fmtV(metrica, p.val)} ${METRICAS[metrica].unidad}</span>`; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; }
+}
+lienzo.addEventListener('pointermove', e => { ultimoPtr = e; });  // se atiende una vez por cuadro
+lienzo.addEventListener('pointerdown', e => { abajo = [e.clientX, e.clientY]; });
+lienzo.addEventListener('pointerup', e => {
+  if (!abajo || Math.hypot(e.clientX - abajo[0], e.clientY - abajo[1]) > 6 || vuelo) return;
+  const h = elegir(e);
+  if (!h) { if (nivel === 'mpio') salirMpio(); return; }
+  if (h.pieza.nivel === 'dpto') entrarDpto(h.pieza);
+  else if (h.pieza !== mpioActual) entrarMpio(h.pieza);
+});
+
+// ---------- estilo y ajustes en vivo ----------
+let pedido = true;
+const pedir = () => { pedido = true; };
+function aplicarEstilo() {
+  prepararRampa();
+  scene.background = new THREE.Color(estilo.fondo); mesa.material.color.set(estilo.fondo);
+  luz.castShadow = estilo.sombras;
+  sombraMesa.material.opacity = estilo.sombraOp; sombraMesa.material.color.set(estilo.tinta);
+  tinta.value.set(estilo.tinta); tintaC.set(estilo.tinta); rayado.value = estilo.rayado; muro.value = estilo.muro;
+  paso.value = 2.6 * renderer.getPixelRatio();
+  for (const c of [nacional, ...Object.values(capas)]) if (c) c.tinta.material.opacity = estilo.linea;
+  if (nacional) { colorearNacional(); nacional.e.mezcla = 1; if (dptoActual) { colorearDpto(dptoActual); capaDe(dptoActual).e.mezcla = 1; } }
+  document.documentElement.style.setProperty('--crema', estilo.fondo);
+  leyenda();
+  pedir();
+}
+const gui = new GUI({ title: 'Ajustes en vivo' });
+const fC = gui.addFolder('Colores');
+fC.addColor(estilo, 'fondo').name('Mesa');
+fC.addColor(estilo, 'bajo').name('Bajo');
+fC.addColor(estilo, 'medio').name('Medio');
+fC.addColor(estilo, 'arena').name('Arena');
+fC.addColor(estilo, 'alto').name('Alto');
+fC.addColor(estilo, 'cumbre').name('Cumbre');
+const fF = gui.addFolder('Dibujo');
+fF.add(estilo, 'altoPiezas', .2, 2.5).name('Altura');
+fF.add(estilo, 'linea', 0, 1).name('Tinta del contorno');
+fF.add(estilo, 'rayado', 0, .6).name('Rayado de paredes');
+fF.add(estilo, 'muro', .5, 1).name('Tono de paredes');
+fF.add(estilo, 'sombras').name('Sombra');
+fF.add(estilo, 'sombraOp', 0, .4).name('Fuerza de sombra');
+fF.add(estilo, 'luzAz', 0, 360).name('Dirección de sombra');
+const fM = gui.addFolder('Movimiento');
+fM.add(estilo, 'vel', .3, 2).name('Velocidad');
+fM.add({ repetir: () => entrada() }, 'repetir').name('Repetir la entrada');
+gui.onChange(aplicarEstilo);
+gui.folders.forEach(f => f.close());
+gui.close();
+
+// ---------- entrada ----------
+function entrada() {
+  for (const c of Object.values(capas)) { c.alto.fill(0); c.sel = -1; }
+  nivel = 'pais'; dptoActual = null; mpioActual = null;
+  nacional.alto.fill(0); nacional.e.fade = 0;
+  const desde = encuadre(PAIS, 84, 0, 0);
+  camera.position.copy(desde.pos); controls.target.copy(desde.target); camera.lookAt(desde.target);
+  subir(nacional, dptos, altoDpto, { x: PAIS.cx, y: PAIS.cy }, R_PAIS, { base: 500, paso: 900, dur: 1100 });
+  volar(encPais(), 3000);
+  ui();
+}
+
+// ---------- ciclo (solo dibuja cuando algo se mueve) ----------
+const dirLuz = new THREE.Vector3();
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (ultimoPtr) { moverPuntero(ultimoPtr); ultimoPtr = null; }
+  const animando = tweens.length > 0 || !!vuelo;
+  correrTweens(now);
+  correrVuelo(now);
+  const giro = !vuelo && controls.update();
+  if (!(animando || giro || pedido)) return;
+  pedido = false;
+  nacional.actualizar(); for (const c of Object.values(capas)) c.actualizar();
+  const R = camera.position.distanceTo(controls.target);
+  const near = R * .05;
+  if (Math.abs(camera.near - near) > near * .1) { camera.near = near; camera.far = R * 30; camera.updateProjectionMatrix(); }
+  const az = THREE.MathUtils.degToRad(estilo.luzAz), alt = THREE.MathUtils.degToRad(estilo.luzAlt);
+  dirLuz.set(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt)).normalize();
+  luz.target.position.copy(controls.target);
+  luz.position.copy(controls.target).addScaledVector(dirLuz, R * 2);
+  const sc = luz.shadow.camera, s = R * .55;
+  if (Math.abs(sc.right - s) > s * .02) { sc.left = -s; sc.right = s; sc.top = s; sc.bottom = -s; sc.near = R * .2; sc.far = R * 4; sc.updateProjectionMatrix(); }
+  etiquetas();
+  renderer.render(scene, camera);
+}
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); pedir();
+});
+
+prepararRampa();
+ordenar();
+nacional = new Capa(dptos, R_PAIS * .0009, R_PAIS * .009);
+pintarMetricas();
+aplicarEstilo();
+$('#cargando').style.opacity = 0;
+setTimeout(() => $('#cargando').remove(), 700);
+entrada();
+requestAnimationFrame(frame);
+window.__mapa = { irPais, entrarDpto, entrarMpio, cambiarMetrica, dptos, mpios, capaDe, estilo, aplicarEstilo, get nacional() { return nacional; } };
+</script>
+</body>
+</html>
