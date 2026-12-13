@@ -7,6 +7,7 @@ from core.config import RAIZ
 from core.texto import normalizar
 
 NINGUNA = "ninguna"
+NINGUNO = "ninguno"
 DESCONOCIDO = "desconocido"
 OTRO = "otro"
 INTENTO = "acuerdo_fallido"  # dato que dice si la persona ya intentó un acuerdo
@@ -120,6 +121,11 @@ def encuentro(fila: dict) -> dict | None:
     if fila.get("estrategia") in CON_LA_OTRA_PERSONA - {"autogestion"}:
         return cargar("remision")["encuentro"]
     return None
+
+
+def tema(clave: str) -> dict | None:
+    """Ficha breve de un tema que todavía no tiene ruta completa en la tabla."""
+    return cargar("temas").get(clave)
 
 
 def en_revision() -> bool:

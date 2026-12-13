@@ -33,6 +33,11 @@ Reglas:
   {contexto}.
   Decide por lo que cuenta el relato. Un cobro, un incumplimiento o una discusión sin
   violencia ni peligro no son riesgo.
+- riesgo_solo_accidente: true únicamente si el peligro viene solo de un animal o de un accidente
+  y nadie amenazó, agredió ni quiso dañar a otra persona o a sí mismo. Ante la duda, false.
+- tema: solo si las categorías no cubren el problema central y este es claramente uno de los
+  temas de esta lista. Si no, "ninguno". No uses un tema parecido:
+  {temas}
 - monto: el total de dinero que la persona quiere cobrar o le están cobrando, en pesos y con
   cifras (por ejemplo, "3000000"). Usa "desconocido" si no lo dice o si solo da una parte, como el
   valor de un mes sin decir cuántos. No hagas cuentas ni supongas.
@@ -48,6 +53,8 @@ class Clasificacion:
     confianza: str
     riesgo: bool
     datos: dict[str, str] = field(default_factory=dict)
+    solo_accidente: bool = False  # hay riesgo, pero no por culpa de la otra persona
+    tema: str = ""  # clave de data/temas.json cuando la tabla no cubre el problema
 
 
 def _catalogo() -> str:
@@ -103,6 +110,8 @@ def _esquema() -> dict:
             "subcategoria": _enum([*rutas.subcategorias(), rutas.NINGUNA]),
             "confianza": _enum(["alta", "media", "baja"]),
             "riesgo": {"type": "boolean"},
+            "riesgo_solo_accidente": {"type": "boolean"},
+            "tema": _enum([*rutas.cargar("temas"), rutas.NINGUNO]),
             "municipio": {"type": "string"},
             "monto": {"type": "string"},
             "datos": _objeto(condiciones),
@@ -114,7 +123,12 @@ def interpretar(relato: str) -> Clasificacion:
     r = llm.pedir_json(
         llm.modelo_rapido(),
         SISTEMA.format(
-            catalogo=_catalogo(), contexto=rutas.cargar("alertas")["segun_contexto"]
+            catalogo=_catalogo(),
+            contexto=rutas.cargar("alertas")["segun_contexto"],
+            temas="\n  ".join(
+                f"- {k}: {t['descripcion']}. Ejemplos: {' | '.join(t['ejemplos'])}"
+                for k, t in rutas.cargar("temas").items()
+            ),
         ),
         f"<relato>\n{relato}\n</relato>",
         _esquema(),
@@ -130,18 +144,26 @@ def interpretar(relato: str) -> Clasificacion:
         subcategoria=subcategoria,
         confianza=r["confianza"],
         riesgo=r["riesgo"],
+        solo_accidente=r.get("riesgo_solo_accidente", False),
+        tema=r.get("tema", ""),
         datos=monto.completar(
             {**r["datos"], "municipio": municipio, "monto": r.get("monto", rutas.DESCONOCIDO)}
         ),
     )
 
 
-def hay_alerta(relato: str) -> bool:
-    """Segundo control de riesgo, sin LLM: busca las frases de data/alertas.json."""
+ACCIDENTES = "trabajo_y_entorno"  # grupo de alertas.json que no habla de violencia
+
+
+def hay_alerta(relato: str, accidentes: bool = True) -> bool:
+    """Segundo control de riesgo, sin LLM: busca las frases de data/alertas.json.
+
+    Con accidentes=False ignora las frases sobre animales y accidentes.
+    """
     texto = _solo_palabras(relato)
     cortes = _cortes(relato)
     inicio = 0
-    while m := _alertas().search(texto, inicio):
+    while m := _alertas(accidentes).search(texto, inicio):
         if not _negada(texto[: m.start()].split(), cortes):
             return True
         inicio = m.start() + 1
@@ -173,11 +195,11 @@ def _negada(antes: list[str], cortes: set[int]) -> bool:
 
 
 @lru_cache
-def _alertas() -> re.Pattern:
+def _alertas(accidentes: bool = True) -> re.Pattern:
     """Une las frases en una expresión: «*» admite terminaciones y «...» hasta 4 palabras."""
     partes = []
-    for frases in rutas.cargar("alertas")["frases"].values():
-        for frase in frases:
+    for grupo, frases in rutas.cargar("alertas")["frases"].items():
+        for frase in frases if accidentes or grupo != ACCIDENTES else []:
             tramos = []
             for tramo in frase.split("..."):
                 palabras = normalizar(tramo).split()

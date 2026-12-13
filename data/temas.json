@@ -1,0 +1,310 @@
+{
+  "salarios": {
+    "nombre": "Salarios o prestaciones sin pagar",
+    "descripcion": "Obtener salarios o prestaciones laborales pendientes",
+    "ejemplos": [
+      "No me pagaron la última quincena",
+      "Quedaron debiendo prima y cesantías"
+    ],
+    "resuelve": "Juzgado Laboral Municipal o del Circuito",
+    "primer_paso": "Si es seguro, pide por escrito a tu empleador el reconocimiento de lo adeudado y conserva el recibido. No renuncies a derechos ciertos e indiscutibles.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "CST (Decreto 2663 de 1950), arts. 127, 134, 249, 306 | CPTSS (Ley 2452 de 2025), arts. 7, 10, 11, 13, 14, 16, 61, 63, 317, 319, 330 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 7, 13 y 67",
+    "fuente": "Ficha LAB_IND_004 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "despido": {
+    "nombre": "Despido",
+    "descripcion": "Pedir indemnización por terminación unilateral injustificada",
+    "ejemplos": [
+      "Me despidieron sin decir por qué",
+      "Me sacaron antes de acabar el contrato y no me indemnizaron"
+    ],
+    "resuelve": "Juzgado Laboral Municipal o del Circuito",
+    "primer_paso": "Si es seguro, pide por escrito a tu empleador el reconocimiento de lo adeudado y conserva el recibido. No renuncies a derechos ciertos e indiscutibles.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "CST (Decreto 2663 de 1950), arts. 62, 64 | CPTSS (Ley 2452 de 2025), arts. 7, 10, 11, 13, 14, 16, 61, 63, 317, 330 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 7, 13 y 67",
+    "fuente": "Ficha LAB_IND_005 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "acoso_laboral": {
+    "nombre": "Acoso en el trabajo",
+    "descripcion": "Solicitar prevención o sanción por hostigamiento en el trabajo privado",
+    "ejemplos": [
+      "Mi jefe me humilla cada semana delante de todos",
+      "Me aíslan y me presionan para que renuncie"
+    ],
+    "resuelve": "Juzgado Laboral Municipal o del Circuito",
+    "primer_paso": "Documenta los hechos. Pide ayuda para activar la ruta preventiva solo si es segura. No se exige enfrentar al agresor.",
+    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "enlace": {
+      "nombre": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gov.co/orientacion-al-ciudadano"
+    },
+    "norma": "Ley 1010 de 2006, arts. 2, 9, 12, 13 | Ley 2209 de 2022, art. 1 | CPTSS (Ley 2452 de 2025), arts. 7, 14, 16, 300 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6",
+    "fuente": "Ficha LAB_ESP_001 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "pension": {
+    "nombre": "Pensión negada o semanas sin reconocer",
+    "descripcion": "Controvertir una negativa de pensión en la jurisdicción laboral",
+    "ejemplos": [
+      "El fondo no reconoce mis semanas",
+      "Me negaron la pensión de sobreviviente"
+    ],
+    "resuelve": "Juzgado Laboral Municipal o del Circuito",
+    "primer_paso": "Solicita al fondo el historial, la corrección y la decisión por escrito. Guarda el radicado.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "CPTSS (Ley 2452 de 2025), arts. 7, 10, 11, 12, 13, 14, 16, 61, 63, 330 | CPACA (Ley 1437 de 2011), art. 104 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6",
+    "fuente": "Ficha LAB_IND_006 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "salud_o_derecho_urgente": {
+    "nombre": "Salud u otro derecho fundamental",
+    "descripcion": "Pedir protección inmediata de un derecho fundamental amenazado o vulnerado",
+    "ejemplos": [
+      "Mi EPS no entrega un medicamento urgente",
+      "La entidad lleva meses sin responder mi petición"
+    ],
+    "resuelve": "Juez de tutela",
+    "primer_paso": "Pide ayuda gratuita para redactar y presentar hoy la tutela. No exige abogado ni conciliación.",
+    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "enlace": {
+      "nombre": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gov.co/orientacion-al-ciudadano"
+    },
+    "norma": "Decreto 2591 de 1991, arts. 1, 6, 7, 14, 27, 31, 37, 42",
+    "fuente": "Ficha ADM_DER_004 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "garantia": {
+    "nombre": "Garantía de un producto",
+    "descripcion": "Exigir reparación o remedio por un producto defectuoso en garantía",
+    "ejemplos": [
+      "Mi nevera nueva no enfría",
+      "El celular volvió a fallar después del arreglo"
+    ],
+    "resuelve": "Superintendencia de Industria y Comercio o juez civil",
+    "primer_paso": "Reclama la garantía durante su vigencia y pide constancia del diagnóstico y la reparación.",
+    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "enlace": {
+      "nombre": "Superintendencia de Industria y Comercio",
+      "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes"
+    },
+    "norma": "Ley 1480 de 2011, arts. 7, 8, 11, 56, 58 | CGP (Ley 1564 de 2012), arts. 17, 18, 20, 24, 25, 390",
+    "fuente": "Ficha CON_GAR_001 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "servicio_contratado": {
+    "nombre": "Servicio pagado que no cumplieron",
+    "descripcion": "Reclamar un servicio contratado como consumidor final",
+    "ejemplos": [
+      "Pagamos un curso y nunca lo dictaron",
+      "El taller no hizo el arreglo contratado"
+    ],
+    "resuelve": "Superintendencia de Industria y Comercio o juez civil",
+    "primer_paso": "Solicita que se cumpla lo contratado o se devuelva el dinero según proceda.",
+    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "enlace": {
+      "nombre": "Superintendencia de Industria y Comercio",
+      "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes"
+    },
+    "norma": "Ley 1480 de 2011, arts. 11, 56, 58 | CGP (Ley 1564 de 2012), arts. 17, 18, 20, 24, 25, 390",
+    "fuente": "Ficha CON_GAR_002 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "banco_o_seguro": {
+    "nombre": "Problema con un banco o una aseguradora",
+    "descripcion": "Resolver un incumplimiento contractual con una entidad financiera vigilada",
+    "ejemplos": [
+      "El banco cobró algo que no autoricé",
+      "La aseguradora no reconoce una cobertura pactada"
+    ],
+    "resuelve": "Superintendencia Financiera o juez civil",
+    "primer_paso": "Explica el cobro o incumplimiento y guarda el radicado. Si niegan o pasan quince días hábiles sin respuesta, solicita apoyo.",
+    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "enlace": {
+      "nombre": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gov.co/orientacion-al-ciudadano"
+    },
+    "norma": "Ley 1480 de 2011, arts. 57, 58 | CGP (Ley 1564 de 2012), arts. 17, 18, 20, 24, 25, 28, 390 | Ley 2213 de 2022, art. 6",
+    "fuente": "Ficha CON_FIN_001 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "visitas": {
+    "nombre": "Visitas a los hijos",
+    "descripcion": "Fijar o modificar tiempos de contacto con el hijo",
+    "ejemplos": [
+      "No me dejan compartir con mi hija",
+      "Siempre hay peleas por las vacaciones del niño"
+    ],
+    "resuelve": "Juzgado de Familia",
+    "primer_paso": "Pide cita gratuita para acordar horarios de visitas seguros. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
+    "ayuda": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
+    "enlace": {
+      "nombre": "ICBF",
+      "url": "https://www.icbf.gov.co/linea-141"
+    },
+    "norma": "CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390 | Ley 1098 de 2006, arts. 23, 82, 98 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
+    "fuente": "Ficha FAM_CUS_002 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "custodia": {
+    "nombre": "Custodia de los hijos",
+    "descripcion": "Acordar o definir con quién vivirá el menor y quién lo cuidará",
+    "ejemplos": [
+      "No nos ponemos de acuerdo sobre dónde vivirá la niña",
+      "La mamá se llevó al niño y no acordamos el cuidado"
+    ],
+    "resuelve": "Juzgado de Familia",
+    "primer_paso": "Pide cita gratuita para definir quién cuida al menor y dónde vive. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
+    "ayuda": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
+    "enlace": {
+      "nombre": "ICBF",
+      "url": "https://www.icbf.gov.co/linea-141"
+    },
+    "norma": "CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390 | Ley 1098 de 2006, arts. 23, 82, 98 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
+    "fuente": "Ficha FAM_CUS_001 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": true
+  },
+  "divorcio": {
+    "nombre": "Divorcio",
+    "descripcion": "Terminar judicialmente el matrimonio o sus efectos civiles y luego liquidar la sociedad conyugal; o Formalizar el divorcio acordado por ambos esposos",
+    "ejemplos": [
+      "Quiero divorciarme y mi esposo se niega a repartir los bienes",
+      "Nos casamos por la iglesia y quiero terminar los efectos civiles",
+      "Los dos aceptamos divorciarnos",
+      "Ya arreglamos lo de los hijos y queremos firmar"
+    ],
+    "resuelve": "Juzgado de Familia. Si todos están de acuerdo, Notaría",
+    "primer_paso": "Pide ayuda gratuita para preparar los documentos y verificar si necesitas abogado o escritura. La formalización puede tener costo.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 388, 389, 523 | Ley 2442 de 2024, arts. 3, 4 | Ley 2220 de 2022, arts. 7, 67, 69 | Ley 2213 de 2022, art. 6 | Ley 962 de 2005, art. 34",
+    "fuente": "Ficha FAM_SUC_001 y FAM_SUC_003 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "herencia": {
+    "nombre": "Herencia",
+    "descripcion": "Repartir por ley la herencia cuando no hay testamento aplicable; o Liquidar una herencia por acuerdo de los interesados",
+    "ejemplos": [
+      "Mi papá murió sin testamento y no nos ponemos de acuerdo",
+      "Mis hermanos no quieren abrir la sucesión",
+      "Todos aceptamos la repartición de la casa",
+      "Queremos hacer la sucesión en notaría"
+    ],
+    "resuelve": "Juzgado Civil Municipal o de Familia. Si todos están de acuerdo, Notaría",
+    "primer_paso": "Pide ayuda gratuita para preparar los documentos y verificar si necesitas abogado o escritura. La formalización puede tener costo.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "CGP (Ley 1564 de 2012), arts. 17, 18, 20, 22, 25, 26, 28, 487, 488, 489, 490 | Ley 2220 de 2022, art. 69 | Ley 2213 de 2022, art. 6 | Código Civil (Ley 84 de 1873), art. 1037 | Decreto 902 de 1988, art. 1",
+    "fuente": "Ficha FAM_SUC_005 y FAM_SUC_007 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "estafa": {
+    "nombre": "Estafa o engaño",
+    "descripcion": "Denunciar un engaño que indujo a entregar dinero y produjo perjuicio",
+    "ejemplos": [
+      "Me inventaron una inversión falsa y transferí mis ahorros",
+      "Pagué a una tienda ficticia que desapareció"
+    ],
+    "resuelve": "Juzgado Penal de Conocimiento",
+    "primer_paso": "Conserva transferencias y conversaciones. Si acaba de suceder, alerta al banco. Pide orientación para denunciar el engaño. Si hay riesgo inmediato, marca 123.",
+    "ayuda": "Fiscalía, línea 122 para reportar el hecho. Defensoría, 01 8000 914 814 para orientación.",
+    "enlace": {
+      "nombre": "Fiscalía: dónde y cómo denunciar",
+      "url": "https://www.fiscalia.gov.co/colombia/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/"
+    },
+    "norma": "Código Penal (Ley 599 de 2000), art. 246 | CPP (Ley 906 de 2004), arts. 35, 36, 37, 43, 71, 73, 74, 522, 534",
+    "fuente": "Ficha PEN_DEN_004 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "hurto": {
+    "nombre": "Robo o hurto",
+    "descripcion": "Informar el apoderamiento de un bien mueble ajeno",
+    "ejemplos": [
+      "Me sacaron la bicicleta sin permiso",
+      "Se llevaron mi celular de la mesa"
+    ],
+    "resuelve": "Juzgado Penal de Conocimiento",
+    "primer_paso": "Conserva los datos del bien y pide acompañamiento para reportar el hurto. No confrontes al responsable. Si hay riesgo inmediato, marca 123.",
+    "ayuda": "Fiscalía, línea 122 para reportar el hecho. Defensoría, 01 8000 914 814 para orientación.",
+    "enlace": {
+      "nombre": "Fiscalía: dónde y cómo denunciar",
+      "url": "https://www.fiscalia.gov.co/colombia/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/"
+    },
+    "norma": "Código Penal (Ley 599 de 2000), art. 239 | CPP (Ley 906 de 2004), arts. 35, 36, 37, 43, 71, 73, 74, 522, 534",
+    "fuente": "Ficha PEN_DEN_005 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "comparendo_en_via": {
+    "nombre": "Comparendo de tránsito puesto en la vía",
+    "descripcion": "Controvertir una infracción de tránsito impuesta en la vía",
+    "ejemplos": [
+      "Un agente me hizo un comparendo y no estoy de acuerdo",
+      "Quiero mostrar el video del semáforo en audiencia"
+    ],
+    "resuelve": "Autoridad de tránsito",
+    "primer_paso": "Pide audiencia de tránsito para controvertir el comparendo de vía. Controla los cinco días hábiles desde la imposición. Usa el canal oficial del aviso a tiempo y guarda constancia. La cita de orientación no suspende el plazo.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "Ley 769 de 2002, arts. 134, 135, 136, 142",
+    "fuente": "Ficha POL_TRA_001 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "fotomulta": {
+    "nombre": "Fotomulta",
+    "descripcion": "Discutir un comparendo de tránsito detectado por medios electrónicos",
+    "ejemplos": [
+      "Me llegó una fotomulta de un lugar donde no estuve",
+      "La cámara registró una placa que no coincide con mi vehículo"
+    ],
+    "resuelve": "Autoridad de tránsito",
+    "primer_paso": "Solicita audiencia para controvertir la fotodetección. Revisa los once días hábiles desde la notificación y el soporte de entrega. Usa el canal oficial del aviso a tiempo y guarda constancia. La cita de orientación no suspende el plazo.",
+    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "enlace": {
+      "nombre": "Consultorios jurídicos gratuitos",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+    },
+    "norma": "Ley 1843 de 2017, art. 8 | Ley 769 de 2002, arts. 134, 136, 142",
+    "fuente": "Ficha POL_TRA_002 de los abogados del equipo",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  }
+}
