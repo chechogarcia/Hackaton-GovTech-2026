@@ -5,7 +5,7 @@ El relato solo existe durante `iniciar`: no se guarda en el estado ni en logs.
 import logging
 from dataclasses import dataclass, field
 
-from core import divipola, interprete, monto, privacidad, redactor, rutas, validador, verificador
+from core import defensa, divipola, interprete, monto, privacidad, redactor, rutas, validador, verificador
 from core.interprete import Clasificacion
 from core.llm import ErrorLLM
 from core.texto import normalizar
@@ -101,13 +101,16 @@ class Resultado:
     rechazo: str | None = None
 
 
-def iniciar(relato: str) -> Resultado:
+def iniciar(relato: str, *, seleccion: str = "") -> Resultado:
+    recibida = seleccion or defensa.detectar(relato)
     alerta = interprete.hay_alerta(relato)
     try:
         c = interprete.interpretar(privacidad.limpiar(relato))
     except ErrorLLM as e:
         log.warning("Intérprete no disponible: %s", e)
         motivo = AUTOLESION if interprete.dice_autolesion(relato) else "error_tecnico"
+        if recibida and motivo != AUTOLESION:
+            return recibir(recibida, alerta)
         return Resultado("remision", riesgo=alerta, motivo=motivo)
     c.autolesion = c.autolesion or interprete.dice_autolesion(relato)
     if divipola.codigo_municipio(c.datos.get("municipio")) == divipola.BOGOTA:
@@ -123,7 +126,20 @@ def iniciar(relato: str) -> Resultado:
     c.riesgo = c.riesgo or alerta or proteccion or c.autolesion
     if proteccion or interprete.hay_alerta(relato, sin=(interprete.ACCIDENTES,)):
         c.solo_accidente = False
+    if not (proteccion or c.autolesion):
+        clave = recibida or c.recepcion
+        if clave in defensa.opciones():
+            return recibir(clave, c.riesgo, c.datos)
     return _avanzar(c, [])
+
+
+def recibir(clave: str, riesgo: bool = False, datos: dict | None = None) -> Resultado:
+    """La remisión no hereda la categoría, los pasos ni los documentos del reclamante."""
+    if clave not in defensa.opciones():
+        raise ValueError("Opción desconocida")
+    lugar = {k: v for k, v in (datos or {}).items() if k in ("municipio", "localidad")}
+    c = Clasificacion(interprete.NO_SE, rutas.NINGUNA, "alta", riesgo, lugar, recepcion=clave)
+    return Resultado("remision", riesgo, c, motivo=clave)
 
 
 def sin_ia() -> Resultado:
@@ -134,6 +150,7 @@ def sin_ia() -> Resultado:
     opciones = {
         "peligro": textos["peligro"],
         **{k: textos["categorias"].get(k, k.replace("_", " ").capitalize()) for k in rutas.categorias()},
+        **defensa.opciones(),
         "otro": textos["otro"], PERSONA: "Hablar con alguien",
     }
     return Resultado("pregunta", False, c, pregunta=Pregunta("categoria", textos["pregunta"], opciones))
@@ -141,6 +158,8 @@ def sin_ia() -> Resultado:
 
 def _elegir(c: Clasificacion, clave: str, valor: str) -> Resultado:
     """Respuestas de la lista: categoría o tema."""
+    if clave == "categoria" and valor in defensa.opciones():
+        return recibir(valor)
     if clave == "tema":
         c.tema = valor
         return _avanzar(c, [])

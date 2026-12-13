@@ -5,3 +5,4 @@ bcrypt>=4.2,<6
 requests>=2.32,<3
 gTTS>=2.5,<3
 fpdf2>=2.8,<3
+Pillow>=10,<14

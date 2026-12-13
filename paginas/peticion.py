@@ -33,8 +33,10 @@ def cambio() -> None:
 
 
 def empezar_de_nuevo() -> None:
-    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_enviada", "pet_enviando",
-                  "pet_guardada", "pet_entidad_sugerida"):
+    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada"):
+        st.session_state.pop(clave, None)
+    # El estado del envío también pertenece exclusivamente a la petición anterior.
+    for clave in ("pet_enviada", "pet_enviando", "pet_entidad_sugerida"):
         st.session_state.pop(clave, None)
 
 
