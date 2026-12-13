@@ -3,6 +3,7 @@
 El estado dura 1 hora y guarda la clasificación, nunca el relato. Las preguntas opcionales
 (estadísticas y pasaporte) van después de la respuesta, para no demorarla.
 """
+import re
 from dataclasses import asdict
 
 from psycopg.types.json import Json
@@ -16,6 +17,8 @@ from whatsapp import mensajes
 MAX_CARACTERES = 2000
 SI = {"si", "acepto", "si acepto"}
 NO = {"no", "no acepto", "no gracias"}
+SALTAR = NO | {"saltar", "omitir", "no se", "prefiero no decirlo"}
+INTRODUCCION = re.compile(r"^((yo|vivo|estoy|soy|en|de|el municipio|la ciudad|municipio|ciudad) )+")
 NUMEROS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6}
 RELLENO = {"opcion", "numero", "la", "el", "es"}  # «la opción dos», en una nota de voz
 
@@ -157,39 +160,45 @@ def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:
     if registro.a_fila(r, "whatsapp") is None:  # error técnico o autolesión: no se guarda nada
         guardar(telefono, "relato")
         return [*respuestas, mensajes.OTRA]
-    guardar(telefono, "estadisticas", _a_datos(r))
-    if lugar := mensajes.pedir_lugar(r):
-        respuestas.append(lugar)
-    return [*respuestas, mensajes.oferta("estadisticas")]
+    lugar = mensajes.pedir_lugar(r)
+    guardar(telefono, "lugar" if lugar else "estadisticas", _a_datos(r))
+    return [*respuestas, lugar or mensajes.oferta("estadisticas")]
 
 
-def _sedes(telefono: str, texto: str, datos: dict) -> list[str]:
-    """La persona dijo dónde está, en vez de responder la pregunta opcional."""
+def _donde(texto: str) -> dict[str, str]:
+    """Municipio y localidad que dijo la persona: «Bosa», «vivo en Bosa», «en Chía»."""
+    lugar = INTRODUCCION.sub("", normalizar(texto.strip(" .,;:!¡¿?\n"))[:80])
+    if localidad := divipola.localidad(lugar) or divipola.localidad_en(texto[:200]):
+        return {"municipio": "Bogotá", "localidad": localidad}
+    codigo = divipola.codigo_municipio(lugar)
+    if not codigo:
+        return {}
+    if codigo == divipola.BOGOTA:
+        return {"municipio": "Bogotá"}
+    departamento = divipola.departamentos()[codigo[:2]]
+    return {"municipio": f"{divipola.municipios()[codigo]} {departamento}"}
+
+
+def _lugar(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    """Un paso propio: las preguntas opcionales esperan a que la persona diga dónde está."""
+    if orden in SALTAR:
+        guardar(telefono, "estadisticas", datos)
+        return [mensajes.oferta("estadisticas")]
+    nuevos = _donde(texto)
+    if not nuevos:
+        return _repetir(texto, mensajes.LUGAR_DESCONOCIDO)
     r = _a_resultado(datos)
-    if not mensajes.pedir_lugar(r):
-        return []
-    lugar = texto[:60]
-    if localidad := divipola.localidad(lugar):
-        nuevos = {"municipio": "Bogotá", "localidad": localidad}
-    elif codigo := divipola.codigo_municipio(lugar):
-        departamento = divipola.departamentos()[codigo[:2]]
-        nuevos = {"municipio": f"{divipola.municipios()[codigo]} {departamento}"}
-        if codigo == divipola.BOGOTA:
-            nuevos = {"municipio": "Bogotá"}
-    else:
-        return []
-    r.clasificacion.datos.update(nuevos)
-    guardar(telefono, "estadisticas", _a_datos(r))
     c = r.clasificacion.datos
-    respuestas = [mensajes.sedes(ubicacion.lugar(r.fila), c["municipio"], c), mensajes.pedir_lugar(r)]
-    return [*(x for x in respuestas if x), mensajes.oferta("estadisticas")]
+    c.update(nuevos)
+    sedes = mensajes.sedes(ubicacion.lugar(r.fila), c["municipio"], c)
+    falta = mensajes.pedir_lugar(r)  # dijo «Bogotá»: con la localidad se elige mejor
+    guardar(telefono, "lugar" if falta else "estadisticas", _a_datos(r))
+    return [x for x in (sedes, falta or mensajes.oferta("estadisticas")) if x]
 
 
 def _estadisticas(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     if orden not in SI | NO:
-        return _sedes(telefono, texto, datos) or _repetir(
-            texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}"
-        )
+        return _repetir(texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}")
     r = _a_resultado(datos)
     if orden in SI:
         registro.guardar(r, "whatsapp")
@@ -236,6 +245,7 @@ def _fin(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
 _PASOS = {
     "relato": _relato,
     "pregunta": _pregunta,
+    "lugar": _lugar,
     "estadisticas": _estadisticas,
     "pasaporte": _pasaporte,
     "borrar": _borrar,

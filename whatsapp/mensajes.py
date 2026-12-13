@@ -8,6 +8,11 @@ from core.interprete import dice_autolesion
 PIE = "_Esto es orientación, no asesoría jurídica._"
 OTRA = "Escribe *NUEVO* para contar otro problema."
 NO_ENTENDI = "Responde *SÍ* o *NO*."
+SIN_LUGAR = "Si prefieres no decirlo, escribe *SALTAR*."
+LUGAR_DESCONOCIDO = (
+    "No encontré ese lugar. Escribe solo el nombre del municipio y el departamento "
+    "(por ejemplo, «Barbosa, Santander») o tu localidad de Bogotá. " + SIN_LUGAR
+)
 NO_SE_OYE = "No pude entender tu nota de voz. Inténtalo otra vez o escríbeme."
 AUDIO_SIN_ACEPTAR = (
     "Todavía no hemos escuchado tu nota de voz. Para poder escucharla, acepta primero el aviso. "
@@ -22,7 +27,9 @@ BORRAR = (
 
 
 def botones(texto: str) -> tuple[str, ...]:
-    """Botones para las preguntas de sí o no. También se puede responder escribiendo."""
+    """Botones para las preguntas opcionales. También se puede responder escribiendo."""
+    if "*SALTAR*" in texto:
+        return ("Saltar",)
     return ("Sí", "No") if "*SÍ*" in texto else ()
 
 
@@ -184,11 +191,14 @@ def pedir_lugar(r: Resultado) -> str:
     datos = r.clasificacion.datos
     falta = ubicacion.falta_lugar(ubicacion.lugar(r.fila), datos.get("municipio", ""), datos)
     if falta == "localidad":
-        return "📍 ¿En qué *localidad* de Bogotá estás? Escríbela y te digo cuál sede te queda más cerca."
+        return (
+            "📍 ¿En qué *localidad* de Bogotá estás? Escríbela y te digo cuál sede te queda más "
+            f"cerca.\n\n{SIN_LUGAR}"
+        )
     if falta == "municipio":
         return (
             "📍 ¿En qué *municipio* estás? Si estás en Bogotá, escribe tu *localidad*. "
-            "Te digo cuál sede te conviene más."
+            f"Te digo cuál sede te conviene más.\n\n{SIN_LUGAR}"
         )
     return ""
 

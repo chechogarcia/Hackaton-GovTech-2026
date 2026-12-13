@@ -243,13 +243,33 @@ def test_dice_su_localidad_y_recibe_la_sede_mas_cercana(bot_listo, monkeypatch):
     monkeypatch.setattr(flujo, "iniciar", lambda relato: flujo.Resultado("ruta", False, c, fila=fila))
     monkeypatch.setattr(rutas, "rutas", lambda: [fila])
     decir("hola"), decir("sí")
-    assert "En qué *municipio*" in decir("mi vecino hace mucho ruido")
+    r = decir("mi vecino hace mucho ruido")
+    assert "En qué *municipio*" in r and "Estadísticas" not in r  # una pregunta a la vez
+    assert mensajes.botones(r) == ("Saltar",)
     r = decir("Bogotá")
     assert "La opción que más te conviene" in r and "En qué *localidad*" in r
-    r = decir("Suba")
+    assert "Estadísticas" not in r
+    assert "No encontré ese lugar" in decir("por la casa de mi tía")
+    r = decir("Vivo en Suba.")
     assert "Queda en Suba" in r and "Estadísticas" in r and "¿En qué" not in r
     assert "Responde *SÍ* o *NO*" in decir("cualquier cosa")
     assert "Mi pasaporte" in decir("no")
+
+    decir("nuevo"), decir("mi vecino hace mucho ruido")
+    r = decir("Saltar")
+    assert "Estadísticas" in r and "conviene" not in r
+
+
+def test_entiende_como_dicen_el_lugar():
+    for texto, municipio, localidad in (
+        ("Bosa", "Bogotá", "Bosa"), ("en bosa.", "Bogotá", "Bosa"),
+        ("Estoy en Bosa, Bogotá", "Bogotá", "Bosa"), ("localidad de Bosa", "Bogotá", "Bosa"),
+        ("vivo en Chía", "Chía Cundinamarca", None), ("Barbosa, Santander", "Barbosa Santander", None),
+        ("en El Encanto", "El Encanto Amazonas", None), ("Bogotá D.C.", "Bogotá", None),
+        ("Barbosa", None, None), ("sí", None, None),
+    ):
+        d = conversacion._donde(texto)
+        assert (d.get("municipio"), d.get("localidad")) == (municipio, localidad), texto
 
 
 def _rutas_reales():
