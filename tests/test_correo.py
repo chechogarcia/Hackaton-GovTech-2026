@@ -4,20 +4,18 @@ from datetime import date
 import pytest
 
 from core import correo, peticion
-from tests.smtp_local import ServidorSMTP
+from tests.smtp_local import servidor_local
 from tests.test_peticion import ejemplo
 
 
 @pytest.fixture
 def smtp(monkeypatch):
-    servidor = ServidorSMTP()
-    monkeypatch.setenv("SMTP_HOST", "127.0.0.1")
-    monkeypatch.setenv("SMTP_PORT", str(servidor.puerto))
-    monkeypatch.setenv("SMTP_TLS", "false")
-    monkeypatch.setenv("SMTP_REMITENTE", "CercanIA PRUEBA <peticiones@cercania.test>")
-    yield servidor
-    servidor.shutdown()
-    servidor.server_close()
+    with servidor_local(monkeypatch) as servidor:
+        monkeypatch.setenv("SMTP_HOST", "127.0.0.1")
+        monkeypatch.setenv("SMTP_PORT", str(servidor.puerto))
+        monkeypatch.setenv("SMTP_TLS", "false")
+        monkeypatch.setenv("SMTP_REMITENTE", "CercanIA PRUEBA <peticiones@cercania.test>")
+        yield servidor
 
 
 def test_sin_configurar_no_envia():

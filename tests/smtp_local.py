@@ -1,5 +1,9 @@
 """Servidor SMTP mínimo y local para las pruebas: recibe correos de verdad y los guarda en memoria."""
+import smtplib
+import socket
 import socketserver
+from contextlib import contextmanager
+from types import SimpleNamespace
 import threading
 from email import message_from_bytes, policy
 
@@ -45,3 +49,33 @@ class ServidorSMTP(socketserver.ThreadingTCPServer):
     @property
     def puerto(self) -> int:
         return self.server_address[1]
+
+
+@contextmanager
+def servidor_local(monkeypatch):
+    """Usa el mismo diálogo SMTP por socketpair si el entorno prohíbe abrir puertos."""
+    try:
+        servidor = ServidorSMTP()
+    except PermissionError:
+        local = SimpleNamespace(puerto=2525, recibidos=[])
+
+        def conectar(cliente, host, port, timeout):
+            assert (host, port) == ("127.0.0.1", local.puerto)
+            salida, entrada = socket.socketpair()
+            salida.settimeout(timeout)
+
+            def atender():
+                with entrada:
+                    _Atender(entrada, (host, port), local)
+
+            threading.Thread(target=atender, daemon=True).start()
+            return salida
+
+        monkeypatch.setattr(smtplib.SMTP, "_get_socket", conectar)
+        yield local
+    else:
+        with servidor:
+            try:
+                yield servidor
+            finally:
+                servidor.shutdown()

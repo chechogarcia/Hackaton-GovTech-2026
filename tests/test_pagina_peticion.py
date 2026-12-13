@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 from core.flujo import Resultado
 from core.interprete import Clasificacion
 from core.peticion import Pedido, Peticion
-from tests.smtp_local import ServidorSMTP
+from tests.smtp_local import servidor_local
 
 PAGINA = "../paginas/peticion.py"
 
@@ -129,13 +129,11 @@ def test_si_cambia_algo_pide_aprobar_otra_vez():
 
 @pytest.fixture
 def smtp(monkeypatch):
-    servidor = ServidorSMTP()
-    for clave, valor in {"SMTP_HOST": "127.0.0.1", "SMTP_PORT": str(servidor.puerto), "SMTP_TLS": "false",
-                         "SMTP_REMITENTE": "CercanIA PRUEBA <peticiones@cercania.test>"}.items():
-        monkeypatch.setenv(clave, valor)
-    yield servidor
-    servidor.shutdown()
-    servidor.server_close()
+    with servidor_local(monkeypatch) as servidor:
+        for clave, valor in {"SMTP_HOST": "127.0.0.1", "SMTP_PORT": str(servidor.puerto), "SMTP_TLS": "false",
+                             "SMTP_REMITENTE": "CercanIA PRUEBA <peticiones@cercania.test>"}.items():
+            monkeypatch.setenv(clave, valor)
+        yield servidor
 
 
 def test_envia_por_correo_una_sola_vez(smtp):

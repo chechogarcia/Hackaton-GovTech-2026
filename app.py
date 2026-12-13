@@ -345,8 +345,10 @@ def pedir_papel(papel: dict) -> None:
     """Abre la petición con el papel ya escrito. La persona dice qué entidad lo tiene."""
     s = st.session_state
     s.pet, s.pet_paso, s.pet_pista = papeles.empezar_peticion(papel, s.get("pet")), "entidad", papel["quien"]
-    for clave in ("pet_aprobada", "pet_entregada", "pet_guardada", "pet_grupo", "pet_enviada", "pet_enviando",
-                  "pet_entidad_sugerida"):
+    for clave in (
+        "pet_aprobada", "pet_entregada", "pet_guardada", "pet_enviada", "pet_enviando",
+        "pet_entidad_sugerida", "pet_grupo",
+    ):
         s.pop(clave, None)
     st.switch_page("paginas/peticion.py")
 
