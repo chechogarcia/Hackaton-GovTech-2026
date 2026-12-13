@@ -213,9 +213,6 @@
       "trasteo a la calle",
       "cosas en la calle",
       "cosas a la calle",
-      "me corto ... agua",
-      "me corto ... luz",
-      "me corto ... servicios",
       "cort* ... luz ... a la fuerza",
       "cort* ... agua ... a la fuerza",
       "cort* ... luz para",
@@ -228,6 +225,11 @@
       "desocupe hoy",
       "desocupe ... hoy mismo",
       "sin comida"
+    ],
+    "corte_de_servicios": [
+      "me corto ... agua",
+      "me corto ... luz",
+      "me corto ... servicios"
     ],
     "trabajo_y_entorno": [
       "sin arnes",

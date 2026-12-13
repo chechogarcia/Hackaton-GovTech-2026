@@ -62,8 +62,8 @@ def guia(r: "Resultado") -> dict | None:
     else:
         return None
     g = rutas.cargar("guias").get(clave)
-    if g and r.riesgo and g["a_la_otra_persona"]:
-        return {**g, "frase": "", "entender": ""}
+    if g and r.riesgo and (g["a_la_otra_persona"] or c.solo_corte):
+        return {**g, "frase": "" if g["a_la_otra_persona"] else g["frase"], "entender": ""}
     return g
 
 
@@ -114,8 +114,14 @@ def iniciar(relato: str) -> Resultado:
         if localidad := divipola.localidad_en(relato):
             c.datos["localidad"] = localidad  # para elegir la sede más cercana
     proteccion = rutas.de_proteccion(c.datos) is not None
+    # Aprobado por los abogados: si el dueño cortó el agua o la luz y no hay otra señal de peligro,
+    # se muestran los contactos de emergencia y también la ruta.
+    c.solo_corte = (
+        alerta and not (c.riesgo or proteccion or c.autolesion)
+        and not interprete.hay_alerta(relato, sin=(interprete.CORTES,))
+    )
     c.riesgo = c.riesgo or alerta or proteccion or c.autolesion
-    if proteccion or interprete.hay_alerta(relato, accidentes=False):
+    if proteccion or interprete.hay_alerta(relato, sin=(interprete.ACCIDENTES,)):
         c.solo_accidente = False
     return _avanzar(c, [])
 
@@ -199,7 +205,7 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
     # En un accidente (p. ej. una mordida) sí se puede buscar un acuerdo con la otra persona.
     peligro = c.riesgo and not c.solo_accidente
     if peligro and not any(
-        rutas.apta_con_riesgo(f)
+        rutas.apta_con_riesgo(f, c.solo_corte)
         for f in rutas.rutas()
         if (f["categoria"], f["subcategoria"]) == (c.categoria, c.subcategoria)
     ):
@@ -207,7 +213,7 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
 
     b = rutas.buscar(c.categoria, c.subcategoria, c.datos)
     if b.fila:
-        if peligro and not rutas.apta_con_riesgo(b.fila):
+        if peligro and not rutas.apta_con_riesgo(b.fila, c.solo_corte):
             return remitir("riesgo")
         return mostrar(b.fila)
     if b.falta and b.falta not in preguntadas and len(preguntadas) < (MAX_SIN_IA if c.sin_ia else MAX_PREGUNTAS):

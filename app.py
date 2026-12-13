@@ -344,7 +344,8 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
             st.markdown("Si no funciona, acude a")
             st.subheader(f"🚪 {fila['acudir_a']}")
     if encuentro := rutas.encuentro(fila):
-        st.caption(f"**{encuentro['pregunta']}** {encuentro['si_no']}")
+        aviso = st.warning if r.riesgo else st.caption
+        aviso(f"**{encuentro['pregunta']}** {encuentro['si_no']}")
     if competente and r.riesgo:  # con peligro, primero la acción urgente
         mostrar_competente(competente)
     if fila.get("prioridad") == "plazo":

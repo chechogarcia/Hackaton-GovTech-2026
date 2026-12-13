@@ -64,6 +64,7 @@ class Clasificacion:
     riesgo: bool
     datos: dict[str, str] = field(default_factory=dict)
     solo_accidente: bool = False  # hay riesgo, pero no por culpa de la otra persona
+    solo_corte: bool = False  # la única alerta es que le cortaron el agua o la luz
     autolesion: bool = False
     categoria_posible: str = ""  # sugerencia para estadísticas: nunca decide la ruta
     sin_ia: bool = False  # la persona eligió de una lista: ninguna llamada al LLM
@@ -175,15 +176,16 @@ def interpretar(relato: str) -> Clasificacion:
 
 
 ACCIDENTES = "trabajo_y_entorno"  # grupo de alertas.json que no habla de violencia
+CORTES = "corte_de_servicios"  # presión económica: muestra emergencias y también la ruta
 
 
-def hay_alerta(relato: str, accidentes: bool = True) -> bool:
+def hay_alerta(relato: str, sin: tuple[str, ...] = ()) -> bool:
     """Segundo control de riesgo, sin LLM: busca las frases de data/alertas.json.
 
-    Con accidentes=False ignora las frases sobre animales y accidentes.
+    `sin` son los grupos de frases que se ignoran, como ACCIDENTES o CORTES.
     """
     grupos = rutas.cargar("alertas")["frases"]
-    return _dice(relato, tuple(g for g in grupos if accidentes or g != ACCIDENTES))
+    return _dice(relato, tuple(g for g in grupos if g not in sin))
 
 
 def dice_autolesion(relato: str) -> bool:

@@ -226,6 +226,8 @@ Reglas de coincidencia:
 
 **Guías:** `data/guias.json` acompaña a 23 rutas, 5 temas y 2 remisiones con una frase para pedir ayuda, para qué sirve cada papel y una explicación corta. Sale del paquete de 30 casos de los abogados (pendiente de aprobación). Nunca cambia la autoridad: si la guía y la tabla firmada difieren, manda la tabla.
 
+**Corte de agua o luz:** si es la única alerta, se muestran los contactos de emergencia y también la ruta (grupo `corte_de_servicios` de `data/alertas.json`). Con cualquier otra señal de peligro se remite a una persona.
+
 **Sin IA:** `flujo.sin_ia()` deja elegir el problema de una lista (`data/botones.json`) sin llamar al LLM. `core/privacidad.py` quita identificadores del relato antes de enviarlo. `data/politica_datos.md` debe describir solo lo que la app hace de verdad.
 
 Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.

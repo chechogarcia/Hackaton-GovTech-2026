@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from core import flujo, llm, rutas
+from core import flujo, interprete, llm, rutas
 from core.interprete import Clasificacion
 from whatsapp import mensajes
 
@@ -82,3 +82,27 @@ def test_sin_ia_llega_a_una_ruta():
 def test_el_responsable_incompleto_no_se_publica():
     politica = (DATA / "politica_datos.md").read_text(encoding="utf-8")
     assert "{{" not in politica and politica.count("<!-- responsable -->") == 1
+
+
+@pytest.mark.parametrize("relato, riesgo_llm, tipo", [
+    ("El dueño me cortó el agua y no arregla una gotera", False, "ruta"),
+    ("El dueño me cortó la luz", True, "remision"),  # la IA vio peligro
+    ("El dueño me cortó la luz y me amenazó", False, "remision"),
+    ("El dueño me cortó el agua para sacarme", False, "remision"),
+    ("El dueño me cortó el agua y cambió la chapa", False, "remision"),
+])
+def test_corte_de_servicios_muestra_emergencia_y_ruta(monkeypatch, relato, riesgo_llm, tipo):
+    c = Clasificacion("arriendo", "incumplimiento_arrendador_vivienda", "alta", riesgo_llm, {"municipio": "Bogotá"})
+    monkeypatch.setattr(interprete, "interpretar", lambda _: c)
+    monkeypatch.setattr(flujo, "_explicar", lambda fila: (None, "redactor_error"))
+    r = flujo.iniciar(relato)
+    assert r.riesgo and r.tipo == tipo
+    if tipo == "ruta":
+        assert r.fila["id"] == "civ_arr_007"
+        assert flujo.guia(r)["entender"] == ""  # no propone escribirle al dueño
+        assert "sin peligro" in mensajes.resultado(r)
+
+
+def test_un_corte_no_permite_rutas_de_hablar_con_la_otra_persona():
+    assert not rutas.apta_con_riesgo({"estrategia": "autogestion"}, solo_corte=True)
+    assert not rutas.apta_con_riesgo({"estrategia": "conciliacion_derecho"})

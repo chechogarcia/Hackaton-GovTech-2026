@@ -111,9 +111,13 @@ def competente(fila: dict) -> str:
     return "" if normalizar(nombre) == normalizar(fila["autoridad"]) else nombre
 
 
-def apta_con_riesgo(fila: dict) -> bool:
-    """Con señales de peligro no se propone un encuentro con la otra persona."""
-    return fila.get("estrategia") not in CON_LA_OTRA_PERSONA
+def apta_con_riesgo(fila: dict, solo_corte: bool = False) -> bool:
+    """Con señales de peligro no se propone un encuentro con la otra persona.
+
+    Si lo único que pasó es un corte de agua o luz, sí se admite pedir la audiencia a una entidad,
+    pero nunca hablar directamente con quien la cortó.
+    """
+    return fila.get("estrategia") not in (PRIMERO_ACUERDO if solo_corte else CON_LA_OTRA_PERSONA)
 
 
 def encuentro(fila: dict) -> dict | None:
