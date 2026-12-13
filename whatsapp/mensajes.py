@@ -1,14 +1,17 @@
 """Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
-from core import monto, rutas, ubicacion
+import re
+
+from core import monto, rutas, ubicacion, voz
 from core.flujo import TEMA_SIN_RUTA, Pregunta, Resultado, mensaje_remision, tema
 
 PIE = "_Esto es orientación, no asesoría jurídica._"
-PEDIR_RELATO = (
-    "Cuéntame en un solo mensaje qué te pasó, con tus palabras, como se lo dirías a un amigo."
-)
 OTRA = "Escribe *NUEVO* para contar otro problema."
 NO_ENTENDI = "Responde *SÍ* o *NO*."
-SOLO_TEXTO = "Por ahora solo puedo leer mensajes de texto. Escríbeme, por favor."
+NO_SE_OYE = "No pude entender tu nota de voz. Inténtalo otra vez o escríbeme."
+AUDIO_SIN_ACEPTAR = (
+    "Todavía no hemos escuchado tu nota de voz. Para poder escucharla, acepta primero el aviso. "
+    "Toca un botón, o escribe *SÍ* o *NO*."
+)
 ERROR = "Tuvimos un problema técnico. Intenta de nuevo en unos minutos."
 ADIOS = "Está bien, no analizaremos ningún mensaje. Si cambias de idea, escríbenos de nuevo."
 BORRAR = (
@@ -22,6 +25,39 @@ def botones(texto: str) -> tuple[str, ...]:
     return ("Sí", "No") if "*SÍ*" in texto else ()
 
 
+class ConVoz(str):
+    """Un mensaje largo con su versión corta para escuchar."""
+
+    voz: str
+
+    def __new__(cls, texto: str, voz: str):
+        mensaje = super().__new__(cls, texto)
+        mensaje.voz = voz
+        return mensaje
+
+
+def hablado(respuestas: list[str]) -> str:
+    """Lo que dice el audio: sin enlaces, emojis ni asteriscos."""
+    texto = "\n".join(getattr(r, "voz", r) for r in respuestas)
+    texto = re.sub(r"https?://\S+", "", texto)
+    texto = re.sub(r"[^\w\s.,;:¿?¡!()%$/-]|_", "", texto)
+    lineas = [linea.strip() for linea in texto.splitlines() if linea.strip()]
+    return " ".join(x if x[-1] in ".,;:?!" else f"{x}." for x in lineas)
+
+
+def pedir_relato() -> str:
+    return (
+        f"Cuéntame en {'un solo mensaje o nota de voz' if voz.disponible() else 'un solo mensaje'} "
+        "qué te pasó, con tus palabras, como se lo dirías a un amigo."
+    )
+
+
+def solo_texto() -> str:
+    if voz.disponible():
+        return "Por ahora solo puedo leer textos y escuchar notas de voz."
+    return "Por ahora solo puedo leer mensajes de texto. Escríbeme, por favor."
+
+
 def aviso() -> str:
     partes = ["🚪 *¿A qué puerta toco?*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
     if rutas.en_revision():
@@ -31,6 +67,7 @@ def aviso() -> str:
         )
     partes += [
         rutas.cargar("textos_legales")["aviso_uso"],
+        *([f"🎙️ {rutas.cargar('textos_legales')['voz']}"] if voz.disponible() else []),
         "Todavía no hemos analizado tu mensaje. Si estás de acuerdo, responde *SÍ* para empezar.",
     ]
     return "\n\n".join(partes)
@@ -55,17 +92,57 @@ def pregunta(p: Pregunta) -> str:
 
 def resultado(r: Resultado) -> str:
     municipio = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
-    return _ruta(r, municipio) if r.tipo == "ruta" else _remision(r, municipio)
+    if r.tipo == "ruta":
+        return ConVoz(_ruta(r, municipio), _ruta_hablada(r))
+    return ConVoz(_remision(r, municipio), _remision_hablada(r))
+
+
+def _antes(r: Resultado) -> str:
+    return (r.explicacion or {}).get("antes") or (
+        "No tienes que hacer ningún trámite previo."
+        if r.fila["requisito_previo"] == "ninguno"
+        else r.fila["requisito_previo"]
+    )
+
+
+def _ruta_hablada(r: Resultado) -> str:
+    """Lo esencial en un minuto, con todos los avisos de seguridad. Lo demás queda escrito."""
+    fila, texto = r.fila, r.explicacion or {}
+    acuerdo, competente = rutas.primero_acuerdo(fila), rutas.competente(fila)
+    encuentro, apoyo = rutas.encuentro(fila), fila.get("apoyo")
+    partes = [
+        f"Entendimos: {fila['descripcion_corta']}",
+        f"Activa también: {apoyo['autoridad']}. {apoyo['requisito_previo']}" if apoyo else "",
+        f"Primero tu seguridad. {fila['seguridad']}" if fila.get("seguridad") else "",
+        f"Primero intenta: {fila['autoridad']}" if acuerdo else "",
+        f"Si no funciona, acude a: {fila['acudir_a']}" if acuerdo else f"Acude a: {fila['autoridad']}",
+        f"{encuentro['pregunta']} {encuentro['si_no']}" if encuentro else "",
+        f"La autoridad que resuelve el asunto es: {competente}" if competente else "",
+        "Puede haber un plazo corto. Pide ayuda hoy." if fila.get("prioridad") == "plazo" else "",
+        f"{'Qué hacer primero' if acuerdo else 'Antes de ir'}: {_antes(r)}",
+        f"Tu siguiente paso: {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
+        "En el mensaje escrito están la norma, qué llevar y cómo llegar",
+        PIE,
+    ]
+    return "\n".join(p for p in partes if p)
+
+
+def _remision_hablada(r: Resultado) -> str:
+    t = tema(r)
+    partes = ["Es mejor que hables con una persona"]
+    if t:
+        partes += [TEMA_SIN_RUTA, f"Entendimos: {t['nombre']}", f"Quién lo resuelve: {t['resuelve']}",
+                   f"Para empezar: {t['primer_paso']}" if t["primer_paso"] else "",
+                   f"Ayuda gratis: {t['ayuda']}"]
+    else:
+        partes.append(mensaje_remision(r.motivo))
+    partes += [f"{p['nombre']}: {p['contacto']}" for p in rutas.cargar("remision")["personas"]]
+    return "\n".join(p for p in [*partes, PIE] if p)
 
 
 def _ruta(r: Resultado, municipio: str) -> str:
     fila, texto, datos = r.fila, r.explicacion or {}, r.clasificacion.datos
     abogado = monto.abogado(fila, datos)
-    antes = texto.get("antes") or (
-        "No tienes que hacer ningún trámite previo."
-        if fila["requisito_previo"] == "ninguno"
-        else fila["requisito_previo"]
-    )
     acuerdo, lugar = rutas.primero_acuerdo(fila), ubicacion.lugar(fila)
     directorio, encuentro = ubicacion.directorio(lugar), rutas.encuentro(fila)
     sedes = "\n\n".join(
@@ -91,7 +168,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         else "",
         f"*¿Por qué?*\n{texto['por_que']}" if "por_que" in texto else "",
         f"*Norma:* {fila.get('fundamento') or fila['norma']}",
-        f"*{'Qué hacer primero' if acuerdo else 'Antes de ir'}*\n{antes}",
+        f"*{'Qué hacer primero' if acuerdo else 'Antes de ir'}*\n{_antes(r)}",
         "*Qué llevar*\n" + "\n".join(f"• {d}" for d in fila["llevar"]) if fila["llevar"] else "",
         f"*Sin salir de casa*\n{fila['canal_alternativo']}"
         if fila["canal_alternativo"] != "ninguno"
@@ -145,4 +222,7 @@ def oferta(tipo: str) -> str:
         "estadisticas": "📊 *Estadísticas anónimas (opcional)*",
         "pasaporte": "🪪 *Mi pasaporte (opcional)*",
     }
-    return f"{titulos[tipo]}\n{rutas.cargar('textos_legales')[tipo]}\n\n{NO_ENTENDI}"
+    texto = f"{titulos[tipo]}\n{rutas.cargar('textos_legales')[tipo]}\n\n{NO_ENTENDI}"
+    if tipo == "estadisticas":  # va junto a la respuesta: el audio ya es largo
+        return ConVoz(texto, "Al final te dejamos escrita una pregunta opcional")
+    return texto

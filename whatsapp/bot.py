@@ -12,7 +12,8 @@ from threading import Lock
 
 from fastapi import BackgroundTasks, FastAPI, Request, Response
 
-from core import config, kapso
+from core import config, kapso, voz
+from core.texto import normalizar
 from whatsapp import conversacion, mensajes
 
 log = logging.getLogger("whatsapp")
@@ -43,8 +44,8 @@ def _repetido(id_mensaje: str) -> bool:
     return False
 
 
-def extraer(evento: dict) -> tuple[str, str] | None:
-    """(teléfono, texto) de un mensaje recibido. El texto va vacío si es audio, imagen, etc."""
+def extraer(evento: dict) -> tuple[str, str, str] | None:
+    """(teléfono, texto, id del audio) de un mensaje recibido. Con una imagen, etc., van vacíos."""
     mensaje = evento["message"]
     detalle = mensaje.get("kapso") or {}
     if detalle.get("direction", "inbound") != "inbound" or detalle.get("origin") == "history_sync":
@@ -58,7 +59,8 @@ def extraer(evento: dict) -> tuple[str, str] | None:
     texto = (mensaje.get("text") or {}).get("body") or boton.get("title") or ""
     if not texto and mensaje.get("type") == "reaction":
         return None
-    return f"+{numero}", str(texto)
+    audio = (mensaje.get("audio") or {}).get("id") or ""
+    return f"+{numero}", str(texto), str(audio)
 
 
 @app.post("/whatsapp")
@@ -79,13 +81,40 @@ async def recibir(peticion: Request, tareas: BackgroundTasks) -> Response:
     return Response(status_code=200)
 
 
-def procesar(telefono: str, texto: str) -> None:
+def escuchar(telefono: str, id_audio: str) -> list[str]:
+    """Atiende una nota de voz. Antes de que la persona acepte el aviso, no se descarga."""
+    if not voz.disponible():
+        return [mensajes.solo_texto()]
+    if not conversacion.acepto_aviso(telefono):
+        return conversacion.atender(telefono, "")
+    try:
+        texto = voz.transcribir(kapso.descargar(id_audio), "nota.ogg").rstrip(" .")
+    except (kapso.ErrorEnvio, voz.ErrorVoz) as e:
+        log.error("No se pudo escuchar una nota de voz: %s", e)
+        return [mensajes.NO_SE_OYE]
+    if normalizar(texto) in ("", "gracias"):  # lo que Whisper inventa en silencio
+        return [mensajes.NO_SE_OYE]
+    return conversacion.atender(telefono, texto)
+
+
+def responder_con_voz(telefono: str, respuestas: list[str]) -> None:
+    """El texto ya salió: si el audio falla, la persona no pierde nada."""
+    try:
+        kapso.enviar_audio(telefono, voz.leer(mensajes.hablado(respuestas)))
+    except (kapso.ErrorEnvio, voz.ErrorVoz) as e:
+        log.error("No se pudo enviar la respuesta en audio: %s", e)
+
+
+def procesar(telefono: str, texto: str, id_audio: str = "") -> None:
     """Nunca registra el teléfono ni el contenido del mensaje."""
     with _turnos[telefono]:
         try:
-            respuestas = (
-                conversacion.atender(telefono, texto) if texto.strip() else [mensajes.SOLO_TEXTO]
-            )
+            if id_audio:
+                respuestas = escuchar(telefono, id_audio)
+            elif texto.strip():
+                respuestas = conversacion.atender(telefono, texto)
+            else:
+                respuestas = [mensajes.solo_texto()]
         except Exception as e:  # noqa: BLE001
             log.error("No se pudo atender un mensaje (%s)", type(e).__name__)
             respuestas = [mensajes.ERROR]
@@ -94,3 +123,6 @@ def procesar(telefono: str, texto: str) -> None:
                 kapso.enviar(telefono, respuesta, mensajes.botones(respuesta))
         except kapso.ErrorEnvio as e:
             log.error("No se pudo enviar una respuesta: %s", e)
+            return
+        if id_audio and voz.disponible():  # a quien habla se le responde también con voz
+            responder_con_voz(telefono, respuestas)

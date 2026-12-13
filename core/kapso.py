@@ -1,4 +1,6 @@
-"""Envío de mensajes de WhatsApp con Kapso. Lo usan el bot y el acceso al pasaporte."""
+"""Mensajes y audios de WhatsApp con Kapso. Lo usan el bot y el acceso al pasaporte."""
+from urllib.parse import quote, urlsplit
+
 import requests
 
 from core import config
@@ -9,7 +11,7 @@ LIMITE_BOTONES = 1024
 
 
 class ErrorEnvio(Exception):
-    """El mensaje no salió. El texto nunca incluye el teléfono ni el contenido."""
+    """Kapso no respondió bien. El texto nunca incluye el teléfono ni el contenido."""
 
 
 def disponible() -> bool:
@@ -60,18 +62,62 @@ def enviar(telefono: str, texto: str, botones: tuple[str, ...] = ()) -> None:
         raise ErrorEnvio("Faltan los datos de Kapso")
     partes = dividir(texto)
     for i, parte in enumerate(partes, 1):
-        try:
-            r = requests.post(
-                f"{config.obtener('KAPSO_URL', BASE)}/{config.obtener('KAPSO_PHONE_NUMBER_ID')}/messages",
-                headers={"X-API-Key": config.obtener("KAPSO_API_KEY")},
-                json={
-                    "messaging_product": "whatsapp",
-                    "to": telefono.lstrip("+"),
-                    **_contenido(parte, botones if i == len(partes) else ()),
-                },
-                timeout=15,
-            )
-        except requests.RequestException as e:
-            raise ErrorEnvio(type(e).__name__) from None
-        if r.status_code >= 300:
-            raise ErrorEnvio(f"Kapso respondió {r.status_code}")
+        _mensaje(telefono, _contenido(parte, botones if i == len(partes) else ()))
+
+
+def enviar_audio(telefono: str, mp3: bytes) -> None:
+    if not disponible():
+        raise ErrorEnvio("Faltan los datos de Kapso")
+    r = _pedir(
+        "post",
+        f"{_base()}/{config.obtener('KAPSO_PHONE_NUMBER_ID')}/media",
+        data={"messaging_product": "whatsapp", "type": "audio/mpeg"},
+        files={"file": ("respuesta.mp3", mp3, "audio/mpeg")},
+    )
+    _mensaje(telefono, {"type": "audio", "audio": {"id": _dato(r, "id")}})
+
+
+def descargar(id_audio: str) -> bytes:
+    """Una nota de voz recibida. Kapso entrega un enlace temporal y de ahí sale el archivo."""
+    if not disponible():
+        raise ErrorEnvio("Faltan los datos de Kapso")
+    r = _pedir(
+        "get",
+        f"{_base()}/{quote(id_audio, safe='')}",
+        params={"phone_number_id": config.obtener("KAPSO_PHONE_NUMBER_ID")},
+    )
+    enlace = _dato(r, "download_url")
+    if urlsplit(enlace)[:2] != urlsplit(BASE)[:2]:
+        raise ErrorEnvio("Kapso entregó un enlace inesperado")
+    return _pedir("get", enlace, con_clave=False).content
+
+
+def _base() -> str:
+    return config.obtener("KAPSO_URL", BASE)
+
+
+def _mensaje(telefono: str, contenido: dict) -> None:
+    _pedir(
+        "post",
+        f"{_base()}/{config.obtener('KAPSO_PHONE_NUMBER_ID')}/messages",
+        json={"messaging_product": "whatsapp", "to": telefono.lstrip("+"), **contenido},
+    )
+
+
+def _pedir(metodo: str, url: str, con_clave: bool = True, **datos) -> requests.Response:
+    if con_clave:
+        datos["headers"] = {"X-API-Key": config.obtener("KAPSO_API_KEY")}
+    try:
+        r = getattr(requests, metodo)(url, timeout=15, **datos)
+    except requests.RequestException as e:
+        raise ErrorEnvio(type(e).__name__) from None
+    if r.status_code >= 300:
+        raise ErrorEnvio(f"Kapso respondió {r.status_code}")
+    return r
+
+
+def _dato(r: requests.Response, clave: str) -> str:
+    try:
+        return str(r.json()[clave])
+    except (ValueError, KeyError, TypeError):
+        raise ErrorEnvio("Kapso respondió algo inesperado") from None
