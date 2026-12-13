@@ -7,5 +7,26 @@ gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#1F5FBF"
+# Marca cercanIA. Los estilos finos están en web/marca.py.
+primaryColor = "#075638"
+backgroundColor = "#F6F0E4"
+secondaryBackgroundColor = "#FFFDF8"
+textColor = "#20251F"
+linkColor = "#075638"
+borderColor = "#CFD3C4"
+showWidgetBorder = true
+baseRadius = "10px"
 baseFontSize = 18
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&display=swap"
+headingFontWeights = [500, 500, 600, 600, 600, 600]
+blueColor = "#075638"
+blueBackgroundColor = "#DCE8DC"
+blueTextColor = "#063D2A"
+greenColor = "#075638"
+greenBackgroundColor = "#DCE8DC"
+greenTextColor = "#063D2A"
+yellowBackgroundColor = "#F7E1D3"
+yellowTextColor = "#74371A"
+redBackgroundColor = "#FBDDD6"
+redTextColor = "#8A1F11"

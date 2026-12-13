@@ -13,6 +13,7 @@ from streamlit.errors import StreamlitAPIException
 
 from core import correo, db, peticion, plazos, pqr, seguimiento, ubicacion
 from core.peticion import Pedido, Peticion
+from web import marca
 
 log = logging.getLogger(__name__)
 TIPOS = peticion.tipos()
@@ -455,7 +456,7 @@ def inicio() -> None:
 
 
 def pagina() -> None:
-    st.title("Pedir algo a una entidad")
+    marca.titulo("Pedir algo a una entidad", imagen="documentos")
     if not peticion.datos().get("aprobada"):
         st.warning("Versión en construcción: los abogados del equipo están revisando este formato. "
                    "No la uses para un caso real.")

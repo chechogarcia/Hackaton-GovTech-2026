@@ -6,13 +6,13 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 
 from core import db, divipola, documentos, flujo, kapso, monto, papeles, pasaporte, registro, rutas, ubicacion, voz
-from web import puente
+from web import marca, puente
 
 log = logging.getLogger(__name__)
 
 MAX_CARACTERES = 2000
 
-st.set_page_config(page_title="CercanIA", page_icon="🚪", layout="centered")
+st.set_page_config(page_title="CercanIA", page_icon=marca.LOGO, layout="centered")
 
 
 def volver_a_empezar() -> None:
@@ -77,8 +77,7 @@ def ofrecer_escuchar(texto: str) -> None:
 
 
 def mostrar_consentimiento() -> None:
-    st.write("Cuéntanos tu problema y te decimos a qué autoridad puedes acudir.")
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta_aviso"):
         st.markdown("**Antes de empezar**")
         aviso = rutas.cargar("textos_legales")["aviso_uso"]
         st.write(aviso)
@@ -261,7 +260,7 @@ def pedir_municipio(r: flujo.Resultado) -> str:
 
 
 def mostrar_competente(nombre: str) -> None:
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta_autoridad"):
         st.markdown("Autoridad competente")
         st.subheader(f"⚖️ {nombre}")
         st.caption("Es quien resuelve este asunto. Empieza por el paso que te mostramos.")
@@ -403,7 +402,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.error(f"**Primero tu seguridad.** {fila['seguridad']}")
     if competente and not r.riesgo:
         mostrar_competente(competente)
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta_paso"):
         st.markdown("Primero intenta" if acuerdo else "Empieza por" if competente else "Puedes acudir a")
         st.subheader(f"{'🤝' if acuerdo else '🚪'} {fila['autoridad']}")
         if acuerdo:
@@ -615,8 +614,23 @@ def mostrar_remision(r: flujo.Resultado) -> None:
         mostrar_guia(guia)
 
 
+def mostrar_encabezado(r: flujo.Resultado | None) -> None:
+    if r is None and not st.session_state.get("acepto_aviso"):
+        marca.portada("Cuéntanos tu problema y te decimos a qué autoridad puedes acudir.")
+    elif r is None:
+        marca.titulo("Cuéntanos qué pasó", "Puedes corregir el texto antes de continuar.", "escribir")
+    elif r.riesgo or r.motivo == flujo.AUTOLESION:
+        return  # con peligro, lo primero en pantalla es la ayuda urgente
+    elif r.tipo == "pregunta":
+        marca.titulo("Ayúdanos a entender", "Tu respuesta nos ayuda a saber a dónde puedes acudir.", "pregunta")
+    elif r.tipo == "ruta":
+        marca.titulo("Tus próximos pasos", imagen="conversacion")
+    else:
+        marca.titulo("Busquemos ayuda", imagen="cuidado")
+
+
 def orientacion() -> None:
-    st.title("CercanIA")
+    mostrar_encabezado(st.session_state.get("resultado"))
     if rutas.en_revision():
         st.warning(
             "Versión en construcción: nuestros abogados todavía están revisando la información. "
@@ -649,20 +663,22 @@ def orientacion() -> None:
     st.caption("Esto es orientación, no asesoría jurídica.")
 
 
-inicio = st.Page(orientacion, title="Orientación", icon="🚪", default=True)
+inicio = st.Page(orientacion, title="Orientación", default=True)
 
 
 def portal_entidades() -> None:
     puente.mostrar_portal(inicio)
 
 
+marca.aplicar()
 st.navigation(
     [
         inicio,
-        st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
-        st.Page("paginas/peticion.py", title="Pedir a una entidad", icon="✉️"),
-        st.Page("paginas/tus_datos.py", title="Tus datos", icon="🔒"),
+        st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte"),
+        st.Page("paginas/peticion.py", title="Pedir a una entidad"),
+        st.Page("paginas/tus_datos.py", title="Tus datos"),
         # La web nueva (web/): el panel se rehízo desde cero. El anterior sigue en paginas/.
-        st.Page(portal_entidades, title="Panel para entidades", icon="📊", url_path="panel_entidades"),
-    ]
+        st.Page(portal_entidades, title="Panel para entidades", url_path="panel_entidades"),
+    ],
+    position="top",
 ).run()

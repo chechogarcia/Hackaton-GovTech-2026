@@ -3,6 +3,7 @@ import streamlit as st
 
 from core import rutas
 from core.config import RAIZ
+from web import marca
 
 PENDIENTE = (
     "CercanIA es un prototipo creado en la Hackathon GovTech 2026. Todavía no tiene una entidad "
@@ -22,7 +23,7 @@ def responsable() -> str:
     )
 
 
-st.title("Tus datos")
+marca.titulo("Tus datos", imagen="cuidado")
 antes, despues = (RAIZ / "data" / "politica_datos.md").read_text(encoding="utf-8").split("<!-- responsable -->")
 st.markdown(antes)
 if quien := responsable():

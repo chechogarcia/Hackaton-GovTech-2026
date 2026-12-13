@@ -9,6 +9,7 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 
 from core import croma, db, kapso, pasaporte, peticion, plazos, rutas, seguimiento
+from web import marca
 
 log = logging.getLogger(__name__)
 
@@ -302,7 +303,7 @@ def mostrar_pagina() -> None:
         pedir_telefono()
 
 
-st.title("Mi pasaporte")
+marca.titulo("Mi pasaporte", "Guarda tus casos y revisa lo que sigue.", "pasaporte")
 if not db.disponible():
     st.info("El pasaporte no está disponible en este momento.")
     st.stop()
