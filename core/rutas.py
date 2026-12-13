@@ -115,6 +115,13 @@ def apta_con_riesgo(fila: dict) -> bool:
     return fila.get("estrategia") not in CON_LA_OTRA_PERSONA
 
 
+def encuentro(fila: dict) -> dict | None:
+    """Aviso de seguridad {pregunta, si_no} cuando la ficha propone hablar con la otra persona."""
+    if fila.get("estrategia") in CON_LA_OTRA_PERSONA - {"autogestion"}:
+        return cargar("remision")["encuentro"]
+    return None
+
+
 def en_revision() -> bool:
     """True si hay datos de prueba o filas que los abogados no han aprobado."""
     prueba = "PRUEBA" in json.dumps([rutas(), cargar("remision")], ensure_ascii=False)

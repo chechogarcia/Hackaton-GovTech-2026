@@ -216,7 +216,7 @@ Los abogados trabajan en una hoja compartida; un script (`scripts/hoja_a_json.py
 | `canal_alternativo` | Si se puede hacer en línea o por teléfono, y cómo; o `ninguno` |
 | `fuente` | De dónde salió (fuente de Croma) |
 
-Columnas opcionales, agregadas por los abogados: `autoridad_competente` (quien resuelve el asunto), `alcance`, `fundamento` (norma de esa competencia), `acudir_a` (a dónde ir si el primer paso no funciona), `estrategia`, `prioridad`, `metodos`, `activa_con` y `aval_profesional`. Cuando hay `autoridad_competente`, `autoridad` es la puerta por donde empezar. La app muestra "Versión en construcción" mientras alguna fila no tenga `aprobada=si` y la firma de un abogado en `aval_profesional`.
+Columnas opcionales, agregadas por los abogados: `autoridad_competente` (quien resuelve el asunto), `alcance`, `fundamento` (norma de esa competencia), `acudir_a` (a dónde ir si el primer paso no funciona), `estrategia`, `prioridad`, `metodos`, `activa_con`, `abogado` (si necesita abogado y cómo conseguirlo gratis), `sedes` (ids de `data/sedes.json`, solo direcciones confirmadas en su página oficial) y `aval_profesional`. Cuando hay `autoridad_competente`, `autoridad` es la puerta por donde empezar. La app muestra "Versión en construcción" mientras alguna fila no tenga `aprobada=si` y la firma de un abogado en `aval_profesional`.
 
 Reglas de coincidencia:
 - Una fila coincide si su `categoria` es la clasificada y todas sus `condiciones` coinciden con los datos extraídos.

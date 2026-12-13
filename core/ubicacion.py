@@ -3,6 +3,7 @@ from urllib.parse import quote
 
 from core import rutas
 from core.rutas import DESCONOCIDO
+from core.texto import normalizar
 
 
 def como_llegar(lugar: str, municipio: str = "", direccion: str = "") -> str:
@@ -24,3 +25,12 @@ def lugar(fila: dict) -> str:
 def directorio(lugar: str) -> dict | None:
     """Directorio oficial de esa entidad: {nombre, url}."""
     return rutas.cargar("directorios").get(lugar)
+
+
+def sedes(fila: dict, municipio: str) -> list[dict]:
+    """Sedes con dirección confirmada para esta ruta en el municipio de la persona."""
+    todas = rutas.cargar("sedes")
+    buscado = normalizar(municipio).split(",")[0].replace("d.c.", "").replace(" dc", "").strip()
+    return [
+        todas[s] for s in fila.get("sedes", []) if normalizar(todas[s]["municipio"]) == buscado
+    ]

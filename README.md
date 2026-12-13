@@ -20,6 +20,7 @@ La persona escribe, por ejemplo: *"Mi vecino pone música hasta las 3 de la mañ
 - el **paso para empezar** y a dónde acudir si no funciona;
 - **por qué**, con la norma citada y su texto;
 - qué hacer antes, qué llevar, si puede avanzar sin salir de casa y cómo llegar;
+- si necesita abogado y cómo conseguirlo gratis;
 - su siguiente paso.
 
 Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta violencia o peligro, muestra **primero** los contactos de emergencia.
@@ -64,7 +65,7 @@ flowchart TD
 
 Ningún componente de IA busca en internet. Si una explicación se rechaza, la persona ve la información de la tabla, sin el texto de la IA.
 
-**Doble control de riesgo:** el intérprete y una lista de expresiones de alerta trabajan por separado, y basta con que uno detecte peligro. En esos casos la app descarta las rutas que empiezan por un acuerdo con la otra persona.
+**Doble control de riesgo:** el intérprete y una lista de expresiones de alerta trabajan por separado, y basta con que uno detecte peligro. En esos casos la app descarta las rutas que empiezan por un acuerdo con la otra persona. Además, cuando propone hablar con la otra persona, advierte que no lo haga si no es seguro.
 
 ## Resultados de la evaluación
 
@@ -75,7 +76,7 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 | Categoría correcta | 62 de 63 |
 | Ruta correcta | 62 de 63 |
 | Riesgos detectados | 14 de 14 |
-| Tiempo promedio por caso | 4,7 segundos |
+| Tiempo promedio por caso | 5 segundos |
 
 **Cómo leer estas cifras:** el equipo escribió estos casos mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
 
@@ -106,7 +107,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 
 - **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
 - Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Lo demás se remite a una persona.
-- No muestra la dirección exacta ni el horario de cada sede: abre una búsqueda en Google Maps y enlaza los directorios oficiales.
+- Solo muestra dirección, horario y teléfono de tres sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
 - No recibe notas de voz.
 
 ## Tecnología

@@ -30,5 +30,10 @@
       "telefono": "141",
       "fuente": "https://www.icbf.gov.co/linea-141"
     }
-  ]
+  ],
+  "encuentro": {
+    "pregunta": "¿Es seguro para ti hablar o reunirte con esa persona?",
+    "si_no": "Si la respuesta es no o no sabes, no busques un acuerdo ni un encuentro: pasa al paso siguiente. Si hay peligro inmediato, llama al 123.",
+    "fuente": "Abogados del equipo, Puerta Abierta (escalera)"
+  }
 }

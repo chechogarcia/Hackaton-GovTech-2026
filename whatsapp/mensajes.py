@@ -62,7 +62,13 @@ def _ruta(r: Resultado, municipio: str) -> str:
         else fila["requisito_previo"]
     )
     acuerdo, lugar = rutas.primero_acuerdo(fila), ubicacion.lugar(fila)
-    directorio = ubicacion.directorio(lugar)
+    directorio, encuentro = ubicacion.directorio(lugar), rutas.encuentro(fila)
+    sedes = "\n\n".join(
+        f"📍 *{s['nombre']}*\n{s['direccion']}\n🕒 {s['horario']}\n📞 {s['telefono']}\n"
+        + ubicacion.como_llegar(s["nombre"], s["municipio"], s["direccion"])
+        + f"\nPágina oficial: {s['fuente']}"
+        for s in ubicacion.sedes(fila, municipio)
+    )
     competente, apoyo = rutas.competente(fila), fila.get("apoyo")
     puerta = "Si no funciona, acude a" if acuerdo else "Empieza por" if competente else "Puedes acudir a"
     resuelve = f"⚖️ *Autoridad competente* (quien resuelve el asunto):\n{competente}" if competente else ""
@@ -72,6 +78,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         resuelve if not r.riesgo else "",
         f"🤝 *Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
         f"🚪 *{puerta}:*\n{fila['acudir_a'] if acuerdo else fila['autoridad']}",
+        f"⚠️ *{encuentro['pregunta']}*\n{encuentro['si_no']}" if encuentro else "",
         resuelve if r.riesgo else "",  # con peligro, primero la acción urgente
         "⏰ *Puede haber un plazo corto.* Pide ayuda hoy."
         if fila.get("prioridad") == "plazo"
@@ -83,6 +90,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         f"*Sin salir de casa*\n{fila['canal_alternativo']}"
         if fila["canal_alternativo"] != "ninguno"
         else "",
+        sedes,
         f"*Cómo llegar: {lugar}*\n{ubicacion.como_llegar(lugar, municipio)}\n"
         + (f"{directorio['nombre']}: {directorio['url']}\n" if directorio else "")
         + "Confirma la dirección y el horario antes de ir."
@@ -90,6 +98,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         else "",
         f"✅ *Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
         f"*Si eso no funciona*\n{fila['si_falla']}" if fila["si_falla"] else "",
+        f"*¿Necesitas abogado?*\n{fila['abogado']}" if fila.get("abogado") else "",
         PIE,
     ]
     return "\n\n".join(p for p in partes if p)

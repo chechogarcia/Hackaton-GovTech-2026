@@ -22,8 +22,8 @@ COLUMNAS = [
 ]
 PUEDEN_IR_VACIAS = {"condiciones", "si_falla", "llevar", "canal_alternativo"}
 # Opcionales: si la hoja no las trae, la app funciona sin ellas.
-TEXTOS_OPCIONALES = ["autoridad_competente", "alcance", "fundamento", "acudir_a"]
-OPCIONALES = [*TEXTOS_OPCIONALES, "estrategia", "prioridad", "metodos", "activa_con"]
+TEXTOS_OPCIONALES = ["autoridad_competente", "alcance", "fundamento", "acudir_a", "abogado"]
+OPCIONALES = [*TEXTOS_OPCIONALES, "estrategia", "prioridad", "metodos", "activa_con", "sedes"]
 CODIGOS = ("id", "categoria", "subcategoria", "tipo_responsabilidad")
 TIPOS = {"contractual", "extracontractual", "no_aplica"}
 
@@ -97,6 +97,9 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
         fila["metodos"] = [_codigo(m) for m in _lista(original.get("metodos", ""))]
         for m in set(fila["metodos"]) - set(rutas.cargar("mecanismos")):
             errores.append(f"{lugar}: el método {m} no está en data/mecanismos.json")
+        fila["sedes"] = _lista(original.get("sedes", ""))
+        for s in set(fila["sedes"]) - set(rutas.cargar("sedes")):
+            errores.append(f"{lugar}: la sede {s} no está en data/sedes.json")
         if fila["estrategia"] in rutas.PRIMERO_ACUERDO and not fila["acudir_a"]:
             avisos.append(f"{lugar}: falta acudir_a, la entidad a la que se va si no hay acuerdo")
         fila["ejemplos"], fila["llevar"] = _lista(fila["ejemplos"]), _lista(fila["llevar"])

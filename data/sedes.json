@@ -1,0 +1,38 @@
+{
+  "D04": {
+    "municipio": "Bogotá",
+    "nombre": "Casa de Justicia Bosa Campo Verde",
+    "servicio": "Unidad de Mediación y Conciliación (gratuita)",
+    "direccion": "Calle 85 Sur No. 94-35",
+    "horario": "L-V 7:30 a.m.–4:00 p.m.",
+    "telefono": "(601) 377 9595 opción 1 · WhatsApp 317 362 9201",
+    "materias": "Mediación, facilitadores. En la misma sede: ICBF, Comisaría Bosa 3, Juzgado 4.º de Pequeñas Causas y Medicina Legal",
+    "limites": "",
+    "fuente": "https://scj.gov.co/atencion-ciudadano/casas-de-justicia",
+    "verificado": "2026-12-12"
+  },
+  "D07": {
+    "municipio": "Bogotá",
+    "nombre": "Procuraduría General de la Nación, Bogotá",
+    "servicio": "Centro de Conciliación Civil y Comercial (gratuito)",
+    "direccion": "Calle 16 No. 4-75, Torre C, piso 1",
+    "horario": "Radicación L-J 8:00 a.m.–12:00 m., con cita telefónica",
+    "telefono": "Pedir cita por teléfono (número en la página)",
+    "materias": "Civil y comercial: arriendos, deudas, daños",
+    "limites": "Hasta 150 salarios mínimos; sin límite para estratos 1 y 2 o protección especial",
+    "fuente": "https://apps.procuraduria.gov.co/portal/centro-conciliacion-civil-comercial.page",
+    "verificado": "2026-12-12"
+  },
+  "D08": {
+    "municipio": "Bogotá",
+    "nombre": "Universidad Nacional de Colombia, Edificio Las Nieves",
+    "servicio": "Consultorio Jurídico y Centro de Conciliación Jaime Pardo Leal",
+    "direccion": "Calle 20 No. 7-17, piso 7",
+    "horario": "L-V 8:00–12:00 y 1:00–4:00 p.m.",
+    "telefono": "(601) 316 5000 ext. 29483",
+    "materias": "Conciliación y asuntos de competencia de consultorios",
+    "limites": "Hasta 50 salarios mínimos; atención por estudiantes supervisados",
+    "fuente": "https://derecho.bogota.unal.edu.co/centro-conciliacion/",
+    "verificado": "2026-12-12"
+  }
+}

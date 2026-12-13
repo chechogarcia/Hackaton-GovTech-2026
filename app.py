@@ -141,6 +141,20 @@ def mostrar_competente(nombre: str) -> None:
         st.caption("Es quien resuelve este asunto. Empieza por el paso que te mostramos.")
 
 
+def mostrar_sede(sede: dict) -> None:
+    with st.container(border=True):
+        st.markdown(f"**{sede['nombre']}**")
+        st.write(f"📍 {sede['direccion']}  \n🕒 {sede['horario']}  \n📞 {sede['telefono']}")
+        st.caption(" ".join(f"{t}." for t in (sede["servicio"], sede["limites"]) if t))
+        como_llegar, pagina = st.columns(2)
+        como_llegar.link_button(
+            "🚌 Cómo llegar",
+            ubicacion.como_llegar(sede["nombre"], sede["municipio"], sede["direccion"]),
+            width="stretch",
+        )
+        pagina.link_button("📋 Página oficial", sede["fuente"], width="stretch")
+
+
 def mostrar_ruta(r: flujo.Resultado) -> None:
     fila, texto = r.fila, r.explicacion or {}
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
@@ -155,6 +169,8 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         if acuerdo:
             st.markdown("Si no funciona, acude a")
             st.subheader(f"🚪 {fila['acudir_a']}")
+    if encuentro := rutas.encuentro(fila):
+        st.caption(f"**{encuentro['pregunta']}** {encuentro['si_no']}")
     if competente and r.riesgo:  # con peligro, primero la acción urgente
         mostrar_competente(competente)
     if fila.get("prioridad") == "plazo":
@@ -186,6 +202,8 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if lugar:
         st.markdown(f"**Cómo llegar:** {lugar}")
         municipio = pedir_municipio(r)
+        for sede in ubicacion.sedes(fila, municipio):
+            mostrar_sede(sede)
         st.link_button(
             "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
         )
@@ -197,6 +215,9 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if fila["si_falla"]:
         st.markdown("**Si eso no funciona**")
         st.write(fila["si_falla"])
+    if fila.get("abogado"):
+        st.markdown("**¿Necesitas abogado?**")
+        st.write(fila["abogado"])
     if fila.get("metodos") and not r.riesgo:
         with st.expander("Formas de resolverlo sin ir a juicio"):
             for metodo in fila["metodos"]:

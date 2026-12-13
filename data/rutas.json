@@ -27,12 +27,16 @@
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_002",
@@ -61,10 +65,14 @@
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "autogestion",
     "prioridad": "ordinaria",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_003",
@@ -81,7 +89,7 @@
     "requisito_previo": "Propón una entrega de mutuo acuerdo. Si invocas uso propio u obras al vencimiento, verifica la causal, el aviso postal de tres meses y la caución de seis cánones. No dejes vencer el preaviso mientras conversas. Verifica el aviso por servicio postal autorizado con al menos tres meses de antelación.",
     "norma": "Ley 820 de 2003, arts. 22, 23 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6 | Ley 820 de 2003, art. 21",
     "texto_norma": "a) Cuando el propietario o poseedor del inmueble necesitare ocuparlo para su propia habitación, por un término no menor de un (1) año; b) Cuando el inmueble haya de demolerse para efectuar una nueva construcción, o cuando se requiere desocuparlo con el fin de ejecutar obras independientes para su reparación; c) Cuando haya de entregarse en cumplimiento de las obligaciones originadas en un contrato de compraventa;",
-    "si_falla": "Pide al consultorio jurídico que revise la comunicación, los pagos y la entrega antes de actuar. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico que revise la comunicación, los pagos y la entrega antes de actuar. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato",
       "aviso postal",
@@ -95,12 +103,16 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_004",
@@ -117,7 +129,7 @@
     "requisito_previo": "Propón la entrega voluntaria. Para terminar por sola voluntad al vencimiento, revisa cuatro años de ejecución, aviso postal de tres meses e indemnización de un canon y medio. No dejes vencer el preaviso mientras conversas. Verifica el aviso por servicio postal autorizado con al menos tres meses de antelación.",
     "norma": "Ley 820 de 2003, arts. 22, 23 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6 | Ley 820 de 2003, art. 21",
     "texto_norma": "d) La plena voluntad de dar por terminado el contrato, siempre y cuando, el contrato de arrendamiento cumpliere como mínimo cuatro (4) años de ejecución. El arrendador deberá indemnizar al arrendatario con una suma equivalente al precio de uno punto cinco (1.5) meses de arrendamiento.",
-    "si_falla": "Pide al consultorio jurídico que revise la comunicación, los pagos y la entrega antes de actuar. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico que revise la comunicación, los pagos y la entrega antes de actuar. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato y prórrogas",
       "aviso",
@@ -130,12 +142,16 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_005",
@@ -152,7 +168,7 @@
     "requisito_previo": "Si es seguro, propón por escrito la entrega del inmueble y un calendario para los saldos. No cambies cerraduras ni retires pertenencias. La conciliación para la restitución es voluntaria.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 820 de 2003, art. 22 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia.",
-    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato o prueba sumaria admitida",
       "relación de períodos",
@@ -165,12 +181,16 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_006",
@@ -187,7 +207,7 @@
     "requisito_previo": "Si es seguro, propón por escrito la entrega del inmueble y un calendario para los saldos. No cambies cerraduras ni retires pertenencias. La conciliación para la restitución es voluntaria.",
     "norma": "Ley 820 de 2003, art. 22 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "3. El subarriendo total o parcial del inmueble, la cesión del contrato o del goce del inmueble o el cambio de destinación del mismo por parte del arrendatario, sin expresa autorización del arrendador. 4. La incursión reiterada del arrendatario en procederes que afecten la tranquilidad ciudadana de los vecinos, o la destinación del inmueble para actos delictivos o que impliquen contravención, debidamente comprobados ante la autoridad policiva.",
-    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato",
       "facturas",
@@ -200,12 +220,16 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_007",
@@ -222,7 +246,7 @@
     "requisito_previo": "Solicita una audiencia gratuita para acordar la reparación necesaria o restablecer los servicios y fijar una fecha de cumplimiento. Puedes pedirla sin abogado. Si necesitas una medida urgente o el asunto no admite acuerdo, pide asesoría sin esperar. Si intentan sacarte por la fuerza, activa la ruta de protección.",
     "norma": "Ley 820 de 2003, arts. 8, 24, 27 | Código Civil (Ley 84 de 1873), art. 1985 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "Artículo 8º. Obligaciones del arrendador. Son obligaciones del arrendador, las siguientes: 1. Entregar al arrendatario en la fecha convenida, o en el momento de la celebración del contrato, el inmueble dado en arrendamiento en buen estado de servicio, seguridad y sanidad y poner a su disposición los servicios, cosas o usos conexos y los adicionales convenidos. 2. Mantener en el inmueble los servicios, las cosas y los usos conexos y adicionales en buen estado de servir para el fin convenido en el contrato.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato",
       "requerimientos",
@@ -236,12 +260,17 @@
     "alcance": "Incumplimiento contractual. Para vivienda compartida bajo vigilancia, verificar también la competencia local.",
     "fundamento": "Ley 820, arts. 8 y 33. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_008",
@@ -271,13 +300,17 @@
     "alcance": "Control del reajuste en vivienda urbana. El cobro de dineros discutidos puede requerir vía civil.",
     "fundamento": "Ley 820, arts. 20, 32 y 33.a.5",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa",
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_arr_009",
@@ -294,7 +327,7 @@
     "requisito_previo": "Si es seguro y no hay riesgo de perder el cobro, propón un plazo escrito para cumplir lo pactado. Conserva el original. Si hay negativa o un plazo próximo, pide asesoría hoy. No es obligatorio volver a conciliar para ejecutar.",
     "norma": "Ley 820 de 2003, arts. 7, 14 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "Artículo 7º. Solidaridad. Los derechos y las obligaciones derivadas del contrato de arrendamiento son solidarias, tanto entre arrendadores como entre arrendatarios. En consecuencia, la restitución del inmueble y las obligaciones económicas derivadas del contrato, pueden ser exigidas o cumplidas por todos o cualquiera de los arrendadores a todos o cualquiera de los arrendatarios, o viceversa.",
-    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato firmado",
       "facturas y pagos",
@@ -307,12 +340,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_arr_010",
@@ -342,13 +379,17 @@
     "alcance": "Control del depósito prohibido en vivienda urbana. Distinguir garantías de servicios públicos.",
     "fundamento": "Ley 820, arts. 15, 16 y 33.a.3",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa",
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_ten_001",
@@ -365,7 +406,7 @@
     "requisito_previo": "Si es seguro, propón por escrito la entrega del inmueble y un calendario para los saldos. No cambies cerraduras ni retires pertenencias. La conciliación para la restitución es voluntaria. Verifica renovación comercial y desahucio antes de avisar.",
     "norma": "Código de Comercio (Decreto 410 de 1971), arts. 518, 520, 524 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "El empresario que a título de arrendamiento haya ocupado no menos de dos años consecutivos un inmueble con un mismo establecimiento de comercio, tendrá derecho a la renovación del contrato al vencimiento del mismo, salvo en los siguientes casos: 1) Cuando el arrendatario haya incumplido el contrato;",
-    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Si no entrega, pide al consultorio jurídico revisar la causal y la restitución. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contrato",
       "prueba de ocupación",
@@ -378,12 +419,16 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_ten_002",
@@ -400,7 +445,7 @@
     "requisito_previo": "Solicita una audiencia gratuita para fijar las condiciones de renovación del arriendo comercial. Puedes pedirla sin abogado. Si necesitas una medida urgente o el asunto no admite acuerdo, pide asesoría sin esperar.",
     "norma": "Código de Comercio (Decreto 410 de 1971), arts. 518, 519, 520 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "ARTÍCULO 519. DIFERENCIAS EN LA RENOVACIÓN DEL CONTRATO . Las diferencias que ocurran entre las partes en el momento de la renovación del contrato de arrendamiento se decidirán por el procedimiento verbal, con intervención de peritos.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "contratos",
       "matrícula",
@@ -413,12 +458,17 @@
     "alcance": "Diferencias por renovación comercial. Verificar ocupación de dos años con el mismo establecimiento y excepciones.",
     "fundamento": "Código de Comercio, arts. 518 a 524. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "civ_deu_001",
@@ -435,7 +485,7 @@
     "requisito_previo": "Si es seguro y no hay riesgo de perder el cobro, propón un plazo escrito para cumplir lo pactado. Conserva el original. Si hay negativa o un plazo próximo, pide asesoría hoy. El cobro con un documento exigible no requiere una nueva conciliación. Revisa los tres años desde el vencimiento para la acción directa de letra o pagaré.",
     "norma": "Código de Comercio (Decreto 410 de 1971), arts. 780, 789, 793 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "La acción cambiaria directa prescribe en tres años a partir del día del vencimiento.",
-    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "título y constancia de custodia",
       "endosos",
@@ -448,12 +498,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_deu_002",
@@ -470,7 +524,7 @@
     "requisito_previo": "Pide revisión hoy de la presentación y devolución del cheque. No esperes una negociación si corre el término de cobro. No dejes vencer el plazo esperando una respuesta informal. Para el último tenedor revisa los seis meses desde la presentación y la presentación oportuna.",
     "norma": "Código de Comercio (Decreto 410 de 1971), arts. 718, 729, 730 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "ARTÍCULO 730. PRESCRIPCIÓN DE LAS ACCIONES CAMBIARIAS DERIVADAS DEL CHEQUE. Las acciones cambiarias derivadas del cheque prescriben: Las del último tenedor, en seis meses, contados desde la presentación; las de los endosantes y avalistas, en el mismo término, contado desde el día siguiente a aquel en que paguen el cheque.",
-    "si_falla": "Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "cheque",
       "constancia de presentación y rechazo",
@@ -483,10 +537,14 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "orientacion",
     "prioridad": "plazo",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_deu_003",
@@ -503,7 +561,7 @@
     "requisito_previo": "Si es seguro y no hay riesgo de perder el cobro, propón un plazo escrito para cumplir lo pactado. Conserva el original. Si hay negativa o un plazo próximo, pide asesoría hoy. El cobro con un documento exigible no requiere una nueva conciliación.",
     "norma": "Código de Comercio (Decreto 410 de 1971), arts. 772, 773, 774, 789 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "ARTÍCULO 772. FACTURA. Modificado por el art. 1, Ley 1231 de 2008 . Factura es un título valor que el vendedor o prestador del servicio podrá librar y entregar o remitir al comprador o beneficiario del servicio. No podrá librarse factura alguna que no corresponda a bienes entregados real y materialmente o a servicios efectivamente prestados en virtud de un contrato verbal o escrito. El emisor vendedor o prestador del servicio emitirá un original y dos copias de la factura.",
-    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "factura",
       "acuse y recibo de bienes o servicio",
@@ -517,12 +575,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_deu_005",
@@ -541,7 +603,7 @@
     "requisito_previo": "Propón por escrito el saldo, las cuotas y las fechas. Guarda los chats y consignaciones. Si el préstamo ya venció y no supera 40 salarios mínimos mensuales, la conciliación es voluntaria. Si tienes mensajes o un documento que reconoce la deuda, pide que revisen si permite cobrar directamente.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 25, 28, 419, 420, 421 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "Artículo 419. Procedencia. Quien pretenda el pago de una obligación en dinero, de naturaleza contractual, determinada y exigible que sea de mínima cuantía, podrá promover proceso monitorio con sujeción a las disposiciones de este Capítulo.",
-    "si_falla": "Puedes pedir conciliación gratuita. Si no hay acuerdo, lleva las pruebas al consultorio jurídico para revisar el cobro monitorio sin título. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
+    "si_falla": "Puedes pedir conciliación gratuita. Si no hay acuerdo, lleva las pruebas al consultorio jurídico para revisar el cobro monitorio sin título. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
     "llevar": [
       "detalle del acuerdo",
       "chats",
@@ -556,6 +618,7 @@
     "alcance": "Monitorio para deuda contractual en dinero determinada, exigible y de mínima cuantía. Puede conocer el despacho de pequeñas causas donde exista.",
     "fundamento": "Código General del Proceso, arts. 17, 25 y 419 a 421",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -563,7 +626,11 @@
       "conciliacion_en_derecho",
       "transaccion"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "civ_deu_006",
@@ -597,10 +664,12 @@
     "alcance": "Negociación ante centro habilitado o notaría. Los acreedores deciden el acuerdo. Las controversias judiciales corresponden al juez civil según el art. 534.",
     "fundamento": "Código General del Proceso, arts. 533 a 539. Ley 2445 de 2025",
     "acudir_a": "Centro público autorizado para insolvencia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "negociacion_insolvencia",
     "prioridad": "ordinaria",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "civ_deu_008",
@@ -617,7 +686,7 @@
     "requisito_previo": "Si es seguro y no hay riesgo de perder el cobro, propón un plazo escrito para cumplir lo pactado. Conserva el original. Si hay negativa o un plazo próximo, pide asesoría hoy. El cobro con un documento exigible no requiere una nueva conciliación.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 791 de 2002, art. 8 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
     "texto_norma": "Artículo 422. Título ejecutivo. Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor o de su causante, y constituyan plena prueba contra él, o las que emanen de una sentencia de condena proferida por juez o tribunal de cualquier jurisdicción, o de otra providencia judicial, o de las providencias que en procesos de policía aprueben liquidación de costas o señalen honorarios de auxiliares de la justicia, y los demás documentos que señale la ley.",
-    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza.",
+    "si_falla": "Pide al consultorio jurídico revisar el documento, vencimiento y posibilidad de cobro. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "título",
       "fecha de vencimiento",
@@ -631,12 +700,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_pro_005",
@@ -653,7 +726,7 @@
     "requisito_previo": "Solicita a la administración revisar el reglamento y proponer una solución. El comité de convivencia puede ayudar de forma voluntaria y no impone sanciones.",
     "norma": "Ley 675 de 2001, art. 58 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 28, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6 | Ley 1801 de 2016, arts. 231 a 234 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "Artículo 58. Solución de conflictos. Para la solución de los conflictos que se presenten entre los propietarios o tenedores del edificio o conjunto, o entre ellos y el administrador, el consejo de administración o cualquier otro órgano de dirección o control de la persona jurídica, en razón de la aplicación o interpretación de esta ley y del reglamento de propiedad horizontal, sin perjuicio de la competencia propia de las autoridades jurisdiccionales, se podrá acudir a: 1. Comité de Convivencia.",
-    "si_falla": "Para asuntos disponibles también puedes pedir mediación o conciliación en equidad. Solicita conciliación gratuita en derecho en un centro público. El comité no sustituye la conciliación exigible. Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Para asuntos disponibles también puedes pedir mediación o conciliación en equidad. Solicita conciliación gratuita en derecho en un centro público. El comité no sustituye la conciliación exigible. Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "reglamento",
       "comunicaciones",
@@ -667,6 +740,7 @@
     "alcance": "Diferencias internas por ley o reglamento. El comité no impone sanciones.",
     "fundamento": "Ley 675, art. 58. Código General del Proceso, art. 17.4",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -675,7 +749,10 @@
       "conciliacion_en_equidad",
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_pro_006",
@@ -705,12 +782,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_pro_007",
@@ -741,12 +822,16 @@
     "alcance": "Impugnación del acto de asamblea. Revisar de inmediato el término y si hay inscripción.",
     "fundamento": "Código General del Proceso, arts. 20.8 y 382",
     "acudir_a": "Consultorio jurídico universitario",
+    "abogado": "",
     "estrategia": "plazo",
     "prioridad": "plazo",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "civ_res_002",
@@ -763,7 +848,7 @@
     "requisito_previo": "Solicita una audiencia gratuita para acordar la reparación de otros daños sin contrato entre particulares. Puedes pedirla sin abogado. Si necesitas una medida urgente o el asunto no admite acuerdo, pide asesoría sin esperar.",
     "norma": "Código Civil (Ley 84 de 1873), arts. 2341, 2356 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "Art. 2341. El que ha cometido un delito o culpa, que ha inferido daño a otro, es obligado a la indemnizacion, sin perjuicio de la pena principal que la lei imponga por la culpa o el delito cometido.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "fotos",
       "informe",
@@ -777,12 +862,17 @@
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "fam_ali_001",
@@ -815,12 +905,14 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "fam_ali_002",
@@ -837,7 +929,7 @@
     "requisito_previo": "Pide una audiencia gratuita para acordar alimentos. Acredita estudios y dependencia económica. Cumplir 18 o 25 años no decide por sí solo el caso.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
     "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "registro civil",
       "matrícula",
@@ -851,12 +943,16 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "fam_ali_003",
@@ -887,12 +983,14 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "fam_ali_004",
@@ -923,12 +1021,14 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "fam_ali_005",
@@ -945,7 +1045,7 @@
     "requisito_previo": "Pide conciliación gratuita para pedir que termine una obligación alimentaria ya fijada. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección. No suspendas pagos por tu cuenta.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
     "texto_norma": "6. Las peticiones de incremento, disminución y exoneración de alimentos se tramitarán ante el mismo juez y en el mismo expediente y se decidirán en audiencia, previa citación a la parte contraria: PARÁGRAFO 1 . Cuando el demandante ofrezca pagar alimentos y solicite su fijación se aplicará, en lo pertinente, lo dispuesto en este artículo. PARÁGRAFO 2. (Eliminado por el art. 2, Ley 2541 de 2025) .",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "acta o fallo",
       "constancias laborales o de estudio",
@@ -958,12 +1058,16 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "fam_ali_006",
@@ -982,7 +1086,7 @@
     "requisito_previo": "Lleva el acta o la decisión y una lista de lo adeudado cada mes. Pide apoyo para cobrar la cuota ya fijada. No tienes que volver a negociarla. Si hay peligro, no busques un encuentro con el obligado.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 306, 397A, 422, 431, 447, 599 | Ley 1098 de 2006, arts. 129, 130 | Ley 2541 de 2025, art. 4 | Ley 2220 de 2022, art. 69 | Ley 2213 de 2022, art. 6",
     "texto_norma": "c. Cuando no exista oposición por parte del demandado en procesos en los cuales la obligación es un título ejecutivo en materia de alimentos, a favor de un niño, niña o adolescente, con ocasión del incumplimiento previo, parcial o total del acuerdo, el juez ordenará la entrega anticipada de los títulos, conforme a lo dispuesto en el artículo 447 de este mismo código, sin perjuicio de lo señalado en el artículo 6 de la ley 2242 de 2022, en el cual se crea el mecanismo de pagos por libranza cuando exista cuota de alimentos por sentencia judicial.",
-    "si_falla": "Si el título es exigible, solicita al consultorio jurídico revisar el cobro de atrasos y las posibles retenciones. Si no puedes pagar, pide a la Defensoría del Pueblo que evalúe si puede asignarte abogado. Consulta también si procede el amparo de pobreza. Si no hay defensor de familia local, consulta la atención subsidiaria de la Comisaría de Familia.",
+    "si_falla": "Si el título es exigible, solicita al consultorio jurídico revisar el cobro de atrasos y las posibles retenciones. Si no puedes pagar, pide al consultorio jurídico que te represente gratis. Si tu caso no le corresponde, solicita amparo de pobreza para que te designen abogado sin costo. Si no hay defensor de familia local, consulta la atención subsidiaria de la Comisaría de Familia.",
     "llevar": [
       "título",
       "registro civil",
@@ -997,10 +1101,12 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "cobro_existente",
     "prioridad": "ordinaria",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "fam_ali_008",
@@ -1017,7 +1123,7 @@
     "requisito_previo": "Pide conciliación gratuita para pedir alimentos para el padre o la madre que no tiene cómo mantenerse. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
     "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "registros civiles",
       "ingresos",
@@ -1031,12 +1137,16 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "fam_ali_009",
@@ -1053,7 +1163,7 @@
     "requisito_previo": "Pide conciliación gratuita para solicitar sostenimiento al cónyuge cuando hay necesidad acreditada. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
     "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2442 de 2024, art. 5 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
     "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
-    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública.",
+    "si_falla": "Si no hay acuerdo o la otra persona no asiste, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo.",
     "llevar": [
       "registro de matrimonio",
       "ingresos",
@@ -1067,12 +1177,16 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
+    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D08"
+    ]
   },
   {
     "id": "fam_con_003",
@@ -1101,10 +1215,12 @@
     "alcance": "Protección por violencia en la familia, incluida violencia de pareja con niños expuestos. La línea 141 es un canal de apoyo.",
     "fundamento": "Ley 2126, art. 5, parágrafos 1 y 2",
     "acudir_a": "Comisaría de Familia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": "violencia_familiar"
+    "activa_con": "violencia_familiar",
+    "sedes": []
   },
   {
     "id": "fam_con_004",
@@ -1132,10 +1248,12 @@
     "alcance": "Amenaza a menores fuera de violencia familiar o violencia sexual infantil, salvo el supuesto mixto del numeral 4. Verificar competencia subsidiaria.",
     "fundamento": "Ley 2126, art. 5. Ley 1098, arts. 96 a 100",
     "acudir_a": "",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": "menor_en_riesgo"
+    "activa_con": "menor_en_riesgo",
+    "sedes": []
   },
   {
     "id": "pol_con_001",
@@ -1168,10 +1286,14 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "pol_con_002",
@@ -1203,10 +1325,12 @@
     "alcance": "Intervención preventiva frente a ocupación por vías de hecho dentro de las primeras 48 horas. Después, valorar amparo en la Inspección.",
     "fundamento": "Ley 1801, art. 81",
     "acudir_a": "",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "pol_con_003",
@@ -1237,10 +1361,14 @@
     "alcance": "Protección del ejercicio de una servidumbre existente. Para constituirla o discutir el derecho, vía civil.",
     "fundamento": "Ley 1801, arts. 78, 79 y 206",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "pol_con_004",
@@ -1271,6 +1399,7 @@
     "alcance": "Policía Nacional para intervención inmediata. Inspección para la medida de su competencia o controversia sobre comparendo.",
     "fundamento": "Ley 1801, arts. 33, 206 y 209. Ley 2450 de 2025",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1278,7 +1407,10 @@
       "mediacion",
       "conciliacion_en_equidad"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_deu_017",
@@ -1312,13 +1444,18 @@
     "alcance": "Sin título y por encima de 40 salarios mínimos, evaluar declarativo. Hasta 150 conoce el municipal, por encima el circuito. No procede monitorio.",
     "fundamento": "Código General del Proceso, arts. 18, 20, 25, 368, 419 y 422",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho",
       "transaccion"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "pol_con_006",
@@ -1350,6 +1487,7 @@
     "alcance": "Conductas de convivencia con animales. Policía para atención inicial. Inspección para la medida de su competencia. Daños económicos en ruta civil.",
     "fundamento": "Ley 1801, arts. 124, 206 y 209",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1357,7 +1495,10 @@
       "mediacion",
       "conciliacion_en_equidad"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_res_011",
@@ -1374,7 +1515,7 @@
     "requisito_previo": "Atiende primero cualquier lesión. Cuando sea seguro, propón al responsable acordar por escrito los gastos demostrables del daño causado por la mascota. Si el ataque continúa, aléjate y llama al 123.",
     "norma": "Código Civil, arts. 2341 y 2353. Ley 2220 de 2022, arts. 67 y 68 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Código Civil, art. 2341",
     "texto_norma": "Art. 2353. El dueño de un animal es responsable de los daños causados por el mismo animal, aun despues que se haya soltado o extraviado, salvo que la soltura, extravío o daño no puede imputarse a culpa del dueño o del dependiente, encargado de la guarda o servicio del animal.",
-    "si_falla": "Si no hay arreglo, solicita conciliación en derecho gratuita en un centro público por la reparación y los gastos. Si no resulta, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita a la Defensoría del Pueblo una evaluación de defensa pública. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
+    "si_falla": "Si no hay arreglo, solicita conciliación en derecho gratuita en un centro público por la reparación y los gastos. Si no resulta, pide constancia. Pide al consultorio jurídico universitario que revise tus pruebas y si puede representarte gratis. Si no puede, solicita amparo de pobreza para que te designen abogado sin costo. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
     "llevar": [
       "datos del responsable si se conocen",
       "fotos",
@@ -1388,6 +1529,7 @@
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
+    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1395,7 +1537,11 @@
       "conciliacion_en_derecho",
       "transaccion"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D07",
+      "D08"
+    ]
   },
   {
     "id": "civ_res_012",
@@ -1426,13 +1572,17 @@
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
       "negociacion_directa",
       "conciliacion_en_derecho"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_res_013",
@@ -1464,6 +1614,7 @@
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1471,7 +1622,10 @@
       "conciliacion_en_derecho",
       "transaccion"
     ],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   },
   {
     "id": "civ_arr_011",
@@ -1501,10 +1655,12 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": []
   },
   {
     "id": "civ_arr_012",
@@ -1537,9 +1693,13 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "Casa de Justicia",
+    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
-    "activa_con": ""
+    "activa_con": "",
+    "sedes": [
+      "D04"
+    ]
   }
 ]

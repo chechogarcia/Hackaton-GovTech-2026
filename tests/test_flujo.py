@@ -5,7 +5,9 @@ from pathlib import Path
 import pytest
 
 from core import config, flujo, interprete, llm, rutas, ubicacion, validador
+from core.config import RAIZ
 from core.interprete import Clasificacion
+from whatsapp import mensajes
 
 
 def fila(id, categoria, subcategoria, condiciones=None, letra="A"):
@@ -199,7 +201,7 @@ def test_tabla_real_bien_formada(monkeypatch):
     assert len({f["id"] for f in filas}) == len(filas)
     columnas = {*fila("x", "y", "z"), "aprobada", "acudir_a", "estrategia", "prioridad",
                 "autoridad_competente", "alcance", "fundamento",
-                "metodos", "activa_con"}
+                "metodos", "activa_con", "abogado", "sedes"}
     preguntas = rutas.cargar("preguntas")
     for f in filas:
         assert set(f) == columnas, f["id"]
@@ -272,3 +274,27 @@ def test_senales_van_en_el_esquema_y_no_se_preguntan(tabla_reglas):
     datos = interprete._esquema()["properties"]["datos"]["properties"]
     assert datos["violencia_familiar"]["enum"] == ["si", "no"]
     assert "violencia_familiar" not in rutas.valores_de_condiciones()
+
+
+# --- Apoyos de la tabla: sedes, abogado y aviso de seguridad (tabla real) ---
+def test_sedes_solo_en_su_municipio():
+    reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
+    fila = next(f for f in reales if f["id"] == "civ_deu_005")
+    assert all(s["direccion"] and s["fuente"] for s in ubicacion.sedes(fila, "Bogotá D.C."))
+    assert ubicacion.sedes(fila, "bogota") and not ubicacion.sedes(fila, "Medellín")
+    assert not ubicacion.sedes(fila, rutas.DESCONOCIDO)
+
+
+def test_aviso_de_seguridad_solo_si_hay_encuentro():
+    assert "123" in rutas.encuentro({"estrategia": "conciliacion_familia"})["si_no"]
+    for estrategia in ("autogestion", "proteccion", "orientacion", "plazo", ""):
+        assert rutas.encuentro({"estrategia": estrategia}) is None
+
+
+def test_whatsapp_muestra_sedes_abogado_y_seguridad():
+    reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
+    fila = next(f for f in reales if f["id"] == "civ_deu_005")
+    c = Clasificacion("deuda", fila["subcategoria"], "alta", False, {"municipio": "Bogotá"})
+    texto = mensajes.resultado(flujo.Resultado("ruta", False, c, fila=fila))
+    assert "¿Es seguro para ti" in texto and "¿Necesitas abogado?" in texto
+    assert "Calle 20 No. 7-17" in texto and "travelmode=transit" in texto
