@@ -81,7 +81,7 @@ Cuando hay una ruta clara, la web ofrece dos PDF ([`core/documentos.py`](core/do
 | Mis pasos | La persona | A dónde ir, qué decir, qué llevar y qué hacer si no funciona, en lenguaje claro |
 | Resumen del caso | Quien la atiende | Datos que dio la persona, competencia y su fundamento, normas, requisito previo y soportes |
 
-Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. Por ahora no se envían por WhatsApp ni a las entidades.
+Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. Por ahora no se envían por WhatsApp ni a las entidades.
 
 ## Cómo elige la sede
 

@@ -1,0 +1,496 @@
+{
+  "estado": "Tomado de las fichas para el funcionario del zip «Cercania-Respuestas-30-Casos» (13 de diciembre de 2026), sin datos de los casos de ejemplo. Los abogados deben revisarlo y cambiar «aprobada» a true. En civ_arr_007 se usa la conciliación, como en la tabla firmada; la ficha 10 propone la Inspección de Policía.",
+  "aprobada": false,
+  "textos": {
+    "seccion": "Requisitos y qué consta",
+    "en_revision": "Lista pendiente de revisión por los abogados del equipo.",
+    "alcance": "Compara lo que pide el trámite con lo que se sabe. No indica cómo debe actuar quien atiende.",
+    "faltan": "Información que falta",
+    "consta": {
+      "sin_dato": "No consta",
+      "persona": "No consta. Los datos de la persona se llenan a mano en la sección 1; los de la otra parte no se recogieron.",
+      "hechos_si": "Consta en la sección 2",
+      "hechos_no": "Se llena a mano en la sección 2",
+      "hechos_por_confirmar_si": "Por confirmar con lo escrito en la sección 2",
+      "hechos_por_confirmar_no": "No consta",
+      "soportes": "Por confirmar en la lista de soportes",
+      "firma": "No consta: el documento no está firmado",
+      "cuota_si": "La persona indicó que existe. No se ha visto el documento.",
+      "cuota_no": "La persona indicó que no existe",
+      "horas_si": "La persona indicó que ocurrió hace 48 horas o menos. Falta la hora exacta.",
+      "horas_no": "La persona indicó que ocurrió hace más de 48 horas. Falta la fecha exacta.",
+      "identidad": "Se llena a mano en la sección 1"
+    }
+  },
+  "tramites": {
+    "conciliacion": {
+      "titulo": "Solicitud de conciliación",
+      "nota": "",
+      "requisitos": [
+        {
+          "requisito": "Conciliador o centro al que se dirige",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 1",
+          "consta": "entidad"
+        },
+        {
+          "requisito": "Individualización de las partes",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 2",
+          "consta": "persona"
+        },
+        {
+          "requisito": "Descripción de los hechos",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 3",
+          "consta": "hechos"
+        },
+        {
+          "requisito": "Pretensiones de quien convoca",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 4",
+          "consta": "hechos_por_confirmar"
+        },
+        {
+          "requisito": "Estimación razonada de la cuantía",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 5",
+          "consta": "monto"
+        },
+        {
+          "requisito": "Relación de las pruebas",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 6",
+          "consta": "soportes"
+        },
+        {
+          "requisito": "Medio de comunicación de las partes",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 7",
+          "consta": "persona"
+        },
+        {
+          "requisito": "Firma o confirmación",
+          "fuente": "Ley 2220 de 2022, art. 52, num. 8; art. 50",
+          "consta": "firma"
+        }
+      ],
+      "con_la_otra_parte": true
+    },
+    "icbf_fijar": {
+      "titulo": "Fijación de cuota ante el ICBF",
+      "nota": "Según el ICBF, la falta de estos documentos no impide la atención inicial.",
+      "requisitos": [
+        {
+          "requisito": "Documento de identidad de las partes",
+          "fuente": "ICBF, página del trámite",
+          "consta": "persona"
+        },
+        {
+          "requisito": "Registro civil de nacimiento del niño, niña o adolescente",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Tarjeta de identidad, si es mayor de 7 años",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Dirección de quien debe la cuota",
+          "fuente": "ICBF, «Fijación cuota de alimentos»: si no se conoce, el Defensor de Familia no tiene competencia para adelantar la conciliación y el trámite se remite a instancia judicial",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": true
+    },
+    "icbf_revisar": {
+      "titulo": "Revisión de cuota ante el ICBF",
+      "nota": "Según el ICBF, la falta de estos documentos no impide la atención inicial.",
+      "requisitos": [
+        {
+          "requisito": "Documento de identidad de las partes",
+          "fuente": "ICBF, página del trámite",
+          "consta": "persona"
+        },
+        {
+          "requisito": "Registro civil de nacimiento del niño, niña o adolescente",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Tarjeta de identidad, si es mayor de 7 años",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Documento que fijó la cuota anterior",
+          "fuente": "ICBF, «Conciliación para revisión de cuota»",
+          "consta": "cuota"
+        },
+        {
+          "requisito": "Dirección de quien debe la cuota",
+          "fuente": "ICBF, «Fijación cuota de alimentos»: si no se conoce, el Defensor de Familia no tiene competencia para adelantar la conciliación y el trámite se remite a instancia judicial",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": true
+    },
+    "icbf_cobrar": {
+      "titulo": "Cuotas vencidas",
+      "nota": "Según el ICBF, la falta de estos documentos no impide la atención inicial.",
+      "requisitos": [
+        {
+          "requisito": "Documento de identidad de las partes",
+          "fuente": "ICBF, página del trámite",
+          "consta": "persona"
+        },
+        {
+          "requisito": "Registro civil de nacimiento del niño, niña o adolescente",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Tarjeta de identidad, si es mayor de 7 años",
+          "fuente": "ICBF, página del trámite",
+          "consta": ""
+        },
+        {
+          "requisito": "Dirección de quien debe la cuota",
+          "fuente": "ICBF, «Fijación cuota de alimentos»: si no se conoce, el Defensor de Familia no tiene competencia para adelantar la conciliación y el trámite se remite a instancia judicial",
+          "consta": ""
+        },
+        {
+          "requisito": "Título ejecutivo",
+          "fuente": "Código General del Proceso, art. 422",
+          "consta": "cuota"
+        }
+      ],
+      "con_la_otra_parte": false
+    },
+    "medida_proteccion": {
+      "titulo": "Petición de medida de protección",
+      "nota": "Medidas provisionales: Ley 294 de 1996, art. 11, dentro de las 4 horas hábiles siguientes, con al menos indicios leves.",
+      "requisitos": [
+        {
+          "requisito": "Nombre e identificación de quien presenta la petición",
+          "fuente": "Ley 294 de 1996, art. 10, lit. a",
+          "consta": "identidad"
+        },
+        {
+          "requisito": "Nombre de las víctimas",
+          "fuente": "Ley 294 de 1996, art. 10, lit. b",
+          "consta": ""
+        },
+        {
+          "requisito": "Nombre y domicilio del presunto agresor",
+          "fuente": "Ley 294 de 1996, art. 10, lit. c",
+          "consta": ""
+        },
+        {
+          "requisito": "Relato de los hechos",
+          "fuente": "Ley 294 de 1996, art. 10, lit. d",
+          "consta": "hechos"
+        },
+        {
+          "requisito": "Pruebas que se solicitan",
+          "fuente": "Ley 294 de 1996, art. 10, lit. e",
+          "consta": ""
+        },
+        {
+          "requisito": "Fecha de los hechos",
+          "fuente": "Ley 294 de 1996, art. 9: petición dentro de los 30 días siguientes",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": false
+    },
+    "policivo_desalojo": {
+      "titulo": "Protección policiva de la tenencia",
+      "nota": "",
+      "requisitos": [
+        {
+          "requisito": "Calidad en que actúa: titular de la posesión o de la mera tenencia",
+          "fuente": "Ley 1801 de 2016, art. 79, num. 1",
+          "consta": ""
+        },
+        {
+          "requisito": "Acción preventiva por perturbación: fecha y hora de los hechos",
+          "fuente": "Ley 1801 de 2016, art. 81: dentro de las 48 horas siguientes a la ocupación",
+          "consta": "horas"
+        },
+        {
+          "requisito": "Medio para citar al presunto infractor",
+          "fuente": "Ley 1801 de 2016, art. 223, num. 2",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": false
+    },
+    "policivo_chapa": {
+      "titulo": "Protección policiva de la tenencia",
+      "nota": "",
+      "requisitos": [
+        {
+          "requisito": "Calidad en que actúa: titular de la posesión o de la mera tenencia",
+          "fuente": "Ley 1801 de 2016, art. 79, num. 1",
+          "consta": ""
+        },
+        {
+          "requisito": "Caducidad: fecha de los hechos",
+          "fuente": "Ley 1801 de 2016, art. 80, parágrafo: cuatro meses",
+          "consta": ""
+        },
+        {
+          "requisito": "Medio para citar al presunto infractor",
+          "fuente": "Ley 1801 de 2016, art. 223, num. 2",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": false
+    },
+    "policivo_ocupacion": {
+      "titulo": "Protección policiva de la posesión o la tenencia",
+      "nota": "",
+      "requisitos": [
+        {
+          "requisito": "Calidad en que actúa: titular de la posesión o de la mera tenencia",
+          "fuente": "Ley 1801 de 2016, art. 79, num. 1",
+          "consta": ""
+        },
+        {
+          "requisito": "Acción preventiva por perturbación: fecha y hora de los hechos",
+          "fuente": "Ley 1801 de 2016, art. 81: dentro de las 48 horas siguientes a la ocupación",
+          "consta": "horas"
+        },
+        {
+          "requisito": "Comunicación al propietario inscrito",
+          "fuente": "Ley 1801 de 2016, art. 79, parágrafo 2",
+          "consta": ""
+        },
+        {
+          "requisito": "Caducidad: fecha de los hechos",
+          "fuente": "Ley 1801 de 2016, art. 80, parágrafo: cuatro meses",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": false
+    },
+    "policivo_ruido": {
+      "titulo": "Proceso verbal abreviado",
+      "nota": "",
+      "requisitos": [
+        {
+          "requisito": "Iniciación a petición de quien tiene interés",
+          "fuente": "Ley 1801 de 2016, art. 223, num. 1",
+          "consta": ""
+        },
+        {
+          "requisito": "Medio para citar al presunto infractor",
+          "fuente": "Ley 1801 de 2016, art. 223, num. 2",
+          "consta": ""
+        },
+        {
+          "requisito": "Flagrancia: si el ruido ocurre ahora",
+          "fuente": "Ley 1801 de 2016, art. 223, num. 1: en flagrancia puede iniciarse de inmediato la audiencia",
+          "consta": ""
+        }
+      ],
+      "con_la_otra_parte": false
+    }
+  },
+  "rutas": {
+    "fam_ali_001": {
+      "ficha": 1,
+      "tramite": "icbf_fijar",
+      "faltan": [
+        "Gastos mensuales del niño o la niña",
+        "Ingresos y empleador de la otra parte",
+        "Monto de cuota que pretende"
+      ]
+    },
+    "fam_ali_006": {
+      "ficha": 2,
+      "tramite": "icbf_cobrar",
+      "faltan": [
+        "Número y fecha del acta o la decisión",
+        "Empleador de quien debe la cuota",
+        "Edad del niño o la niña",
+        "Meses de mora y valor de cada uno"
+      ]
+    },
+    "fam_ali_003": {
+      "ficha": 3,
+      "tramite": "icbf_revisar",
+      "faltan": [
+        "Monto de cuota que pretende",
+        "Gastos mensuales de antes y de ahora",
+        "Ingresos actuales de la otra parte"
+      ]
+    },
+    "fam_ali_004": {
+      "ficha": 4,
+      "tramite": "icbf_revisar",
+      "faltan": [
+        "Autoridad que fijó la cuota y número del trámite",
+        "Edades de los niños o niñas",
+        "Ingresos actuales y pagos realizados",
+        "Monto de cuota que propone"
+      ]
+    },
+    "fam_ali_002": {
+      "ficha": 5,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Voluntad del hijo o la hija de reclamar",
+        "Duración del programa de estudio",
+        "Gastos mensuales"
+      ]
+    },
+    "fam_ali_008": {
+      "ficha": 6,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Voluntad expresada directamente por la madre o el padre",
+        "Gastos mensuales"
+      ]
+    },
+    "fam_con_003": {
+      "ficha": 7,
+      "tramite": "medida_proteccion",
+      "faltan": [
+        "Número y edades de los niños o niñas",
+        "Antecedentes de violencia",
+        "Red de apoyo"
+      ]
+    },
+    "civ_arr_005": {
+      "ficha": 9,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Valor del arriendo mensual",
+        "Existencia de codeudores",
+        "Dirección del inmueble"
+      ]
+    },
+    "civ_arr_007": {
+      "ficha": 10,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Edades de los niños o niñas, si viven allí",
+        "Si el contrato es escrito",
+        "Valor de los daños y de la reparación"
+      ]
+    },
+    "civ_arr_001": {
+      "ficha": 11,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Valor del arriendo mensual",
+        "Cláusula penal del contrato",
+        "Si ya envió preaviso y su fecha"
+      ]
+    },
+    "civ_arr_009": {
+      "ficha": 12,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Valor del arriendo y de los recibos pendientes",
+        "Cláusula de solidaridad",
+        "Dirección del codeudor"
+      ]
+    },
+    "civ_arr_011": {
+      "ficha": 13,
+      "tramite": "policivo_desalojo",
+      "faltan": [
+        "Si hay niños o niñas en la vivienda",
+        "Lista de bienes",
+        "Identidad de quienes participan en el desalojo"
+      ]
+    },
+    "civ_arr_012": {
+      "ficha": 14,
+      "tramite": "policivo_chapa",
+      "faltan": [
+        "Valor del arriendo mensual",
+        "Lista de bienes que quedaron adentro"
+      ]
+    },
+    "civ_deu_005": {
+      "ficha": 15,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Dirección de quien debe"
+      ]
+    },
+    "civ_deu_017": {
+      "ficha": 16,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Fecha y valor de cada entrega de dinero",
+        "Contenido de los mensajes o audios sobre la devolución",
+        "Dirección de quien recibió el dinero"
+      ]
+    },
+    "civ_deu_001": {
+      "ficha": 17,
+      "tramite": "",
+      "faltan": [
+        "Abonos posteriores al vencimiento",
+        "Carta de instrucciones, si hay espacios en blanco"
+      ]
+    },
+    "civ_deu_002": {
+      "ficha": 18,
+      "tramite": "",
+      "faltan": [
+        "Fecha exacta de presentación del cheque"
+      ]
+    },
+    "civ_deu_006": {
+      "ficha": 19,
+      "tramite": "",
+      "faltan": [
+        "Saldo y fecha de mora de cada obligación",
+        "Si hay demandas ejecutivas en curso",
+        "Si algún bien tiene prenda"
+      ]
+    },
+    "pol_con_004": {
+      "ficha": 21,
+      "tramite": "policivo_ruido",
+      "faltan": [
+        "Si es propiedad horizontal",
+        "Si hay otros vecinos afectados"
+      ]
+    },
+    "pol_con_006": {
+      "ficha": 22,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Raza del animal",
+        "Si hay niños o niñas afectados y sus edades",
+        "Si existe comité de convivencia"
+      ]
+    },
+    "civ_res_012": {
+      "ficha": 23,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Si la persona es propietaria o arrendataria",
+        "Presupuesto de la reparación"
+      ]
+    },
+    "civ_res_013": {
+      "ficha": 24,
+      "tramite": "conciliacion",
+      "faltan": [
+        "Licencia de la obra",
+        "Presupuesto de la reparación"
+      ]
+    },
+    "pol_con_002": {
+      "ficha": 25,
+      "tramite": "policivo_ocupacion",
+      "faltan": [
+        "Calidad en que actúa: propietario, poseedor o heredero",
+        "Si hay sucesión pendiente",
+        "Si hay testigos"
+      ]
+    }
+  }
+}

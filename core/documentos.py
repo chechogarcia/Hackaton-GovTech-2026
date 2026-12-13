@@ -6,6 +6,7 @@ Los PDF se crean en memoria y nunca se guardan ni se registran.
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from itertools import count
 
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
@@ -227,6 +228,43 @@ def _legible(valor: str) -> str:
     return rutas.cargar("documentos")["etiquetas"].get(valor) or valor.replace("_", " ").capitalize()
 
 
+def _consta(clave: str, r: flujo.Resultado, hechos: str, lugar: str) -> str:
+    """Qué se sabe de un requisito. Ante la duda, «No consta»: nunca se da por cumplido."""
+    textos, datos = rutas.cargar("requisitos")["textos"]["consta"], r.clasificacion.datos
+    if clave in ("hechos", "hechos_por_confirmar"):
+        return textos[f"{clave}_{'si' if hechos.strip() else 'no'}"]
+    if clave == "monto":
+        pesos = monto.leer(datos.get("monto") or "")
+        return f"${pesos:,.0f}".replace(",", ".") + ", según la persona" if pesos else textos["sin_dato"]
+    if clave == "entidad":
+        return f"Sugerido: {lugar}" if lugar else textos["sin_dato"]
+    if clave in ("cuota", "horas"):
+        dato = datos.get({"cuota": "cuota_fijada", "horas": "ultimas_48_horas"}[clave])
+        return textos.get(f"{clave}_{dato}", textos["sin_dato"])
+    return textos.get(clave, textos["sin_dato"])
+
+
+def _requisitos(pdf: _Pdf, seccion, r: flujo.Resultado, hechos: str, lugar: str) -> None:
+    """Lo que pide el trámite frente a lo que se sabe. Informa; no dice cómo actuar."""
+    tabla = rutas.cargar("requisitos")
+    ruta, textos = tabla["rutas"].get(r.fila["id"]), tabla["textos"]
+    if not ruta:
+        return
+    tramite = tabla["tramites"].get(ruta["tramite"])
+    # Con peligro no se sugiere un encuentro con la otra parte.
+    if tramite and not (tramite["con_la_otra_parte"] and r.riesgo and not r.clasificacion.solo_corte):
+        seccion(f"{textos['seccion']}: {tramite['titulo'].lower().replace('icbf', 'ICBF')}")
+        pdf.texto(" ".join(x for x in (
+            textos["alcance"], tramite["nota"], "" if tabla["aprobada"] else textos["en_revision"]) if x), color=GRIS)
+        for q in tramite["requisitos"]:
+            pdf.casilla(f"{q['requisito']}: {_consta(q['consta'], r, hechos, lugar)}".rstrip(".") + ".", q["fuente"])
+    seccion(textos["faltan"])
+    if not tabla["aprobada"]:
+        pdf.texto(textos["en_revision"], color=GRIS)
+    for dato in ruta["faltan"]:
+        pdf.casilla(_frase(dato))
+
+
 def entidad(r: flujo.Resultado, municipio: str = "", hechos: str = "") -> bytes:
     """Resumen para quien atiende, con los datos completos de la ficha de los abogados."""
     c, t = r.clasificacion, rutas.cargar("documentos")["entidad"]
@@ -239,11 +277,16 @@ def entidad(r: flujo.Resultado, municipio: str = "", hechos: str = "") -> bytes:
         pdf.recuadro(t["riesgo"], ROJO, "B")
 
     pdf.dato("Asunto", fila["descripcion_corta"])
+    numero = count(1)
+
+    def seccion(titulo: str) -> None:
+        pdf.seccion(f"{next(numero)}. {titulo}")
+
     if lugar := ubicacion.lugar(fila):
         pdf.dato("Entidad sugerida para acudir", lugar)
     pdf.dato("Autoridad competente sugerida", fila.get("autoridad_competente") or fila["autoridad"])
 
-    pdf.seccion("1. Datos de la persona (para llenar a mano)")
+    seccion("Datos de la persona (para llenar a mano)")
     for campo in ("Nombre", "Documento", "Teléfono o correo"):
         pdf.ln(1.5)
         pdf.texto(f"{campo}:", justo=True)
@@ -251,19 +294,19 @@ def entidad(r: flujo.Resultado, municipio: str = "", hechos: str = "") -> bytes:
         pdf.line(pdf.l_margin + 35, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
     pdf.ln(2)
 
-    pdf.seccion("2. Hechos, en palabras de la persona")
+    seccion("Hechos, en palabras de la persona")
     if hechos.strip():
         pdf.texto(re.sub(r"\n{3,}", "\n\n", hechos.strip()[:MAX_HECHOS]))
     else:
         pdf.renglones(5)
 
-    pdf.seccion("3. Información que dio la persona, sin verificar")
+    seccion("Información que dio la persona, sin verificar")
     for nombre, valor in _datos(r, municipio):
         pdf.dato(nombre, valor)
     pdf.dato("Clasificación", "elegida por la persona en una lista" if c.sin_ia
              else f"automática, con confianza {c.confianza}")
 
-    pdf.seccion("4. Competencia y ruta sugerida")
+    seccion("Competencia y ruta sugerida")
     pdf.dato("Categoría", _legible(fila["categoria"]))
     pdf.dato("Tipo de responsabilidad", _legible(fila["tipo_responsabilidad"]))
     if fila.get("prioridad"):
@@ -280,21 +323,23 @@ def entidad(r: flujo.Resultado, municipio: str = "", hechos: str = "") -> bytes:
         mecanismos = [rutas.cargar("mecanismos")[m] for m in fila["metodos"]]
         pdf.dato("Mecanismos posibles", "; ".join(f"{m['nombre']} ({m['fundamento']})" for m in mecanismos))
 
-    pdf.seccion("5. Normas de la ruta")
+    _requisitos(pdf, seccion, r, hechos, lugar)
+
+    seccion("Normas de la ruta")
     for norma in fila["norma"].split(" | "):
         pdf.texto(f"- {norma}")
     pdf.texto("Texto de referencia:", estilo="B", justo=True)
     pdf.texto(f"«{fila['texto_norma']}»", 9.5, GRIS, sangria=4)
 
     if fila.get("prioridad") == "proteccion":
-        pdf.seccion("6. Soportes")
+        seccion("Soportes")
         pdf.texto(_frase("; ".join(d.rstrip(".") for d in fila["llevar"])))
     elif fila["llevar"]:
-        pdf.seccion("6. Soportes (marque los que trae la persona)")
+        seccion("Soportes (marque los que trae la persona)")
         for papel in fila["llevar"]:
             pdf.casilla(_frase(papel))
 
-    pdf.seccion("7. Observaciones de quien atiende")
+    seccion("Observaciones de quien atiende")
     pdf.renglones(4)
 
     enlaces = list(dict.fromkeys(re.findall(r"https?://[^\s|]+", fila["fuente"])))
