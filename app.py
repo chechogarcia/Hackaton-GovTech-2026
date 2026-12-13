@@ -5,7 +5,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion
+from core import db, divipola, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion, voz
 
 log = logging.getLogger(__name__)
 
@@ -16,6 +16,7 @@ st.set_page_config(page_title="¿A qué puerta toco?", page_icon="🚪", layout=
 
 def volver_a_empezar() -> None:
     st.session_state.pop("resultado", None)
+    st.session_state.pop("aviso_voz", None)
 
 
 def guardar_resultado(r: flujo.Resultado) -> None:
@@ -53,11 +54,31 @@ def responder(valor: str) -> None:
     guardar_resultado(flujo.responder(st.session_state.resultado, valor))
 
 
+@st.cache_data(show_spinner=False)
+def audio_de(texto: str) -> bytes:
+    return voz.leer(texto)
+
+
+def ofrecer_escuchar(texto: str) -> None:
+    if not st.button("🔊 Escuchar este aviso", width="stretch"):
+        return
+    try:
+        with st.spinner("Preparando el audio…"):
+            audio = audio_de(texto)
+    except voz.ErrorVoz as e:
+        log.warning("No se pudo leer el aviso (%s)", e)
+        st.caption("No pudimos preparar el audio. Puedes leer el aviso aquí arriba.")
+        return
+    st.audio(audio, format="audio/mpeg", autoplay=True)
+
+
 def mostrar_consentimiento() -> None:
     st.write("Cuéntanos tu problema y te decimos a qué autoridad puedes acudir.")
     with st.container(border=True):
         st.markdown("**Antes de empezar**")
-        st.write(rutas.cargar("textos_legales")["aviso_uso"])
+        aviso = rutas.cargar("textos_legales")["aviso_uso"]
+        st.write(aviso)
+        ofrecer_escuchar(aviso)
     estadisticas, municipio = False, None
     if db.disponible():
         estadisticas = st.checkbox(rutas.cargar("textos_legales")["estadisticas"])
@@ -77,16 +98,55 @@ def mostrar_consentimiento() -> None:
         st.rerun()
 
 
+def agregar_grabacion(audio: bytes) -> str:
+    """Suma lo grabado al cuadro de texto. Devuelve el mensaje para la persona."""
+    escrito = st.session_state.get("relato", "")
+    st.session_state.relato = escrito  # si la grabación falla, no se pierde lo escrito
+    try:
+        dicho = voz.transcribir(audio)
+    except voz.ErrorVoz as e:
+        log.warning("No se pudo pasar la voz a texto (%s)", e)
+        return "No pudimos pasar tu voz a texto. Inténtalo otra vez o escríbelo."
+    if not dicho:
+        return "No te escuchamos bien. Inténtalo otra vez o escríbelo."
+    texto = f"{escrito} {dicho}".strip()
+    st.session_state.relato = texto[:MAX_CARACTERES]
+    if len(texto) > MAX_CARACTERES:
+        return "Tu relato es muy largo y solo quedó la primera parte. Revísalo y deja lo más importante."
+    return "Esto fue lo que entendimos. Revísalo y corrígelo si hace falta."
+
+
+def pedir_grabacion() -> None:
+    turno = st.session_state.setdefault("turno_audio", 0)
+    audio = st.audio_input(
+        "**¿Qué te pasó?** Toca el micrófono y cuéntalo. Tócalo otra vez al terminar.",
+        key=f"audio_{turno}",
+    )
+    st.caption(rutas.cargar("textos_legales")["voz"])
+    if audio:
+        with st.spinner("Pasando tu voz a texto…"):
+            st.session_state.aviso_voz = agregar_grabacion(audio.getvalue())
+        # Una clave nueva borra el audio de la memoria y deja el micrófono listo.
+        st.session_state.turno_audio = turno + 1
+        st.rerun()
+    # Se queda fijo: si desapareciera al corregir el texto, movería el botón de enviar.
+    if aviso := st.session_state.get("aviso_voz"):
+        st.info(aviso)
+
+
 def mostrar_formulario() -> None:
-    with st.form("relato", border=False):
-        relato = st.text_area(
-            "¿Qué te pasó?",
-            height=180,
-            max_chars=MAX_CARACTERES,
-            placeholder="Cuéntalo con tus palabras, como se lo dirías a un amigo.",
-        )
-        enviado = st.form_submit_button("¿A dónde voy?", type="primary", width="stretch")
-    if not enviado:
+    con_voz = voz.disponible()
+    if con_voz:
+        pedir_grabacion()
+    # Sin st.form: dentro de un formulario, grabar borraría lo que la persona ya escribió.
+    relato = st.text_area(
+        "O escríbelo aquí" if con_voz else "¿Qué te pasó?",
+        key="relato",
+        height=180,
+        max_chars=MAX_CARACTERES,
+        placeholder="Cuéntalo con tus palabras, como se lo dirías a un amigo.",
+    )
+    if not st.button("¿A dónde voy?", type="primary", width="stretch"):
         return
     if len(relato.split()) < 3:
         st.warning("Cuéntanos un poco más para poder orientarte.")

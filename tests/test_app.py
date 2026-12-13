@@ -27,12 +27,16 @@ def textos(at):
     return " ".join(e.value for t in ("subheader", "markdown", "success", "error", "info") for e in at.get(t))
 
 
+def aceptar(at):
+    next(b for b in at.button if b.label.startswith("Acepto")).click().run()
+
+
 def test_sin_aceptar_no_hay_formulario(pagina):
     assert not pagina.text_area
 
 
 def test_recorrido_completo(pagina):
-    pagina.button[0].click().run()
+    aceptar(pagina)
     pagina.text_area[0].input("El papá me amenazó y no paga la cuota")
     pagina.button[0].click().run()
     assert "123" in pagina.error[0].value
@@ -54,7 +58,7 @@ def test_solo_registra_si_acepta_estadisticas(pagina, monkeypatch, acepta):
     if acepta:
         pagina.checkbox[0].check().run()
         pagina.selectbox[0].select("25754").run()
-    pagina.button[0].click().run()
+    aceptar(pagina)
     pagina.text_area[0].input("El papá del niño no paga la cuota")
     pagina.button[0].click().run()
     next(b for b in pagina.button if b.label == "Sí").click().run()
