@@ -28,24 +28,35 @@ document.body.addEventListener('scroll', () => barra.classList.toggle('con-borde
 // ---------- Escuchar esta pantalla ----------
 let reproductor = null;
 let ultimoAudio = 0;
+const oyentesEscuchar = new Set();
+let escuchando = false;
+function marcarEscuchar(activo) {
+  escuchando = activo;
+  botonEscuchar.setAttribute('aria-pressed', String(activo));
+  oyentesEscuchar.forEach((f) => f(activo));
+}
+// Los módulos a pantalla completa ponen su propio botón y usan este.
+const escuchar = { alternar: () => botonEscuchar.click(), alCambiar: (f) => oyentesEscuchar.add(f) };
 function detener() {
   if (reproductor) { reproductor.pause(); reproductor = null; }
-  botonEscuchar.setAttribute('aria-pressed', 'false');
+  marcarEscuchar(false);
 }
 botonEscuchar.addEventListener('click', () => {
-  if (reproductor) { detener(); return; }
+  // Un segundo toque detiene, también mientras el audio todavía viene en camino.
+  if (escuchando) { detener(); return; }
   const zona = document.querySelector('[data-leer]') || principal;
   const texto = zona.innerText.replace(/\s+/g, ' ').trim().slice(0, 2500);
   if (!texto) return;
-  botonEscuchar.setAttribute('aria-pressed', 'true');
+  marcarEscuchar(true);
   enviar('general.leer', { texto }).then((v) => { if (!v || !v.audio) detener(); });
 });
 function reproducir(audio) {
   if (!audio || audio.id === ultimoAudio) return;
   ultimoAudio = audio.id;
+  if (!escuchando) return;
   detener();
   reproductor = new Audio(`data:audio/mpeg;base64,${audio.mp3}`);
-  botonEscuchar.setAttribute('aria-pressed', 'true');
+  marcarEscuchar(true);
   reproductor.addEventListener('ended', detener);
   reproductor.play().catch(detener);
 }
@@ -72,5 +83,6 @@ alRecibir((vista) => {
   reproducir(vista.audio);
   if (vista.aviso) ui.avisar(vista.aviso.texto, vista.aviso.tipo);
   const modulo = MODULOS[vista.seccion];
-  if (modulo) modulo.render(vista.datos || {}, contenedor, { enviar, ui, vista });
+  document.body.classList.toggle('app-completa', !!(modulo && modulo.pantallaCompleta));
+  if (modulo) modulo.render(vista.datos || {}, contenedor, { enviar, ui, vista, escuchar });
 });
