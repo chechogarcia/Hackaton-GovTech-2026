@@ -10,7 +10,7 @@ def hoja(**cambios):
     return {
         **base, "id": "a1", "categoria": "Arriendo", "subcategoria": "Depósito no devuelto",
         "tipo_responsabilidad": "no aplica", "ejemplos": "uno; dos;", "condiciones": "",
-        "requisito_previo": "Ninguno.", "canal_alternativo": "", "llevar": "cédula; contrato",
+        "requisito_previo": "Ninguno.", "canal_alternativo": "", "llevar": "cédula; contrato", "aprobada": "Sí",
         **cambios,
     }
 
@@ -34,6 +34,14 @@ def test_convierte_y_normaliza():
 ])
 def test_errores(cambio, error):
     assert any(error in e for e in hoja_a_json.convertir([hoja(**cambio)])[1])
+
+
+def test_aprobada_es_opcional():
+    sin_columna = hoja()
+    del sin_columna["aprobada"]
+    filas, errores, avisos = hoja_a_json.convertir([sin_columna, hoja(id="a2")])
+    assert [f["aprobada"] for f in filas] == [False, True] and not errores
+    assert any("1 de 2" in a for a in avisos)
 
 
 def test_id_repetido_y_columna_faltante():

@@ -1,121 +1,885 @@
 [
   {
-    "id": "prueba_arriendo_01",
+    "id": "civ_arr_001",
     "categoria": "arriendo",
-    "subcategoria": "deposito_no_devuelto",
-    "tipo_responsabilidad": "no_aplica",
-    "descripcion_corta": "No me devuelven el depósito del arriendo",
+    "subcategoria": "terminacion_unilateral_preaviso",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Terminación anticipada por quien arrienda la vivienda",
     "ejemplos": [
-      "Entregué el apartamento y el dueño no me devuelve el depósito",
-      "La señora de la casa se quedó con la plata que le di de garantía"
+      "Quiero entregar la casa antes de diciembre",
+      "Me trasladaron y todavía me quedan meses de contrato"
     ],
     "condiciones": {},
-    "autoridad": "PRUEBA Autoridad A",
-    "requisito_previo": "PRUEBA Requisito A",
-    "norma": "PRUEBA Ley 0001 de 1900, art. 1",
-    "texto_norma": "PRUEBA Texto de la norma A",
-    "si_falla": "PRUEBA Alternativa A",
+    "autoridad": "Alcaldía o dependencia territorial de vivienda competente en el lugar del inmueble, según art. 32. Avisos contractuales dirigidos a la contraparte.",
+    "requisito_previo": "Enviar aviso escrito por servicio postal autorizado y cumplir la consignación legal.",
+    "norma": "Ley 820 de 2003, arts. 24, 25, 32, 33",
+    "texto_norma": "4. El arrendatario podrá dar por terminado unilateralmente el contrato de arrendamienito dentro del término inicial o durante sus prórrogas, previo aviso escrito dirigido al arrendador a través del servicio postal autorizado, con una antelación no menor de tres (3) meses y el pago de una indemnización equivalente al precio de tres (3) meses de arrendamiento. Cumplidas estas condiciones el arrendador estará obligado a recibir el inmueble;",
+    "si_falla": "Solicitar entrega provisional a la autoridad si el dueño se niega a recibir.",
     "llevar": [
-      "PRUEBA Documento A1",
-      "PRUEBA Documento A2"
+      "contrato",
+      "aviso postal",
+      "soporte de consignación"
     ],
-    "canal_alternativo": "ninguno",
-    "fuente": "PRUEBA"
+    "canal_alternativo": "Solo Bogotá. Secretaría del Hábitat, SIGA para peticiones y quejas. No reemplaza el preaviso. Solo se verificó este canal local.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 24, 25, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Canal · SIGA | Peticiones, quejas y reclamos · https://siga.habitatbogota.gov.co/WebSigaPQR/",
+    "aprobada": false
   },
   {
-    "id": "prueba_deuda_01",
+    "id": "civ_arr_002",
+    "categoria": "arriendo",
+    "subcategoria": "fin_arriendo_al_vencimiento",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Entrega de la vivienda al terminar el plazo sin prórroga",
+    "ejemplos": [
+      "No quiero renovar el arriendo",
+      "Me voy justo el día que se cumple el año"
+    ],
+    "condiciones": {},
+    "autoridad": "Alcaldía o dependencia territorial de vivienda competente en el lugar del inmueble, según art. 32. Avisos contractuales dirigidos a la contraparte.",
+    "requisito_previo": "Avisar por escrito mediante servicio postal autorizado.",
+    "norma": "Ley 820 de 2003, arts. 24, 32, 33",
+    "texto_norma": "5. El arrendatario podrá dar por terminado unilateralmente el contrato de arrendamiento a la fecha de vencimiento del término inicial o de sus prórrogas, siempre y cuando dé previo aviso escrito al arrendador a través del servicio postal autorizado, con una antelación no menor de tres (3) meses a la referida fecha de vencimiento. En este caso el arrendatario no estará obligado a invocar causal alguna diferente a la de su plena voluntad, ni deberá indemnizar al arrendador.",
+    "si_falla": "Si rehúsan recibir, documentar la oferta y consultar entrega provisional.",
+    "llevar": [
+      "contrato",
+      "aviso y guía postal"
+    ],
+    "canal_alternativo": "Solo Bogotá. Secretaría del Hábitat, SIGA para peticiones y quejas. No reemplaza el preaviso. Solo se verificó este canal local.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 24, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Canal · SIGA | Peticiones, quejas y reclamos · https://siga.habitatbogota.gov.co/WebSigaPQR/",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_003",
+    "categoria": "arriendo",
+    "subcategoria": "preaviso_propietario_vivienda",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "El dueño necesita ocupar la casa o hacer obras que exigen entregarla vacía",
+    "ejemplos": [
+      "Necesito vivir en mi apartamento",
+      "Voy a reconstruir la casa y necesito que la desocupen"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Lugar del inmueble. Si la única causal es mora en canon, única instancia.",
+    "requisito_previo": "Acreditar causal especial y acompañar al aviso la constancia de la caución.",
+    "norma": "Ley 820 de 2003, arts. 22, 23 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "a) Cuando el propietario o poseedor del inmueble necesitare ocuparlo para su propia habitación, por un término no menor de un (1) año; b) Cuando el inmueble haya de demolerse para efectuar una nueva construcción, o cuando se requiere desocuparlo con el fin de ejecutar obras independientes para su reparación; c) Cuando haya de entregarse en cumplimiento de las obligaciones originadas en un contrato de compraventa;",
+    "si_falla": "Demandar restitución si no hay entrega voluntaria.",
+    "llevar": [
+      "contrato",
+      "aviso postal",
+      "constancia de caución",
+      "soporte de causal"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 22, 23 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_004",
+    "categoria": "arriendo",
+    "subcategoria": "terminacion_plena_voluntad",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "El propietario decide terminar al vencimiento por su sola voluntad",
+    "ejemplos": [
+      "Llevan cinco años y no quiero renovar",
+      "¿Puedo pedir el apartamento sin tener que mudarme allá?"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Lugar del inmueble. Si la única causal es mora en canon, única instancia.",
+    "requisito_previo": "Avisar por servicio postal autorizado y cumplir el régimen de indemnización.",
+    "norma": "Ley 820 de 2003, arts. 22, 23 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "d) La plena voluntad de dar por terminado el contrato, siempre y cuando, el contrato de arrendamiento cumpliere como mínimo cuatro (4) años de ejecución. El arrendador deberá indemnizar al arrendatario con una suma equivalente al precio de uno punto cinco (1.5) meses de arrendamiento.",
+    "si_falla": "Pedir restitución si vence el plazo y no entregan.",
+    "llevar": [
+      "contrato y prórrogas",
+      "aviso",
+      "consignación"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 22, 23 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_005",
+    "categoria": "arriendo",
+    "subcategoria": "restitucion_incumplimiento_arrendatario",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Recuperar una vivienda por falta de pago del arriendo",
+    "ejemplos": [
+      "Hace tres meses no me pagan",
+      "El inquilino sigue ahí y me debe el canon"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Lugar del inmueble. Si la única causal es mora en canon, única instancia.",
+    "requisito_previo": "Sin conciliación prejudicial obligatoria. Acreditar el contrato, la causal y el aviso cuando proceda.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 820 de 2003, art. 22 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "9. Única instancia. Cuando la causal de restitución sea exclusivamente la mora en el pago del canon de arrendamiento, el proceso se tramitará en única instancia.",
+    "si_falla": "Solicitar la diligencia judicial de entrega tras la orden.",
+    "llevar": [
+      "contrato o prueba sumaria admitida",
+      "relación de períodos",
+      "recibos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 820 de 2003, art. 22 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_006",
+    "categoria": "arriendo",
+    "subcategoria": "restitucion_otras_causales",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Recuperar la vivienda por un incumplimiento distinto de la mora del canon",
+    "ejemplos": [
+      "Subarrendaron sin permiso",
+      "Dejaron cortar el agua por no pagar"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Lugar del inmueble. Si la única causal es mora en canon, única instancia.",
+    "requisito_previo": "Sin conciliación prejudicial obligatoria. Acreditar el contrato, la causal y el aviso cuando proceda.",
+    "norma": "Ley 820 de 2003, art. 22 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "3. El subarriendo total o parcial del inmueble, la cesión del contrato o del goce del inmueble o el cambio de destinación del mismo por parte del arrendatario, sin expresa autorización del arrendador. 4. La incursión reiterada del arrendatario en procederes que afecten la tranquilidad ciudadana de los vecinos, o la destinación del inmueble para actos delictivos o que impliquen contravención, debidamente comprobados ante la autoridad policiva.",
+    "si_falla": "Acreditar la causal y solicitar restitución y entrega.",
+    "llevar": [
+      "contrato",
+      "facturas",
+      "certificaciones de la autoridad o testimonios"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, art. 22 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_007",
+    "categoria": "arriendo",
+    "subcategoria": "incumplimiento_arrendador_vivienda",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "El arrendador interrumpe servicios, impide el uso o desatiende reparaciones necesarias",
+    "ejemplos": [
+      "El dueño me cerró el agua",
+      "El techo se cae y el dueño no responde"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento contractual si aplica.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho si la materia es conciliable, salvo excepción legal como solicitud de cautelares o citación obligatoria de indeterminados.",
+    "norma": "Ley 820 de 2003, arts. 8, 24, 27 | Código Civil (Ley 84 de 1873), art. 1985 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 8º. Obligaciones del arrendador. Son obligaciones del arrendador, las siguientes: 1. Entregar al arrendatario en la fecha convenida, o en el momento de la celebración del contrato, el inmueble dado en arrendamiento en buen estado de servicio, seguridad y sanidad y poner a su disposición los servicios, cosas o usos conexos y los adicionales convenidos. 2. Mantener en el inmueble los servicios, las cosas y los usos conexos y adicionales en buen estado de servir para el fin convenido en el contrato.",
+    "si_falla": "Pedir cumplimiento o terminación y perjuicios probados. No descontar gastos sin revisar los requisitos.",
+    "llevar": [
+      "contrato",
+      "requerimientos",
+      "fotos",
+      "facturas"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 8, 24, 27 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · SIDN · Código Civil (Ley 84 de 1873), art. 1985 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_008",
+    "categoria": "arriendo",
+    "subcategoria": "reajuste_ilegal_canon",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Revisar un aumento anticipado o excesivo del arriendo de vivienda",
+    "ejemplos": [
+      "Me subieron el arriendo al sexto mes",
+      "El aumento fue mayor que el IPC"
+    ],
+    "condiciones": {},
+    "autoridad": "Alcaldía o dependencia territorial de vivienda competente en el lugar del inmueble, según art. 32. Avisos contractuales dirigidos a la contraparte.",
+    "requisito_previo": "Contrastar fecha, monto y comunicación del reajuste.",
+    "norma": "Ley 820 de 2003, arts. 18, 20, 32, 33",
+    "texto_norma": "Artículo 20. Reajuste del canon de arrendamiento . Cada doce (12) meses de ejecución del contrato bajo un mismo precio, el arrendador podrá incrementar el canon hasta en una proporción que no sea superior al ciento por ciento (100%) del incremento que haya tenido el índice de precios al consumidor en el año calendario inmediatamente anterior a aquél en que deba efectuarse el reajuste del canon, siempre y cuando el nuevo canon no exceda lo previsto en el artículo 18 de la presente ley.",
+    "si_falla": "Solicitar control del valor y discutir judicialmente diferencias de dinero si subsisten.",
+    "llevar": [
+      "contrato",
+      "recibos",
+      "comunicación del aumento"
+    ],
+    "canal_alternativo": "Solo Bogotá. Secretaría del Hábitat, SIGA para peticiones y quejas. No reemplaza el preaviso. Solo se verificó este canal local.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 18, 20, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Canal · SIGA | Peticiones, quejas y reclamos · https://siga.habitatbogota.gov.co/WebSigaPQR/",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_009",
+    "categoria": "arriendo",
+    "subcategoria": "cobro_codeudores_expensas",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Cobrar cánones o expensas a quienes quedaron obligados",
+    "ejemplos": [
+      "El arrendatario se fue debiendo meses",
+      "Yo pagué los servicios que le tocaban al inquilino"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Ley 820 de 2003, arts. 7, 14 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 7º. Solidaridad. Los derechos y las obligaciones derivadas del contrato de arrendamiento son solidarias, tanto entre arrendadores como entre arrendatarios. En consecuencia, la restitución del inmueble y las obligaciones económicas derivadas del contrato, pueden ser exigidas o cumplidas por todos o cualquiera de los arrendadores a todos o cualquiera de los arrendatarios, o viceversa.",
+    "si_falla": "Si el documento no demuestra la obligación, pedir su declaración antes de ejecutar.",
+    "llevar": [
+      "contrato firmado",
+      "facturas y pagos",
+      "manifestación jurada cuando corresponda"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 7, 14 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_arr_010",
+    "categoria": "arriendo",
+    "subcategoria": "deposito_garantia_prohibido",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Reclamar por un depósito en efectivo exigido para garantizar la vivienda",
+    "ejemplos": [
+      "Me pidieron dos meses de depósito",
+      "No me devuelven la plata de la garantía"
+    ],
+    "condiciones": {},
+    "autoridad": "Alcaldía o dependencia territorial de vivienda competente en el lugar del inmueble, según art. 32. Avisos contractuales dirigidos a la contraparte.",
+    "requisito_previo": "No requiere conciliación para poner el hecho en conocimiento.",
+    "norma": "Ley 820 de 2003, arts. 15, 16, 32, 33",
+    "texto_norma": "Artículo 16. Prohibición de depósitos y cauciones reales . En los contratos de arrendamiento para vivienda urbana no se podrán exigir depósitos en dinero efectivo u otra clase de cauciones reales, para garantizar el cumplimiento de las obligaciones que conforme a dichos contratos haya asumido el arrendatario.",
+    "si_falla": "Pedir investigación territorial y evaluar devolución por vía civil.",
+    "llevar": [
+      "contrato",
+      "transferencia",
+      "mensajes de exigencia"
+    ],
+    "canal_alternativo": "Solo Bogotá. Secretaría del Hábitat, SIGA para peticiones y quejas. No reemplaza el preaviso. Solo se verificó este canal local.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 15, 16, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Canal · SIGA | Peticiones, quejas y reclamos · https://siga.habitatbogota.gov.co/WebSigaPQR/",
+    "aprobada": false
+  },
+  {
+    "id": "civ_ten_001",
+    "categoria": "arriendo",
+    "subcategoria": "restitucion_local_comercial",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Recuperar un local ocupado por un establecimiento de comercio",
+    "ejemplos": [
+      "Necesito el local para mi propio negocio",
+      "Se venció el contrato del local y no me lo entregan"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Lugar del inmueble. Si la única causal es mora en canon, única instancia.",
+    "requisito_previo": "Verificar causal de no renovación y desahucio cuando corresponda. Sin conciliación obligatoria para restitución.",
+    "norma": "Código de Comercio (Decreto 410 de 1971), arts. 518, 520, 524 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "El empresario que a título de arrendamiento haya ocupado no menos de dos años consecutivos un inmueble con un mismo establecimiento de comercio, tendrá derecho a la renovación del contrato al vencimiento del mismo, salvo en los siguientes casos: 1) Cuando el arrendatario haya incumplido el contrato;",
+    "si_falla": "Si no entrega, demandar restitución. Revisar el derecho a renovación.",
+    "llevar": [
+      "contrato",
+      "prueba de ocupación",
+      "aviso y causal"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 518, 520, 524 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_ten_002",
+    "categoria": "arriendo",
+    "subcategoria": "renovacion_local_comercial",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Fijar las condiciones de renovación del arriendo comercial",
+    "ejemplos": [
+      "Llevo años con mi tienda y no me quieren renovar",
+      "No nos ponemos de acuerdo con el nuevo canon"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento contractual si aplica. Para la renovación del contrato, aplicar la regla procesal especial del art. 519.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho si la materia es conciliable, salvo excepción legal como solicitud de cautelares o citación obligatoria de indeterminados.",
+    "norma": "Código de Comercio (Decreto 410 de 1971), arts. 518, 519, 520 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "ARTÍCULO 519. DIFERENCIAS EN LA RENOVACIÓN DEL CONTRATO . Las diferencias que ocurran entre las partes en el momento de la renovación del contrato de arrendamiento se decidirán por el procedimiento verbal, con intervención de peritos.",
+    "si_falla": "Pedir decisión judicial con intervención de peritos.",
+    "llevar": [
+      "contratos",
+      "matrícula",
+      "propuestas de renovación"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 518, 519, 520 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx",
+    "aprobada": false
+  },
+  {
+    "id": "civ_deu_001",
     "categoria": "deuda",
-    "subcategoria": "prestamo_personal",
-    "tipo_responsabilidad": "no_aplica",
-    "descripcion_corta": "Presté plata y no me la pagan",
+    "subcategoria": "ejecutivo_singular_titulos",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Cobrar al obligado directo un pagaré o una letra vencida",
     "ejemplos": [
-      "Le presté plata a un amigo y no me paga",
-      "Mi cuñado me debe dos millones hace un año"
+      "Me firmaron un pagaré y no pagaron",
+      "Ya venció la letra de cambio"
     ],
     "condiciones": {},
-    "autoridad": "PRUEBA Autoridad B",
-    "requisito_previo": "PRUEBA Requisito B",
-    "norma": "PRUEBA Ley 0002 de 1900, art. 2",
-    "texto_norma": "PRUEBA Texto de la norma B",
-    "si_falla": "PRUEBA Alternativa B",
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Código de Comercio (Decreto 410 de 1971), arts. 780, 789, 793 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "La acción cambiaria directa prescribe en tres años a partir del día del vencimiento.",
+    "si_falla": "Solicitar mandamiento y cautelas. Si hay excepciones, aportar soportes del saldo.",
     "llevar": [
-      "PRUEBA Documento B1",
-      "PRUEBA Documento B2"
+      "título y constancia de custodia",
+      "endosos",
+      "abonos"
     ],
-    "canal_alternativo": "ninguno",
-    "fuente": "PRUEBA"
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 780, 789, 793 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
   },
   {
-    "id": "prueba_alimentos_01",
-    "categoria": "cuota_alimentos",
-    "subcategoria": "incumplimiento",
-    "tipo_responsabilidad": "no_aplica",
-    "descripcion_corta": "No pagan la cuota de alimentos de un menor de edad",
+    "id": "civ_deu_002",
+    "categoria": "deuda",
+    "subcategoria": "cobro_cheque_impagado",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Cobrar judicialmente un cheque que el banco no pagó",
     "ejemplos": [
-      "El papá de mi hijo no me da plata para el niño desde hace 6 meses",
-      "Llevo meses sin recibir la cuota de mi niña"
+      "El cheque salió sin fondos",
+      "El banco devolvió el cheque que me dieron"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Código de Comercio (Decreto 410 de 1971), arts. 718, 729, 730 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "ARTÍCULO 730. PRESCRIPCIÓN DE LAS ACCIONES CAMBIARIAS DERIVADAS DEL CHEQUE. Las acciones cambiarias derivadas del cheque prescriben: Las del último tenedor, en seis meses, contados desde la presentación; las de los endosantes y avalistas, en el mismo término, contado desde el día siguiente a aquel en que paguen el cheque.",
+    "si_falla": "Revisar de inmediato caducidad y eventuales acciones del negocio de origen.",
+    "llevar": [
+      "cheque",
+      "constancia de presentación y rechazo",
+      "endosos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 718, 729, 730 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_deu_003",
+    "categoria": "deuda",
+    "subcategoria": "cobro_factura_aceptada",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Cobrar una factura que reúne los requisitos de título valor",
+    "ejemplos": [
+      "Entregué mercancía y la factura quedó sin pagar",
+      "Aceptaron mi factura electrónica y se venció"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Código de Comercio (Decreto 410 de 1971), arts. 772, 773, 774, 789 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "ARTÍCULO 772. FACTURA. Modificado por el art. 1, Ley 1231 de 2008 . Factura es un título valor que el vendedor o prestador del servicio podrá librar y entregar o remitir al comprador o beneficiario del servicio. No podrá librarse factura alguna que no corresponda a bienes entregados real y materialmente o a servicios efectivamente prestados en virtud de un contrato verbal o escrito. El emisor vendedor o prestador del servicio emitirá un original y dos copias de la factura.",
+    "si_falla": "Si falta mérito cambiario, revisar el contrato y la vía declarativa.",
+    "llevar": [
+      "factura",
+      "acuse y recibo de bienes o servicio",
+      "aceptación",
+      "trazabilidad"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 772, 773, 774, 789 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_deu_005",
+    "categoria": "deuda",
+    "subcategoria": "proceso_monitorio_deuda_verbal",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Obtener orden de pago de una deuda contractual pequeña sin título suficiente",
+    "ejemplos": [
+      "Le presté plata de palabra y no me paga",
+      "Solo tengo los chats donde acordamos el préstamo"
     ],
     "condiciones": {
-      "hay_menores": "si"
+      "hasta_40_salarios": "si"
     },
-    "autoridad": "PRUEBA Autoridad C",
-    "requisito_previo": "PRUEBA Requisito C",
-    "norma": "PRUEBA Ley 0003 de 1900, art. 3",
-    "texto_norma": "PRUEBA Texto de la norma C",
-    "si_falla": "PRUEBA Alternativa C",
+    "autoridad": "Juez civil municipal o pequeñas causas donde exista, en única instancia. Domicilio del deudor o lugar de cumplimiento.",
+    "requisito_previo": "No requiere conciliación. Presentar los documentos disponibles o explicar bajo juramento su ausencia.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 25, 28, 419, 420, 421 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 419. Procedencia. Quien pretenda el pago de una obligación en dinero, de naturaleza contractual, determinada y exigible que sea de mínima cuantía, podrá promover proceso monitorio con sujeción a las disposiciones de este Capítulo.",
+    "si_falla": "Si se opone con razones, seguir verbal sumario. Si no responde, pedir ejecución de la sentencia.",
     "llevar": [
-      "PRUEBA Documento C1",
-      "PRUEBA Documento C2"
+      "detalle del acuerdo",
+      "chats",
+      "abonos",
+      "dirección",
+      "documentos o manifestación de que no existen"
     ],
-    "canal_alternativo": "ninguno",
-    "fuente": "PRUEBA"
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 25, 28, 419, 420, 421 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
   },
   {
-    "id": "prueba_alimentos_02",
-    "categoria": "cuota_alimentos",
-    "subcategoria": "incumplimiento",
+    "id": "civ_deu_006",
+    "categoria": "deuda",
+    "subcategoria": "insolvencia_persona_natural",
     "tipo_responsabilidad": "no_aplica",
-    "descripcion_corta": "No pagan la cuota de alimentos de una persona mayor de edad",
+    "descripcion_corta": "Negociar deudas de una persona natural en cesación de pagos",
     "ejemplos": [
-      "Estoy en la universidad y mi papá dejó de pasarme la cuota",
-      "Mi hijo no me ayuda y yo ya estoy viejo y no puedo trabajar"
+      "Debo a dos bancos y llevo más de tres meses atrasado",
+      "Ya me iniciaron dos cobros y no alcanzo a pagar"
+    ],
+    "condiciones": {},
+    "autoridad": "Centro expresamente autorizado o notaría del domicilio del deudor. Verificar habilitación para servicio virtual.",
+    "requisito_previo": "Acreditar cesación y requisitos del art. 539. Pequeño comerciante con activos inferiores a 1.000 salarios mínimos legales mensuales vigentes tras exclusiones y matrícula exigible.",
+    "norma": "Código General del Proceso art. 538 (Ley 2445 de 2025, art. 9) | Ley 2445 de 2025, arts. 4, 5, 9, 10, 16, 29 | Código General del Proceso (Ley 1564 de 2012), art. 25 | Decreto 1136 de 2025, arts. 2, 3",
+    "texto_norma": "Estará en cesación de pagos la persona natural que como deudor o garante incumpla el pago de dos (2) o más obligaciones a favor de dos (2) o más acreedores por más de noventa (90) días, o contra el cual se hayan iniciado dos (2) o más procedimientos públicos o privados de cobro de obligaciones dineradas, de ejecución especial o de restitución de bienes por mora en el pago de cánones.",
+    "si_falla": "Si fracasa la negociación, procede remisión para liquidación. La mera solicitud no suspende cobros.",
+    "llevar": [
+      "solicitud",
+      "propuesta",
+      "acreedores y saldos",
+      "bienes",
+      "ingresos",
+      "procesos",
+      "soportes de gastos"
+    ],
+    "canal_alternativo": "MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto.",
+    "fuente": "Croma · Regla y extracto · SIDN · Ley 2445 de 2025, arts. 4, 5, 9, 10, 16, 29 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202025/Ley%202445%20de%202025.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), art. 25 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · SIDN · Decreto 1136 de 2025, arts. 2, 3 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201136%20de%202025.pdf | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx",
+    "aprobada": false
+  },
+  {
+    "id": "civ_deu_008",
+    "categoria": "deuda",
+    "subcategoria": "ejecutivo_dinero",
+    "tipo_responsabilidad": "contractual",
+    "descripcion_corta": "Cobrar una suma de dinero respaldada por un título ejecutivo",
+    "ejemplos": [
+      "Firmamos un acuerdo de pago y no cumplió",
+      "Tengo un acta donde reconoce cuánto me debe"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 | Ley 791 de 2002, art. 8 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 422. Título ejecutivo. Pueden demandarse ejecutivamente las obligaciones expresas, claras y exigibles que consten en documentos que provengan del deudor o de su causante, y constituyan plena prueba contra él, o las que emanen de una sentencia de condena proferida por juez o tribunal de cualquier jurisdicción, o de otra providencia judicial, o de las providencias que en procesos de policía aprueben liquidación de costas o señalen honorarios de auxiliares de la justicia, y los demás documentos que señale la ley.",
+    "si_falla": "Responder excepciones y pedir que siga la ejecución.",
+    "llevar": [
+      "título",
+      "fecha de vencimiento",
+      "liquidación",
+      "abonos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 791 de 2002, art. 8 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6921 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_001",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "cuota_hijo_menor",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Fijar por primera vez la cuota de sostenimiento de un menor",
+    "ejemplos": [
+      "El papá de mi hijo no aporta para comida",
+      "Nunca acordamos quién paga el colegio"
     ],
     "condiciones": {
-      "hay_menores": "no"
+      "cuota_fijada": "no"
     },
-    "autoridad": "PRUEBA Autoridad D",
-    "requisito_previo": "PRUEBA Requisito D",
-    "norma": "PRUEBA Ley 0004 de 1900, art. 4",
-    "texto_norma": "PRUEBA Texto de la norma D",
-    "si_falla": "PRUEBA Alternativa D",
+    "autoridad": "Defensoría de Familia del ICBF o conciliador habilitado para la etapa previa. Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio o residencia del menor con fuero privativo.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección. Si no se conoce dirección del obligado, revisar remisión del informe del art. 111 de Ley 1098.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A | Ley 1098 de 2006, arts. 24, 82, 98, 111, 129 | Ley 2541 de 2025, art. 3 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "ARTÍCULO 397A. ALIMENTOS A FAVOR DE MENORES DE EDAD. (Adicionado por el art. 3, Ley 2541 de 2025) . En los procesos de alimentos a niños, niñas y adolescentes se seguirán las siguientes reglas. a. Están legitimados para promover el proceso de alimentos y ejercer las acciones para el cumplimiento de la obligación alimentaria, sus representantes, quien lo tenga bajo su cuidado, el Ministerio Público y el Defensor de Familia. b.",
+    "si_falla": "Pedir cuota provisional y remisión judicial. Si la fija el defensor sin acuerdo, revisar solicitud de remisión en 5 días hábiles.",
     "llevar": [
-      "PRUEBA Documento D1",
-      "PRUEBA Documento D2"
+      "registro civil",
+      "gastos mensuales",
+      "datos del obligado",
+      "información de ingresos disponible"
     ],
-    "canal_alternativo": "ninguno",
-    "fuente": "PRUEBA"
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. ICBF. Línea 141 para orientación y protección de menores, sin sustituir el trámite. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 24, 82, 98, 111, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia, trámite y soportes · Función Pública · Ley 2541 de 2025, art. 3 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=262716 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Línea 141 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
   },
   {
-    "id": "prueba_convivencia_01",
+    "id": "fam_ali_006",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "cuota_hijo_menor",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Ejecutar cuotas vencidas a favor de un menor y pedir embargo",
+    "ejemplos": [
+      "Hay un acta pero nunca me consignó",
+      "Debe tres meses de la cuota del niño"
+    ],
+    "condiciones": {
+      "cuota_fijada": "si"
+    },
+    "autoridad": "Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio o residencia del menor, sin perjuicio de ejecución ante el mismo juez cuando proceda.",
+    "requisito_previo": "No se repite la conciliación para ejecutar. Aportar obligación clara, expresa y exigible.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 306, 397A, 422, 431, 447, 599 | Ley 1098 de 2006, arts. 129, 130 | Ley 2541 de 2025, art. 4 | Ley 2220 de 2022, art. 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "c. Cuando no exista oposición por parte del demandado en procesos en los cuales la obligación es un título ejecutivo en materia de alimentos, a favor de un niño, niña o adolescente, con ocasión del incumplimiento previo, parcial o total del acuerdo, el juez ordenará la entrega anticipada de los títulos, conforme a lo dispuesto en el artículo 447 de este mismo código, sin perjuicio de lo señalado en el artículo 6 de la ley 2242 de 2022, en el cual se crea el mecanismo de pagos por libranza cuando exista cuota de alimentos por sentencia judicial.",
+    "si_falla": "Solicitar embargo o retención. Sin oposición, revisar entrega anticipada de depósitos en los supuestos legales.",
+    "llevar": [
+      "título",
+      "registro civil",
+      "liquidación por mes",
+      "consignaciones",
+      "datos del pagador"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto. ICBF. Línea 141 para orientación y protección de menores, sin sustituir el trámite.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 306, 397A, 422, 431, 447, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 129, 130 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia, trámite y soportes · Función Pública · Ley 2541 de 2025, art. 4 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=262716 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · ICBF · Trámites conciliables · https://www.icbf.gov.co/sites/default/files/procesos/pu2.g1.rc_cartilla_abc_tramites_conciliables_v1.pdf | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico | Canal · Línea 141 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_002",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "alimentos_hijo_mayor_estudiante",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Determinar alimentos para un hijo mayor que estudia y aún depende de su familia",
+    "ejemplos": [
+      "Tengo 21 años y no puedo sostenerme mientras estudio",
+      "Me dejaron de ayudar al cumplir 18 y sigo en la universidad"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio del demandado y, si aplica, último domicilio común que conserve la parte actora.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
+    "si_falla": "Acreditar dependencia real y pedir decisión. La edad por sí sola no resuelve la obligación.",
+    "llevar": [
+      "registro civil",
+      "matrícula",
+      "carga académica",
+      "gastos e ingresos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · Corte Constitucional · T-432 de 2021 · https://www.corteconstitucional.gov.co/relatoria/2021/T-432-21.htm | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_003",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "aumento_disminucion_alimentos",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Aumentar una cuota que dejó de cubrir las necesidades del menor",
+    "ejemplos": [
+      "Subieron los gastos médicos de mi hijo",
+      "La cuota se quedó corta desde que entró al colegio"
+    ],
+    "condiciones": {},
+    "autoridad": "Defensoría de Familia del ICBF o conciliador habilitado para la etapa previa. Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio o residencia del menor con fuero privativo.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A | Ley 1098 de 2006, arts. 82, 98, 129 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Parágrafo 2°. Las peticiones de incremento, disminución y exoneración de alimentos se tramitarán ante el mismo juez y en el mismo expediente y se decidirán en audiencia, previa citación a la parte contraria, siempre y cuando el menor conserve el mismo domicilio. Parágrafo 3°.",
+    "si_falla": "Solicitar aumento ante el juez y mantener el cobro de lo vigente.",
+    "llevar": [
+      "acta o sentencia",
+      "gastos anteriores y actuales",
+      "ingresos",
+      "constancia de conciliación"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. ICBF. Línea 141 para orientación y protección de menores, sin sustituir el trámite. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 82, 98, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Línea 141 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_004",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "disminucion_cuota_alimentos",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Pedir reducción por cambio probado de ingresos o necesidades",
+    "ejemplos": [
+      "Perdí el trabajo y no alcanzo a pagar la cuota",
+      "Mis ingresos bajaron desde la última decisión"
+    ],
+    "condiciones": {},
+    "autoridad": "Defensoría de Familia del ICBF o conciliador habilitado para la etapa previa. Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio o residencia del menor con fuero privativo.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A | Ley 1098 de 2006, arts. 82, 98, 129 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Parágrafo 2°. Las peticiones de incremento, disminución y exoneración de alimentos se tramitarán ante el mismo juez y en el mismo expediente y se decidirán en audiencia, previa citación a la parte contraria, siempre y cuando el menor conserve el mismo domicilio. Parágrafo 3°.",
+    "si_falla": "Solicitar revisión judicial. No reducir unilateralmente.",
+    "llevar": [
+      "título",
+      "soportes de ingresos actuales y anteriores",
+      "gastos",
+      "constancia"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. ICBF. Línea 141 para orientación y protección de menores, sin sustituir el trámite. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 82, 98, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Línea 141 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_005",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "exoneracion_cuota_alimentos",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Pedir que termine una obligación alimentaria ya fijada",
+    "ejemplos": [
+      "Mi hija ya trabaja y quiero levantar el descuento",
+      "Mi hijo es independiente pero la cuota sigue vigente"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio del demandado y, si aplica, último domicilio común que conserve la parte actora.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "6. Las peticiones de incremento, disminución y exoneración de alimentos se tramitarán ante el mismo juez y en el mismo expediente y se decidirán en audiencia, previa citación a la parte contraria: PARÁGRAFO 1 . Cuando el demandante ofrezca pagar alimentos y solicite su fijación se aplicará, en lo pertinente, lo dispuesto en este artículo. PARÁGRAFO 2. (Eliminado por el art. 2, Ley 2541 de 2025) .",
+    "si_falla": "Solicitar exoneración judicial y comunicación al pagador cuando se ordene.",
+    "llevar": [
+      "acta o fallo",
+      "constancias laborales o de estudio",
+      "pruebas de autonomía"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · Corte Constitucional · T-432 de 2021 · https://www.corteconstitucional.gov.co/relatoria/2021/T-432-21.htm | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_008",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "alimentos_conyuge_padres_mayores",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Pedir alimentos para el padre o la madre que no tiene cómo mantenerse",
+    "ejemplos": [
+      "Mis hijos no me ayudan con comida ni arriendo",
+      "Mi mamá no tiene pensión y mis hermanos no aportan"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio del demandado y, si aplica, último domicilio común que conserve la parte actora.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
+    "si_falla": "Solicitar fijación judicial y alimentos provisionales con prueba suficiente.",
+    "llevar": [
+      "registros civiles",
+      "ingresos",
+      "gastos de salud y vivienda",
+      "información de los hijos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "fam_ali_009",
+    "categoria": "cuota_alimentos",
+    "subcategoria": "alimentos_entre_conyuges",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Solicitar sostenimiento al cónyuge cuando hay necesidad acreditada",
+    "ejemplos": [
+      "Mi esposo se fue y no tengo ingresos",
+      "Me estoy divorciando y no tengo cómo mantenerme"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez de familia o promiscuo de familia en única instancia. Si falta en el municipio, juez civil municipal. Domicilio del demandado y, si aplica, último domicilio común que conserve la parte actora.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho salvo excepción legal. Si se solicitan cautelares o se desconoce el paradero bajo las condiciones del art. 67, revisar acceso directo. Si existe riesgo, priorizar protección.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 | Código Civil, art. 411 | Ley 2442 de 2024, art. 5 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 397. ALIMENTOS A FAVOR DEL MAYOR DE EDAD. En los procesos de alimentos se seguirán las siguientes reglas: 1. Desde la presentación de la demanda el juez ordenará que se den alimentos provisionales siempre que el demandante acompañe prueba siquiera sumaria de la capacidad económica de demandado. Para la fijación de alimentos provisionales por un valor superior a un salario mínimo legal mensual vigente (1 smlmv), también deberá estar acreditada la cuantía de las necesidades del alimentario.",
+    "si_falla": "Plantear la pretensión dentro del divorcio si procede o pedir fijación.",
+    "llevar": [
+      "registro de matrimonio",
+      "ingresos",
+      "gastos",
+      "sentencia o demanda si existe"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Competencia, trámite y soportes · Función Pública · Ley 2442 de 2024, art. 5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=257036 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "pol_con_004",
     "categoria": "convivencia",
-    "subcategoria": "ruido",
+    "subcategoria": "ruido_vecinal",
     "tipo_responsabilidad": "no_aplica",
-    "descripcion_corta": "Un vecino hace mucho ruido",
+    "descripcion_corta": "Solicitar intervención por ruido que altera el descanso",
     "ejemplos": [
-      "Mi vecino pone música hasta las 3 de la mañana",
-      "En la casa de al lado hacen fiestas todos los días y no puedo dormir"
+      "La música del vecino no nos deja dormir",
+      "Todos los fines de semana la fiesta se extiende hasta el amanecer"
     ],
     "condiciones": {},
-    "autoridad": "PRUEBA Autoridad E",
-    "requisito_previo": "PRUEBA Requisito E",
-    "norma": "PRUEBA Ley 0005 de 1900, art. 5",
-    "texto_norma": "PRUEBA Texto de la norma E",
-    "si_falla": "PRUEBA Alternativa E",
+    "autoridad": "Policía Nacional para la intervención inmediata. Inspección de Convivencia y Paz para asuntos de su competencia.",
+    "requisito_previo": "Reportar el hecho. No se exige conciliación judicial antes de pedir intervención.",
+    "norma": "Ley 1801 de 2016 art. 33 (Ley 2450 de 2025, art. 18) | Ley 2450 de 2025, art. 18 | Ley 1801 de 2016, arts. 33, 206, 216, 222, 223 | Ley 2492 de 2025, art. 10",
+    "texto_norma": "Sonidos o ruidos en actividades, fiestas, reuniones o eventos similares que afecten la convivencia del vecindario, cuando generen molestia por su impacto auditivo, en cuyo caso podrán las autoridades de Policía desactivar temporalmente la fuente del ruido, en caso de que el residente se niegue a desactivarlo.",
+    "si_falla": "Registrar reiteración y solicitar intervención de inspección o autoridad ambiental según la fuente.",
     "llevar": [
-      "PRUEBA Documento E1",
-      "PRUEBA Documento E2"
+      "lugar",
+      "fechas",
+      "duración",
+      "reportes y registros lícitos"
+    ],
+    "canal_alternativo": "Policía. Línea 123 si hay peligro inmediato.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 2450 de 2025, art. 18 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=259638 | Competencia, trámite y soportes · Función Pública · Ley 1801 de 2016, arts. 33, 206, 216, 222, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | Canal · La Policía Nacional sensibiliza a la comunidad sobre el uso de las líneas de emergencia 123 y 155 | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155",
+    "aprobada": false
+  },
+  {
+    "id": "pol_con_001",
+    "categoria": "convivencia",
+    "subcategoria": "ocupacion_de_inmueble",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Solicitar protección temporal de posesión o tenencia de un inmueble privado",
+    "ejemplos": [
+      "Un vecino se metió en mi lote hace un mes",
+      "Ocuparon una parte de la casa que tengo arrendada"
+    ],
+    "condiciones": {
+      "ultimas_48_horas": "no"
+    },
+    "autoridad": "Inspección de Convivencia y Paz, antes Inspección de Policía, o corregidor del lugar del hecho según competencia.",
+    "requisito_previo": "Presentar querella policiva con hechos y legitimación. No confundir con querella penal.",
+    "norma": "Ley 1801 de 2016, arts. 77, 79, 80, 206, 216, 223 | Ley 2492 de 2025, art. 10",
+    "texto_norma": "La acción policial de protección a la posesión, la mera tenencia y servidumbres de los inmuebles de los particulares, caducará dentro de los cuatro (4) meses siguientes a la perturbación por ocupación ilegal.",
+    "si_falla": "Usar recursos en audiencia cuando procedan. Llevar la disputa de dominio al juez civil.",
+    "llevar": [
+      "prueba de tenencia o posesión",
+      "ubicación",
+      "fecha",
+      "fotos y testigos"
     ],
     "canal_alternativo": "ninguno",
-    "fuente": "PRUEBA"
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 77, 79, 80, 206, 216, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | Complemento · Circular Conjunta 001 de 2026 Secretaría Jurídica Distrital - Secretaría Distrital de Gobierno · https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=193346",
+    "aprobada": false
+  },
+  {
+    "id": "pol_con_002",
+    "categoria": "convivencia",
+    "subcategoria": "ocupacion_de_inmueble",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Obtener intervención preventiva frente a una ocupación de hecho recién iniciada",
+    "ejemplos": [
+      "Se acaban de meter a mi predio",
+      "Empezaron a ocupar el lote esta mañana"
+    ],
+    "condiciones": {
+      "ultimas_48_horas": "si"
+    },
+    "autoridad": "Policía Nacional en el lugar de la ocupación reciente.",
+    "requisito_previo": "Avisar de inmediato a la Policía y evitar confrontaciones.",
+    "norma": "Ley 1801 de 2016, arts. 77, 79, 80, 81",
+    "texto_norma": "ARTÍCULO 81. Acción preventiva por perturbación . Cuando se ejecuten acciones con las cuales se pretenda o inicie la perturbación de bienes inmuebles sean estos de uso público o privado ocupándolos por vías de hecho, la Policía Nacional lo impedirá o expulsará a los responsables de ella, dentro de las cuarenta y ocho (48) horas siguientes a la ocupación.",
+    "si_falla": "Si no se restablece la situación, examinar querella de amparo dentro del plazo aplicable.",
+    "llevar": [
+      "ubicación",
+      "hora",
+      "hechos y soportes disponibles sin exponerse"
+    ],
+    "canal_alternativo": "Policía. Línea 123 si hay peligro inmediato.",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 77, 79, 80, 81 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Canal · La Policía Nacional sensibiliza a la comunidad sobre el uso de las líneas de emergencia 123 y 155 | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155",
+    "aprobada": false
+  },
+  {
+    "id": "pol_con_003",
+    "categoria": "convivencia",
+    "subcategoria": "perturbacion_servidumbre",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Proteger el ejercicio existente de una servidumbre frente a perturbaciones",
+    "ejemplos": [
+      "Pusieron un candado al camino que ya usábamos",
+      "Taparon el paso reconocido para llegar a mi casa"
+    ],
+    "condiciones": {},
+    "autoridad": "Inspección de Convivencia y Paz, antes Inspección de Policía, o corregidor del lugar del hecho según competencia.",
+    "requisito_previo": "Presentar querella y acreditar ejercicio previo.",
+    "norma": "Ley 1801 de 2016, arts. 78, 79, 80, 206, 216, 223 | Ley 2492 de 2025, art. 10",
+    "texto_norma": "ARTÍCULO 78. Comportamientos contrarios al derecho de servidumbres . Los siguientes comportamientos son contrarios al derecho de servidumbre y por lo tanto no deben efectuarse: 1. Impedir, alterar o interrumpir el continuo uso de servidumbres por las vías de hecho. 2. No permitir el acceso al predio sobre el cual pesa el gravamen de servidumbre para realizar el mantenimiento o la reparación.",
+    "si_falla": "Pedir protección provisional y acudir al juez para definición permanente.",
+    "llevar": [
+      "soporte de servidumbre",
+      "prueba de uso",
+      "fotos",
+      "fecha"
+    ],
+    "canal_alternativo": "ninguno",
+    "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 78, 79, 80, 206, 216, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | Complemento · Circular Conjunta 001 de 2026 Secretaría Jurídica Distrital - Secretaría Distrital de Gobierno · https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=193346",
+    "aprobada": false
+  },
+  {
+    "id": "civ_pro_005",
+    "categoria": "convivencia",
+    "subcategoria": "propiedad_horizontal_conflictos",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Resolver diferencias por uso de áreas comunes o interpretación del reglamento",
+    "ejemplos": [
+      "La administración no me deja usar el salón",
+      "El vecino se apropió del pasillo común"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez civil municipal en única instancia. Domicilio del demandado bajo la regla general.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho si la materia es conciliable, salvo excepción legal como solicitud de cautelares o citación obligatoria de indeterminados. El comité de convivencia es facultativo.",
+    "norma": "Ley 675 de 2001, art. 58 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 28, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 58. Solución de conflictos. Para la solución de los conflictos que se presenten entre los propietarios o tenedores del edificio o conjunto, o entre ellos y el administrador, el consejo de administración o cualquier otro órgano de dirección o control de la persona jurídica, en razón de la aplicación o interpretación de esta ley y del reglamento de propiedad horizontal, sin perjuicio de la competencia propia de las autoridades jurisdiccionales, se podrá acudir a: 1. Comité de Convivencia.",
+    "si_falla": "Acudir al juez si fracasa el arreglo. El comité de convivencia no impone sanciones.",
+    "llevar": [
+      "reglamento",
+      "comunicaciones",
+      "fotos",
+      "actas"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto.",
+    "fuente": "Croma · Regla y extracto · SIDN · Ley 675 de 2001, art. 58 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 28, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx",
+    "aprobada": false
+  },
+  {
+    "id": "civ_pro_006",
+    "categoria": "convivencia",
+    "subcategoria": "cobro_expensas_propiedad_horizontal",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Cobrar cuotas vencidas de administración de un edificio o conjunto",
+    "ejemplos": [
+      "El dueño del apartamento debe ocho cuotas",
+      "Necesitamos cobrar una cuota extraordinaria vencida"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar de cumplimiento según el título.",
+    "requisito_previo": "Título ejecutivo y obligación exigible. Sin conciliación prejudicial.",
+    "norma": "Ley 675 de 2001, arts. 29, 48 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 | Ley 2220 de 2022, art. 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 48. Procedimiento ejecutivo. En los procesos ejecutivos entablados por el representante legal de la persona jurídica a que se refiere esta ley para el cobro de multas u obligaciones pecuniarias derivadas de expensas ordinarias y extraordinarias, con sus correspondientes intereses, sólo podrán exigirse por el Juez competente como anexos a la respectiva demanda el poder debidamente otorgado, el certificado sobre existencia y representación de la persona jurídica demandante y demandada en caso de que el deudor ostente esta calidad, el título ejecutivo contentivo de la obligación que será solamente el certificado expedido por el administrador sin ningún requisito ni procedi- miento adicional y copia del certificado de intereses expedido por la Superintendencia Bancaria o por el organismo que haga sus veces o de la parte pertinente del reglamento que autorice un interés inferior.",
+    "si_falla": "Solicitar mandamiento de pago y embargo si procede.",
+    "llevar": [
+      "certificado de deuda",
+      "representación legal",
+      "soporte de intereses"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · SIDN · Ley 675 de 2001, arts. 29, 48 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_pro_007",
+    "categoria": "convivencia",
+    "subcategoria": "impugnacion_asamblea_copropiedad",
+    "tipo_responsabilidad": "no_aplica",
+    "descripcion_corta": "Controvertir una decisión de asamblea de copropietarios contraria al reglamento",
+    "ejemplos": [
+      "Aprobaron un cobro sin el quórum necesario",
+      "La asamblea votó algo que el reglamento prohíbe"
+    ],
+    "condiciones": {},
+    "autoridad": "Juez civil del circuito, primera instancia, domicilio de la persona jurídica.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho si la materia es conciliable, salvo excepción legal como solicitud de cautelares o citación obligatoria de indeterminados.",
+    "norma": "Código General del Proceso (Ley 1564 de 2012), arts. 20, 28, 382, 590 | Ley 675 de 2001, art. 49 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Artículo 382. Impugnación de actos de asambleas, juntas directivas o de socios. La demanda de impugnación de actos o decisiones de asambleas, juntas directivas, juntas de socios o de cualquier otro órgano directivo de personas jurídicas de derecho privado, solo podrá proponerse, so pena de caducidad, dentro de los dos (2) meses siguientes a la fecha del acto respectivo y deberá dirigirse contra la entidad. Si se tratare de acuerdos o actos sujetos a registro, el término se contará desde la fecha de la inscripción.",
+    "si_falla": "Pedir suspensión provisional si se satisfacen sus presupuestos.",
+    "llevar": [
+      "acta",
+      "convocatoria",
+      "reglamento",
+      "constancia de inscripción si existe"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto.",
+    "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 20, 28, 382, 590 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · SIDN · Ley 675 de 2001, art. 49 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+    "aprobada": false
+  },
+  {
+    "id": "civ_res_002",
+    "categoria": "danos",
+    "subcategoria": "responsabilidad_civil_extracontractual",
+    "tipo_responsabilidad": "extracontractual",
+    "descripcion_corta": "Reclamar los daños causados por un tercero sin contrato previo",
+    "ejemplos": [
+      "Un carro chocó contra mi casa",
+      "Un objeto cayó del balcón y dañó mi moto"
+    ],
+    "condiciones": {},
+    "autoridad": "Por cuantía en salarios mínimos legales mensuales vigentes, hasta 40 conoce el civil municipal en única instancia o pequeñas causas donde exista. Más de 40 hasta 150, civil municipal en primera. Más de 150, civil del circuito en primera, salvo trámite de única instancia o competencia especial. Domicilio del demandado o lugar del hecho dañoso.",
+    "requisito_previo": "Intentar conciliación extrajudicial en derecho si la materia es conciliable, salvo excepción legal como solicitud de cautelares o citación obligatoria de indeterminados.",
+    "norma": "Código Civil (Ley 84 de 1873), arts. 2341, 2356 | Código General del Proceso (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 | Ley 2220 de 2022, arts. 67, 68 | Ley 2213 de 2022, art. 6",
+    "texto_norma": "Art. 2341. El que ha cometido un delito o culpa, que ha inferido daño a otro, es obligado a la indemnizacion, sin perjuicio de la pena principal que la lei imponga por la culpa o el delito cometido.",
+    "si_falla": "Demandar al responsable con prueba del daño y su relación con el hecho.",
+    "llevar": [
+      "fotos",
+      "informe",
+      "testigos",
+      "facturas y avalúos"
+    ],
+    "canal_alternativo": "Para demandas nuevas en sedes y especialidades habilitadas, seleccionar ciudad y proceso en https://procesojudicial.ramajudicial.gov.co/demandaenlinea y conservar el acta de reparto. Referencia de Bogotá. Rama Judicial. Usar el directorio para confirmar el correo del despacho y el canal de reparto. MinJusticia. Consultar en SICAAC los centros autorizados y confirmar habilitación para el asunto.",
+    "fuente": "Croma · Regla y extracto · SIDN · Código Civil (Ley 84 de 1873), arts. 2341, 2356 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Canal · Recepción de demanda en línea - Consejo Superior de la Judicatura · https://www.ramajudicial.gov.co/web/consejo-superior-de-la-judicatura/ventanilla-de-servicios/-/asset_publisher/TIpGpe2ENeIh/content/recepci%25C3%25B3n-de-demanda-en-l%25C3%25ADnea-seccional-bogot%25C3%25A1 | Canal · Directorio cuentas de correo electrónico · https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico | Canal · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliaton-Como-participar.aspx",
+    "aprobada": false
   }
 ]

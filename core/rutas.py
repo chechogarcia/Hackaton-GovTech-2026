@@ -41,8 +41,10 @@ def valores_de_condiciones() -> dict[str, list[str]]:
     return {clave: sorted(valores) for clave, valores in sorted(claves.items())}
 
 
-def hay_datos_de_prueba() -> bool:
-    return "PRUEBA" in json.dumps([rutas(), cargar("remision")], ensure_ascii=False)
+def en_revision() -> bool:
+    """True si hay datos de prueba o filas que los abogados no han aprobado."""
+    prueba = "PRUEBA" in json.dumps([rutas(), cargar("remision")], ensure_ascii=False)
+    return prueba or not all(f.get("aprobada") for f in rutas())
 
 
 @dataclass

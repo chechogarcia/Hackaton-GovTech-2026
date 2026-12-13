@@ -19,7 +19,8 @@ Reglas:
 - Elige la categoría según el problema central que la persona quiere resolver.
 - Usa "no_se" si el problema no encaja en ninguna categoría, o si el relato es tan ambiguo
   que tendrías que adivinar. No fuerces una categoría parecida.
-- Usa la subcategoría "ninguna" si la categoría es clara pero ninguna subcategoría encaja.
+- Elige una subcategoría solo si su descripción cubre el problema central. Usa "ninguna" si la
+  categoría es clara pero el problema solo se parece a las subcategorías.
 - confianza: "alta" si el relato es claro, "media" si es razonable pero hay dudas menores,
   "baja" si podría ser otra categoría.
 - riesgo: true si hay violencia, amenazas o peligro para alguien, aunque se cuente de forma
@@ -66,8 +67,12 @@ def _objeto(propiedades: dict) -> dict:
 
 
 def _esquema() -> dict:
+    preguntas = rutas.cargar("preguntas")
     condiciones = {
-        clave: _enum([*valores, rutas.DESCONOCIDO])
+        clave: {
+            **_enum([*valores, rutas.DESCONOCIDO]),
+            "description": preguntas.get(clave, {}).get("pregunta", clave),
+        }
         for clave, valores in rutas.valores_de_condiciones().items()
     }
     return _objeto(

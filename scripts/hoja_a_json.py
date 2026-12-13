@@ -84,8 +84,14 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
             clave = _codigo(clave)
             condiciones[clave] = valor.strip() if clave == "municipio" else _codigo(valor)
         fila["condiciones"] = condiciones
+        # Columna opcional: mientras falte una aprobación, la app avisa que está en revisión.
+        fila["aprobada"] = normalizar(original.get("aprobada", "")) == "si"
         fila["ejemplos"], fila["llevar"] = _lista(fila["ejemplos"]), _lista(fila["llevar"])
         filas.append(fila)
+
+    pendientes = sum(not f["aprobada"] for f in filas)
+    if pendientes:
+        avisos.append(f"{pendientes} de {len(filas)} filas sin «si» en la columna aprobada")
 
     ids = [f["id"] for f in filas]
     errores += [f"El id {i} está repetido" for i in sorted({i for i in ids if i and ids.count(i) > 1})]

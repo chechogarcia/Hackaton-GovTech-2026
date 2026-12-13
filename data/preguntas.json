@@ -5,8 +5,22 @@
   "municipio": {
     "pregunta": "¿En qué municipio pasó?"
   },
-  "hay_menores": {
-    "pregunta": "¿La cuota es para una persona menor de 18 años?",
+  "cuota_fijada": {
+    "pregunta": "¿Ya hay un acta, un acuerdo firmado o una decisión de un juez que diga cuánto es la cuota?",
+    "opciones": {
+      "si": "Sí",
+      "no": "No"
+    }
+  },
+  "hasta_40_salarios": {
+    "pregunta": "¿Lo que te deben es igual o menor a 40 salarios mínimos?",
+    "opciones": {
+      "si": "Sí",
+      "no": "No"
+    }
+  },
+  "ultimas_48_horas": {
+    "pregunta": "¿La ocupación empezó en las últimas 48 horas?",
     "opciones": {
       "si": "Sí",
       "no": "No"

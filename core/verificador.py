@@ -5,28 +5,41 @@ from core import llm
 from core.redactor import ficha
 
 SISTEMA = """Revisas explicaciones antes de mostrarlas a una persona en Colombia.
-Recibes una ficha verificada por abogados y una explicación escrita a partir de ella.
-Decide si la explicación es consistente con la ficha.
+Recibes una ficha y una explicación corta escrita a partir de ella. La persona también ve la
+ficha completa, así que la explicación es un resumen: no tiene que decirlo todo.
 
-NO es consistente si la explicación:
-- dice algo que contradice la ficha, o cambia la autoridad, la norma o el requisito previo;
-- agrega una autoridad, norma, plazo, costo, monto, teléfono, documento o trámite que no está
-  en la ficha;
-- presenta como opcional algo obligatorio en la ficha, o al revés;
-- promete un resultado o dice quién tiene la razón.
+Busca una frase de la explicación que tenga uno de estos problemas:
+- contradice: dice lo contrario de la ficha, o cambia la autoridad, la norma, un plazo, un
+  monto o el requisito previo; presenta como opcional algo obligatorio, o al revés.
+- agrega: nombra una autoridad, norma, plazo, costo, monto, teléfono, documento o trámite que
+  no aparece en ninguna parte de la ficha.
+- promete: asegura un resultado o dice quién tiene la razón.
 
-SÍ es consistente si solo usa palabras más sencillas, resume, omite detalles, explica un
-término o sugiere reunir los documentos de la ficha.
+Esto NO es un problema:
+- omitir o resumir datos, excepciones, montos, canales o alternativas de la ficha;
+- usar palabras más sencillas o explicar un término;
+- decir "hoy" o "hoy mismo" al sugerir el primer paso, o sugerir pedir una cita, averiguar o
+  reunir documentos para hacer lo que dice la ficha;
+- decir que puede ir directamente si la ficha no pide nada antes.
 
-Compara únicamente con la ficha: no uses lo que sepas de derecho y no evalúes si la ficha es
-correcta. La ficha puede tener datos marcados como PRUEBA; trátalos como datos normales.
+Compara únicamente con la ficha: no uses lo que sepas de derecho ni evalúes si es correcta.
 
-motivo: una frase corta con la diferencia encontrada, o "ninguna"."""
+Campos de la respuesta:
+- frase: copia exacta de la frase con el problema, o "ninguna". Si lo único que notas es que
+  falta algo, escribe "ninguna".
+- problema: "contradice", "agrega", "promete" o "ninguno".
+- motivo: en una frase corta, qué dice la ficha distinto, o "ninguno".
+- consistente: true solo si problema es "ninguno"."""
 
 ESQUEMA = {
     "type": "object",
-    "properties": {"consistente": {"type": "boolean"}, "motivo": {"type": "string"}},
-    "required": ["consistente", "motivo"],
+    "properties": {
+        "frase": {"type": "string"},
+        "problema": {"type": "string", "enum": ["ninguno", "contradice", "agrega", "promete"]},
+        "motivo": {"type": "string"},
+        "consistente": {"type": "boolean"},
+    },
+    "required": ["frase", "problema", "motivo", "consistente"],
     "additionalProperties": False,
 }
 

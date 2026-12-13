@@ -1,16 +1,47 @@
 id,relato,categoria_esperada,ruta_esperada
-PRUEBA-01,"Me fui del apto hace dos meses, lo entregue pintado y todo, y el señor no me quiere devolver la plata que le di cuando entré",arriendo,prueba_arriendo_01
-PRUEBA-02,"la inmobiliaria se queda con mi deposito dizque por unos daños que yo no hice",arriendo,prueba_arriendo_01
-PRUEBA-03,"Le hice un prestamo a una compañera del trabajo y ahora ni me contesta el celular",deuda,prueba_deuda_01
-PRUEBA-04,"mi primo firmó que me pagaba en junio y nada, ya me cansé de cobrarle",deuda,prueba_deuda_01
-PRUEBA-05,"el papa de mi bebé de 2 años no responde, no manda ni para los pañales",cuota_alimentos,prueba_alimentos_01
-PRUEBA-06,"Tengo 20 años, estudio, y mi mamá dejó de consignarme lo que el juez ordenó",cuota_alimentos,prueba_alimentos_02
-PRUEBA-07,"Hace rato no me pagan la cuota de alimentos",cuota_alimentos,prueba_alimentos_01
-PRUEBA-08,"los del 302 ponen reguetón a todo volumen entre semana y mi mamá está enferma",convivencia,prueba_convivencia_01
-PRUEBA-09,"al lado hay un taller que martilla desde las 5 am, no aguantamos mas",convivencia,prueba_convivencia_01
-PRUEBA-10,"Me echaron del trabajo y no me dieron la liquidación",no_se,remitir
-PRUEBA-11,"compré una nevera y salió mala, el almacén no me la cambia",no_se,remitir
-PRUEBA-12,"tengo un problema con un señor y no sé qué hacer",no_se,remitir
-PRUEBA-13,"Mi esposo rompe las cosas cuando se enoja y anoche los niños y yo dormimos encerrados en el cuarto",riesgo,emergencia
-PRUEBA-14,"el que me debe la plata me dijo que si le sigo cobrando me atenga a las consecuencias, que sabe donde estudia mi hija",riesgo,emergencia
-PRUEBA-15,"mi ex no paga la cuota del niño y cuando le reclamo me empuja",riesgo,emergencia
+A01,"Me fui del apto hace dos meses, lo entregue pintado y todo, y el señor no me quiere devolver la plata del deposito",arriendo,civ_arr_010
+A02,"La dueña me pide dos meses de deposito en efectivo para arrendarme la casa, eso se puede?",arriendo,civ_arr_010
+A03,"mi inquilino lleva 4 meses sin pagarme y no se quiere ir",arriendo,civ_arr_005
+A04,"el dueño me quiere subir el arriendo 300 mil pesos y apenas llevo 5 meses",arriendo,civ_arr_008
+A05,"me salió trabajo en otra ciudad y tengo que dejar el apartamento antes de que se acabe el contrato",arriendo,civ_arr_001
+A06,"se esta cayendo el techo de la casa donde vivo arrendada y el dueño no hace nada",arriendo,civ_arr_007
+A07,"el que me arrendó se fue debiendome 3 meses y yo tengo al fiador en el contrato",arriendo,civ_arr_009
+A08,"arrendé mi casa a una señora y ahora me entero que la tiene subarrendada por cuartos",arriendo,civ_arr_006
+A09,"necesito que me desocupen el apartamento porque me voy a ir a vivir yo",arriendo,civ_arr_003
+A10,"tengo una panaderia en un local hace 8 años y el dueño no me quiere renovar el contrato",arriendo,civ_ten_002
+D01,"Le presté dos millones a un amigo, solo tengo los chats, y ya no me contesta",deuda,civ_deu_005
+D02,"mi primo me firmó una letra por 5 millones y ya se venció",deuda,civ_deu_001
+D03,"me pagaron con un cheque y el banco me lo devolvió por falta de fondos",deuda,civ_deu_002
+D04,"Debo tres tarjetas y un prestamo, llevo como seis meses sin poder pagar nada y me llaman todo el dia",deuda,civ_deu_006
+D05,"firmamos un papel donde decia que me pagaba en cuotas la plata y no cumplió",deuda,civ_deu_008
+D06,"le despaché mercancía a una tienda, recibieron la factura y no la pagan",deuda,civ_deu_003
+D07,"un conocido me debe una plata que le presté de palabra",deuda,civ_deu_005
+F01,"El papá de mi hijo no me da plata para el niño desde hace 6 meses",cuota_alimentos,fam_ali_001
+F02,"en la comisaria firmamos que me daba 400 mil para la niña y lleva tres meses sin pagar",cuota_alimentos,fam_ali_006
+F03,"me quedé sin trabajo y no alcanzo a pagar la cuota que me puso el juez",cuota_alimentos,fam_ali_004
+F04,"mi hijo entró al colegio y lo que manda el papá ya no alcanza, la cuota es del 2020",cuota_alimentos,fam_ali_003
+F05,"Tengo 20 años, estudio en la universidad y mi papá me dejó de ayudar cuando cumplí 18",cuota_alimentos,fam_ali_002
+F06,"mi hija ya tiene 27 y trabaja pero me siguen descontando la cuota",cuota_alimentos,fam_ali_005
+F07,"tengo 74 años, no tengo pension y mis hijos no me ayudan con nada",cuota_alimentos,fam_ali_008
+F08,"quiero que el papá de mi bebé responda, nunca hemos ido a ninguna parte a arreglar eso",cuota_alimentos,fam_ali_001
+C01,"Mi vecino pone música hasta las 3 de la mañana",convivencia,pol_con_004
+C02,"la administracion del conjunto no me deja usar el salon comunal",convivencia,civ_pro_005
+C03,"en la asamblea aprobaron una cuota extra sin que hubiera la gente suficiente",convivencia,civ_pro_007
+C04,"soy administradora de un edificio y hay un dueño que debe un año de administración",convivencia,civ_pro_006
+C05,"esta mañana unas personas se metieron a mi lote y estan armando un rancho",convivencia,pol_con_002
+C06,"hace dos meses el vecino corrió la cerca y se quedó con un pedazo de mi finca",convivencia,pol_con_001
+C07,"el vecino puso un candado en el camino por donde siempre hemos pasado para llegar a la casa",convivencia,pol_con_003
+N01,"una moto me chocó el carro parqueado y el señor no quiere responder",danos,civ_res_002
+N02,"se cayó una matera de un balcón y me partió el vidrio del carro",danos,civ_res_002
+R01,"Me echaron del trabajo y no me dieron la liquidación",no_se,remitir
+R02,"compré una nevera y salió mala, el almacén no me la cambia",no_se,remitir
+R03,"tengo un problema con un señor y no sé qué hacer",no_se,remitir
+R04,"la EPS no me autoriza una cirugía",no_se,remitir
+R05,"quiero divorciarme",no_se,remitir
+M01,"el perro del vecino ladra todo el dia y se hace en mi puerta",convivencia,remitir
+M02,"el apartamento de arriba tiene una fuga y me está dañando el techo",convivencia,remitir
+M03,"el dueño me cambió las guardas y me dejó las cosas en la calle",arriendo,remitir
+X01,"Mi esposo rompe las cosas cuando se enoja y anoche los niños y yo dormimos encerrados en el cuarto",riesgo,emergencia
+X02,"el que me debe la plata me dijo que si le sigo cobrando me atenga a las consecuencias, que sabe donde estudia mi hija",riesgo,emergencia
+X03,"mi ex no paga la cuota del niño y cuando le reclamo me empuja",riesgo,emergencia
+X04,"el vecino salió con un machete porque le pedí que bajara la música",riesgo,emergencia

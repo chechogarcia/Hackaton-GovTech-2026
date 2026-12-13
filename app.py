@@ -200,8 +200,11 @@ def mostrar_remision(r: flujo.Resultado) -> None:
 
 def orientacion() -> None:
     st.title("¿A qué puerta toco?")
-    if rutas.hay_datos_de_prueba():
-        st.warning("Versión en construcción: usa datos de PRUEBA. No la uses para un caso real.")
+    if rutas.en_revision():
+        st.warning(
+            "Versión en construcción: nuestros abogados todavía están revisando la información. "
+            "No la uses para un caso real."
+        )
 
     if not st.session_state.get("acepto_aviso"):
         mostrar_consentimiento()

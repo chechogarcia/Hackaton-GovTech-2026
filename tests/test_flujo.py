@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from core import flujo, interprete, llm, rutas, ubicacion, validador
+from core import config, flujo, interprete, llm, rutas, ubicacion, validador
 
 
 def fila(id, categoria, subcategoria, condiciones=None, letra="A"):
@@ -173,10 +173,14 @@ def test_el_relato_no_queda_en_el_resultado(simular):
     assert "SECRETO" not in repr(flujo.iniciar("SECRETO no me pagan la cuota"))
 
 
-def test_tabla_real_bien_formada():
+def test_tabla_real_bien_formada(monkeypatch):
+    def cargar(nombre):
+        return json.loads((config.RAIZ / "data" / f"{nombre}.json").read_text(encoding="utf-8"))
+
+    monkeypatch.setattr(rutas, "cargar", cargar)
     filas = rutas.rutas()
     assert len({f["id"] for f in filas}) == len(filas)
-    columnas = set(fila("x", "y", "z"))
+    columnas = {*fila("x", "y", "z"), "aprobada"}
     preguntas = rutas.cargar("preguntas")
     for f in filas:
         assert set(f) == columnas, f["id"]
