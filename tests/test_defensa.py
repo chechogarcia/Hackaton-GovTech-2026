@@ -36,6 +36,26 @@ def test_no_cambia_el_lado(texto):
     assert not defensa.detectar(texto)
 
 
+@pytest.mark.parametrize("texto", [
+    "El dueño me notificó que me sube el arriendo 20%",
+    "Me llegó una notificación de la administración por el ruido de mi perro",
+    "Tengo una demanda de alimentos contra el papá de mi hijo y no paga",
+    "Me citaron a una audiencia de conciliación por el arriendo",
+    "El papá no quiso contestar la demanda de alimentos",
+])
+def test_un_aviso_cualquiera_no_desvia_la_ruta(monkeypatch, texto):
+    """Si el intérprete entendió el caso, una palabra como «notificó» no cambia la autoridad."""
+    monkeypatch.setattr(interprete, "interpretar", lambda _: interprete.Clasificacion(
+        "arriendo", rutas.NINGUNA, "alta", False, {}, recepcion="ninguno"))
+    assert flujo.iniciar(texto).motivo not in defensa.opciones()
+
+
+def test_sin_programas_solo_se_pega_texto(monkeypatch):
+    monkeypatch.setattr(lectura.sys, "platform", "linux")
+    monkeypatch.setattr(lectura.shutil, "which", lambda _: None)
+    assert not lectura.lee_archivos()
+
+
 def test_no_se_convierte_en_cobro(monkeypatch):
     def clasificar(_):
         return interprete.Clasificacion("deuda", "ejecutivo_singular_titulos", "alta", False,
@@ -105,6 +125,7 @@ def test_foto_y_pdf_escaneado_linux(monkeypatch):
 
 def test_pantalla(monkeypatch):
     monkeypatch.setattr(llm, "pedir_json", lambda *a: pytest.fail("No debe usar IA"))
+    monkeypatch.setattr(lectura, "lee_archivos", lambda: True)
     at = AppTest.from_file("../app.py", default_timeout=30).run()
     def pulsar(nombre):
         next(b for b in at.button if b.label.startswith(nombre)).click().run()
@@ -144,6 +165,8 @@ def test_pdf_real_con_texto():
     import shutil
     from fpdf import FPDF
 
+    if lectura.sys.platform == "win32":
+        pytest.skip("pdftotext para Windows no lee desde la entrada estándar")
     if not (shutil.which("pdftotext") or (lectura.sys.platform == "darwin" and shutil.which("swift"))):
         pytest.skip("Requiere Poppler o PDFKit")
     pdf = FPDF()

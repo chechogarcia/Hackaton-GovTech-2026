@@ -32,6 +32,8 @@ MOTIVOS = {
     "varias_rutas": "Varias autoridades posibles",
     "riesgo": "Señales de peligro",
     "persona": "Pidió hablar con una persona",
+    "recibi_demanda": "Recibió una demanda o notificación",
+    "me_denunciaron": "Recibió una denuncia",
 }
 
 ERROR_ACCESO = (

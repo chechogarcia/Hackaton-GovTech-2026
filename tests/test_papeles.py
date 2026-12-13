@@ -51,8 +51,9 @@ def test_un_papel_sin_clasificar_no_se_adivina():
 
 def test_la_peticion_conserva_los_datos_y_cambia_el_pedido():
     papel = papeles.faltantes(["El papel donde quedó la cuota"], set())[0]
-    p = papeles.empezar_peticion(papel, Peticion(entidad="Otra", nombre="N", cedula="1", hechos="viejo"))
-    assert (p.entidad, p.hechos, p.nombre, p.cedula) == ("", "", "N", "1")
+    p = papeles.empezar_peticion(papel, Peticion(entidad="Otra", nombre="N", cedula="1", hechos=["viejo"], celular="3", tipo_documento="CE"))
+    assert (p.entidad, p.hechos, p.nombre, p.cedula) == ("", [], "N", "1")
+    assert (p.celular, p.tipo_documento) == ("3", "CE")
     assert [x.texto for x in p.pedidos] == [papel["pedido"]]
 
 

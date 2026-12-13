@@ -102,6 +102,12 @@ Cuando a la persona le falta un papel o una información que tiene una entidad, 
 
 Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato, basado en el modelo de PQR del equipo, lo aprobó el abogado Esteban Arce ese mismo día.
 
+## Si recibiste una demanda o una denuncia
+
+Quien recibe una demanda o una denuncia no necesita la ruta de quien reclama. La app le explica con calma qué hacer hoy y dónde pedir un abogado gratis ([`data/defensa.json`](data/defensa.json)). Se llega con dos botones de la pantalla inicial, desde la lista sin IA o al contar el problema. Una frase clara, como «me demandaron», siempre lleva aquí. Si la persona solo habla de un aviso o una citación, decide la IA que interpreta el relato, porque puede venir de un arrendador o de una empresa.
+
+Un lector opcional explica las palabras de un documento con un glosario fijo, sin IA. No dice cuándo vence un plazo. Siempre se puede pegar el texto; las fotos y los PDF solo aparecen si el servidor tiene Tesseract y Poppler. **Los abogados todavía deben aprobar esta guía**, y la pantalla lo dice. Más detalles en [`docs/defensa.md`](docs/defensa.md).
+
 ## Cómo elige la sede
 
 La app no manda a todo el mundo al mismo sitio. El código (no la IA) compara 4.274 lugares gratuitos de los 1.122 municipios del país, tomados de datos abiertos de MinJusticia, ICBF, MinTIC, MEN y la Defensoría, y reunidos por los abogados del equipo. Elige en este orden:
@@ -121,7 +127,7 @@ Muestra la mejor opción con su motivo y hasta dos alternativas. Si en el munici
 | Categoría correcta | 63 de 63 |
 | Ruta correcta | 63 de 63 |
 | Riesgos detectados | 14 de 14 |
-| Explicaciones rechazadas por el verificador | 3 de 50; en esos casos se muestra la ficha sin el texto de la IA |
+| Explicaciones rechazadas por el verificador | 1 de 49; en esos casos se muestra la ficha sin el texto de la IA |
 | Tiempo promedio por caso | 5 segundos |
 
 **Relatos que la app no conocía:** los abogados escribieron aparte 30 relatos ([`data/casos_abogados.csv`](data/casos_abogados.csv)). La primera vez que la app los vio, acertó la ruta en 28 de 30 según el script. Después corregimos una falsa alarma de peligro («no me ha amenazado») y hoy acierta 29 de 30. En el que falta, los abogados esperaban que la app remitiera de una vez a una persona, y la app hace primero una pregunta. En otros dos muestra los contactos de emergencia aunque los abogados no los marcaron como riesgo: una persona a la que le cambiaron la chapa y otra a la que no le entregan la insulina. Esas rutas sí fueron las esperadas.

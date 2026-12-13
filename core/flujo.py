@@ -127,7 +127,7 @@ def iniciar(relato: str, *, seleccion: str = "") -> Resultado:
     if proteccion or interprete.hay_alerta(relato, sin=(interprete.ACCIDENTES,)):
         c.solo_accidente = False
     if not (proteccion or c.autolesion):
-        clave = recibida or c.recepcion
+        clave = seleccion or defensa.detectar(relato, seguro=True) or c.recepcion
         if clave in defensa.opciones():
             return recibir(clave, c.riesgo, c.datos)
     return _avanzar(c, [])

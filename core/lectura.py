@@ -52,6 +52,13 @@ def explicar(texto: str) -> Hoja:
     return Hoja(resumen.strip(), ideas, tuple(marcas)[:12])
 
 
+def lee_archivos() -> bool:
+    """Las fotos y los PDF necesitan programas del servidor. Sin ellos, solo se ofrece pegar el texto."""
+    if sys.platform == "darwin" and shutil.which("swift"):
+        return True
+    return all(shutil.which(p) for p in ("tesseract", "pdftotext", "pdftoppm"))
+
+
 def _ejecutar(orden: list[str], datos: bytes, segundos: int = 12) -> bytes:
     return subprocess.run(orden, input=datos, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           timeout=segundos, check=True).stdout

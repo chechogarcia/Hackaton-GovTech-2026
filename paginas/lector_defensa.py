@@ -6,13 +6,15 @@ from core import documentos, lectura, rutas
 
 def mostrar(clave: str) -> None:
     st.subheader("¿Quieres entender el documento?")
-    st.write("Puedes tomar una foto, subir hasta 6 fotos o un PDF, o copiar un fragmento. "
-             "Explicamos las palabras que reconocemos y señalamos fechas para revisar.")
+    st.write(("Puedes tomar una foto, subir hasta 6 fotos o un PDF, o copiar un fragmento. "
+              if lectura.lee_archivos() else "Copia aquí la parte que no entiendes. ")
+             + "Explicamos las palabras que reconocemos y señalamos fechas para revisar.")
     st.caption("Es opcional. Tapa nombres, firmas, direcciones, números de documento, códigos y datos de otras "
                "personas. El servidor lee el archivo en memoria. No lo enviamos a una IA ni al pasaporte.")
     if not st.checkbox("Quiero que CercanIA lea una copia sin datos personales"):
         return
-    modo = st.radio("¿Cómo quieres compartirlo?", ["Fotos o PDF", "Cámara", "Pegar texto"], horizontal=True)
+    modos = ["Fotos o PDF", "Cámara", "Pegar texto"] if lectura.lee_archivos() else ["Pegar texto"]
+    modo = st.radio("¿Cómo quieres compartirlo?", modos, horizontal=True)
     archivos, texto = [], ""
     with st.form("lector_defensa", clear_on_submit=True):
         if modo == "Fotos o PDF":

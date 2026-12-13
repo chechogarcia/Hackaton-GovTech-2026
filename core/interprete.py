@@ -21,7 +21,9 @@ Reglas:
 - En "recepcion" identifica si la persona recibió una demanda o aviso judicial
   (recibi_demanda) o relata una denuncia penal en su contra (me_denunciaron).
   Si quiere reclamar, denunciar a alguien, solo teme que suceda o es otro asunto,
-  usa "ninguno". Clasifica el riesgo de forma independiente.
+  usa "ninguno". Un aviso del arrendador, la administración, una empresa o un centro de
+  conciliación no es un aviso judicial: usa "ninguno". Si fue la persona quien demandó o
+  denunció, usa "ninguno". Clasifica el riesgo de forma independiente.
 - Elige la categoría según el problema central que la persona quiere resolver.
 - Usa "no_se" si el problema no encaja en ninguna categoría, o si el relato es tan ambiguo
   que tendrías que adivinar. No fuerces una categoría parecida.
