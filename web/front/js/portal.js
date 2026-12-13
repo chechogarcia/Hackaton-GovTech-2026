@@ -53,6 +53,7 @@ const PERIODOS = {
 
 // ---------- Estado ----------
 let raiz, lienzo, titulo, chip, sub, alcance, barraPestanas, contenido, zonaMapa, globo, avisoLateral, usuario, botonOir;
+let barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null;
 let ctx = null;
 let vista = null; // 'consultas' | 'zonas' | 'guia'
 let pestana = 'resumen';
@@ -110,9 +111,10 @@ function construir(contenedor) {
   titulo = h('h1', { tabindex: '-1' });
   chip = h('span', { class: 'chip-simulado', hidden: true, tabindex: '0', 'data-globo': 'Datos de prueba para la demostración. No describen casos reales.' }, h('i'), 'Datos simulados');
   sub = h('p', { class: 'lienzo__sub' });
+  chipFuente = h('span', { class: 'chip-fuente', hidden: true, tabindex: '0', 'data-globo': 'Rama Judicial, Policía Nacional, MinJusticia y DANE, 2025.' }, ico('escudo'), 'Datos oficiales 2025');
   alcance = h('div', { class: 'alcance' });
   const cabeza = h('header', { class: 'lienzo__cabeza' },
-    h('div', { class: 'lienzo__titulos' }, h('div', { class: 'lienzo__fila' }, titulo, chip), sub),
+    h('div', { class: 'lienzo__titulos' }, h('div', { class: 'lienzo__fila' }, titulo, chip, chipFuente), sub),
     alcance);
 
   barraPestanas = h('div', { class: 'pestanas', role: 'tablist', 'aria-label': 'Vistas del tablero' });
@@ -124,8 +126,18 @@ function construir(contenedor) {
   }
 
   contenido = h('div', { class: 'contenido' });
-  zonaMapa = h('section', { class: 'panel mapa-t', hidden: true, 'aria-label': 'Mapa de zonas calientes' });
-  lienzo = h('div', { class: 'lienzo' }, cabeza, barraPestanas, contenido, zonaMapa);
+  // Zonas calientes: el mapa es solo el territorio; las cifras, la leyenda y la ficha son del tablero.
+  barraMetricas = h('div', { class: 'pestanas', role: 'tablist', 'aria-label': 'Cifra del mapa', hidden: true });
+  escenario = h('section', { class: 'panel escenario', 'aria-label': 'Mapa de zonas calientes' });
+  fichaMapa = h('aside', { class: 'panel ficha-mapa', 'data-leer': '', 'aria-live': 'polite' });
+  zonaMapa = h('div', { class: 'zonas', hidden: true }, escenario, fichaMapa);
+  lienzo = h('div', { class: 'lienzo' }, cabeza, barraPestanas, barraMetricas, contenido, zonaMapa);
+  window.addEventListener('message', (e) => {
+    if (!marcoMapa || e.source !== marcoMapa.contentWindow || !e.data || e.data.tipo !== 'cercania-mapa') return;
+    if (e.data.evento === 'estado') { mapaEstado = e.data.estado; pintarMapa(); }
+    else if (e.data.evento === 'sobre') marcarFila(e.data.pieza);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vista === 'zonas') mandarMapa('atras'); });
   raiz = h('div', { class: 'tablero' }, lateral, lienzo, globo);
   contenedor.replaceChildren(raiz);
   activarGlobos();
@@ -158,6 +170,8 @@ function pintar() {
   pintarLateral(d, dentro);
 
   zonaMapa.hidden = vista !== 'zonas';
+  barraMetricas.hidden = vista !== 'zonas' || !mapaEstado;
+  chipFuente.hidden = vista !== 'zonas';
   barraPestanas.hidden = !(vista === 'consultas' && dentro && d.suficientes);
   for (const [id, b] of Object.entries(botonesPestana)) b.setAttribute('aria-selected', String(id === pestana));
   chip.hidden = !(dentro && d.simulados && vista === 'consultas');
@@ -168,7 +182,8 @@ function pintar() {
   if (vista === 'zonas') {
     titulo.textContent = 'Zonas calientes';
     sub.textContent = 'Dónde la justicia queda lejos, con datos oficiales de 2025. Toca un departamento para ver sus municipios.';
-    contenido.replaceChildren(h('p', { class: 'solo-lector' }, 'Zonas calientes. Mapa de Colombia con el índice de zona caliente por departamento y municipio. Mezcla demanda de justicia, distancia a la ayuda legal gratuita y hogares sin internet, con datos oficiales de 2025.'));
+    contenido.replaceChildren(h('p', { class: 'solo-lector' }, 'Mapa de Colombia por departamento y municipio, con datos oficiales de 2025. La ficha de al lado dice las cifras del lugar elegido.'));
+    contenido.removeAttribute('data-leer');
     asegurarMapa();
     return;
   }
@@ -232,8 +247,121 @@ function pintarLateral(d, dentro) {
 }
 
 function asegurarMapa() {
-  if (zonaMapa.firstChild) return;
-  zonaMapa.append(h('iframe', { src: 'mapa/index.html?embebido', title: 'Mapa de zonas calientes de justicia en Colombia' }));
+  if (marcoMapa) return;
+  marcoMapa = h('iframe', { src: 'mapa/index.html?embebido', title: 'Mapa de zonas calientes de justicia en Colombia' });
+  escenario.append(marcoMapa);
+  fichaMapa.replaceChildren(h('p', { class: 'ficha-mapa__espera' }, 'Cargando el mapa…'));
+}
+
+function mandarMapa(accion, valor = null) {
+  if (marcoMapa && marcoMapa.contentWindow) marcoMapa.contentWindow.postMessage({ tipo: 'cercania-mapa', accion, valor }, location.origin);
+}
+
+/** Lo que cuenta el mapa se dibuja con los componentes del tablero: pestañas, ruta, leyenda y ficha. */
+function pintarMapa() {
+  const m = mapaEstado;
+  if (!m) return;
+  if (vista === 'zonas') barraMetricas.hidden = false;
+  barraMetricas.replaceChildren(...m.metricas.map((x) => {
+    const b = h('button', { type: 'button', role: 'tab', 'aria-selected': String(x.id === m.metrica), 'data-globo': `${x.desc}.` }, x.corto);
+    b.addEventListener('click', () => { if (x.id !== m.metrica) mandarMapa('metrica', x.id); });
+    return b;
+  }));
+
+  const M = m.metricas.find((x) => x.id === m.metrica);
+  const ruta = h('nav', { class: 'escenario__ruta', 'aria-label': 'Dónde estás en el mapa' }, ...m.ruta.flatMap((r, i) => {
+    const ultimo = i === m.ruta.length - 1;
+    const b = h('button', { type: 'button', 'aria-current': ultimo ? 'location' : null, disabled: ultimo ? '' : null }, r.nombre);
+    if (!ultimo && r.ir) b.addEventListener('click', () => mandarMapa('ir', r.ir));
+    return i ? [h('span', { class: 'escenario__sep', 'aria-hidden': 'true' }, '/'), b] : [b];
+  }));
+  const rampa = `linear-gradient(90deg, ${m.rampa.map((c, i) => `${c} ${Math.round((i / (m.rampa.length - 1)) * 100)}%`).join(', ')})`;
+  const leyenda = h('div', { class: 'escenario__leyenda', 'data-globo': `${M.largo}: ${M.desc.toLowerCase()}.` },
+    h('span', {}, 'Menos'), h('span', { class: 'escenario__rampa', style: `background:${rampa}` }), h('span', {}, 'Más urgente'));
+  const ayuda = h('p', { class: 'escenario__ayuda' }, m.nivel === 'pais' ? 'Toca un departamento · arrastra para girar' : 'Toca un municipio · Esc para volver');
+  for (const viejo of escenario.querySelectorAll('.escenario__ruta, .escenario__leyenda, .escenario__ayuda')) viejo.remove();
+  escenario.append(ruta, leyenda, ayuda);
+
+  const cambioNivel = mapaNivel !== `${m.nivel}:${m.ruta.map((r) => r.nombre).join('/')}`;
+  mapaNivel = `${m.nivel}:${m.ruta.map((r) => r.nombre).join('/')}`;
+  fichaMapa.replaceChildren(...fichaDelMapa(m));
+  if (cambioNivel && !reducido) { fichaMapa.classList.remove('entra'); void fichaMapa.offsetWidth; fichaMapa.classList.add('entra'); }
+  chipFuente.setAttribute('data-globo', `Fuentes: ${m.fuente}`);
+}
+
+function fichaDelMapa(m) {
+  const f = m.ficha;
+  const cabeza = h('div', { class: 'ficha-mapa__cabeza' },
+    h('p', { class: 'ficha-mapa__kicker' }, f.kicker),
+    h('h2', {}, f.titulo),
+    h('p', { class: 'ficha-mapa__cifra' }, h('span', { class: 'num' }, f.cifra), h('small', {}, f.unidad)),
+    f.comparado ? h('p', { class: `comparado comparado--${f.comparado.tono}` }, f.comparado.tono === 'igual' ? null : ico(f.comparado.tono === 'alto' ? 'arriba' : 'abajo'), f.comparado.texto) : null);
+
+  const stats = h('dl', { class: `ficha-mapa__stats${f.stats.length > 4 ? ' ficha-mapa__stats--largo' : ''}` },
+    ...f.stats.map((x) => h('div', { class: x.alerta ? 'alerta' : null }, h('dt', {}, x.nombre), h('dd', { class: 'num' }, x.valor))));
+
+  const partes = [cabeza, repartoMapa(m), stats];
+  if (f.nota) partes.push(h('p', { class: 'nota-t ficha-mapa__nota' }, f.nota));
+  if (f.lista) {
+    const lista = h('ol', { class: 'ranking' }, ...f.lista.map((x, i) => {
+      const b = h('button', { type: 'button', 'data-pieza': x.pieza },
+        h('span', { class: 'ranking__puesto num' }, String(i + 1)),
+        h('span', { class: 'ranking__nombre' }, x.nombre),
+        h('span', { class: 'ranking__barra' }, h('i', { style: `width:${(x.ancho * 100).toFixed(1)}%;background:${x.color}` })),
+        h('span', { class: 'ranking__valor num' }, x.valor));
+      b.addEventListener('pointerenter', () => mandarMapa('resaltar', x.pieza));
+      b.addEventListener('focus', () => mandarMapa('resaltar', x.pieza));
+      b.addEventListener('click', () => mandarMapa('pieza', x.pieza));
+      return h('li', {}, b);
+    }));
+    lista.addEventListener('pointerleave', () => mandarMapa('resaltar', null));
+    partes.push(h('div', { class: 'ficha-mapa__lista' },
+      h('div', { class: 'ficha-mapa__lista-cabeza' }, h('h3', {}, f.listaTitulo), h('span', { class: 'tenue' }, `${f.lista.length} · de más a menos`)),
+      lista));
+  } else {
+    const volver = h('button', { type: 'button', class: 't-boton t-boton--secundario' }, ico('atras'), `Volver a ${m.ruta[1].nombre}`);
+    volver.addEventListener('click', () => mandarMapa('ir', 'dpto'));
+    partes.push(volver);
+  }
+  return partes;
+}
+
+/** Los 1.120 municipios repartidos de menos a más urgente, con el color del mapa. */
+function repartoMapa(m) {
+  const r = m.reparto;
+  const W = 320, H = 64, n = r.bins.length, paso = W / n, max = Math.max(...r.bins.map((b) => b.n), 1);
+  const alto = (v) => (v ? Math.max(2, (Math.sqrt(v) / Math.sqrt(max)) * H) : 0);
+  const svg = h('svg', { viewBox: `0 0 ${W} ${H + 2}`, class: 'reparto-mapa__svg', 'aria-hidden': 'true', preserveAspectRatio: 'none' });
+  r.bins.forEach((b, i) => {
+    const x = i * paso + 1, w = paso - 2;
+    const apagado = (r.sel && b.sel === 0) || (r.marca != null && i !== r.marca);
+    svg.append(h('rect', { x, y: H - alto(b.n), width: w, height: alto(b.n), rx: 1.5, fill: b.color, opacity: r.sel || r.marca != null ? (apagado ? 0.22 : 0.4) : 1 }));
+    if (r.sel && b.sel) svg.append(h('rect', { x, y: H - alto(b.sel), width: w, height: alto(b.sel), rx: 1.5, fill: b.color }));
+  });
+  if (r.marca != null) {
+    const x = r.marca * paso + paso / 2;
+    svg.append(h('rect', { x: r.marca * paso + 1, y: H - alto(r.bins[r.marca].n), width: paso - 2, height: alto(r.bins[r.marca].n), rx: 1.5, fill: r.bins[r.marca].color }));
+    svg.append(h('line', { x1: x, x2: x, y1: 0, y2: H, class: 'reparto-mapa__marca' }));
+  }
+  const titulo = r.marca != null ? `Dónde queda entre los ${num(r.total)} municipios`
+    : r.sel ? `Sus municipios entre los ${num(r.total)} del país` : `Cómo se reparten los ${num(r.total)} municipios`;
+  return h('figure', { class: 'reparto-mapa' },
+    h('figcaption', {}, titulo),
+    svg,
+    h('div', { class: 'reparto-mapa__eje' }, h('span', {}, 'Menos urgente'), h('span', {}, 'Más urgente')));
+}
+
+function marcarFila(pieza) {
+  for (const b of fichaMapa.querySelectorAll('.ranking button.en-foco')) b.classList.remove('en-foco');
+  if (!pieza) return;
+  const b = fichaMapa.querySelector(`.ranking button[data-pieza="${CSS.escape(pieza)}"]`);
+  if (!b) return;
+  b.classList.add('en-foco');
+  const caja = b.closest('.ficha-mapa__lista');
+  if (caja) {
+    const rb = b.getBoundingClientRect(), rc = caja.getBoundingClientRect();
+    if (rb.top < rc.top + 40 || rb.bottom > rc.bottom) caja.scrollTo({ top: caja.scrollTop + rb.top - rc.top - rc.height / 2 + rb.height / 2, behavior: reducido ? 'instant' : 'smooth' });
+  }
 }
 
 function pintarAlcance(d) {

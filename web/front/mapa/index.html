@@ -6,7 +6,7 @@
 <title>cercanIA · Dónde se necesita la justicia (prototipo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--crema:#F6F0E4;--papel:#FFFDF8;--verde:#075638;--bosque:#063D2A;--salvia:#A9BDA8;--naranja:#C8795B;--suave:#4E6355;--borde:rgba(6,61,42,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,16 +73,13 @@ canvas#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;outlin
 .pie b{color:var(--papel);font-weight:600}
 .cargando{position:fixed;inset:0;display:grid;place-items:center;z-index:9;color:var(--suave);font:500 15px Inter;background:var(--crema);transition:opacity .6s}
 .lil-gui.root{--background-color:#FCFCF4;--text-color:#053B29;--title-background-color:#F5EEE2;--title-text-color:#053B29;--widget-color:#E9EEE4;--hover-color:#DCE5D6;--focus-color:#C9D6C4;--number-color:#CA6A38;--string-color:#065536;--font-family:Inter,system-ui,sans-serif;border-radius:12px;overflow:hidden;top:18px!important;right:28px!important;box-shadow:0 20px 40px -24px rgba(5,59,41,.45)}
-/* Dentro del portal de la web nueva: sin título propio, sin ola ni controles de ajuste */
-body.embebido .titular small,body.embebido .ola,body.embebido .vineta,body.embebido .lil-gui{display:none!important}
-body.embebido .titular{top:22px;left:26px}
-body.embebido .migas{margin-top:0;font-size:30px}
-body.embebido .ficha{top:16px;right:16px;width:316px;max-height:calc(100% - 64px);padding:20px 20px 16px;box-shadow:none}
-body.embebido .pie{color:var(--suave);bottom:14px;left:26px;right:26px}
-body.embebido .pie b{color:var(--bosque)}
-body.embebido .pie span:first-child{display:none}
-body.embebido .pie{justify-content:flex-start;max-width:calc(100% - 380px)}
-@media (max-width:720px){body.embebido .ficha{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:34%;padding:14px 16px 12px}body.embebido .migas{font-size:24px}body.embebido .titular{left:16px;top:14px;max-width:calc(100% - 32px)}body.embebido .pie{display:none}}
+/* Dentro del portal: el portal pone el título, las cifras, la leyenda y la ficha. Aquí queda solo el territorio. */
+body.embebido .titular,body.embebido .ficha,body.embebido .pie,body.embebido .ola,body.embebido .vineta,body.embebido .lil-gui{display:none!important}
+body.embebido .tip{background:#1D2520;color:#F6F0E4;border-radius:9px;padding:7px 11px;font:400 12.5px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
+body.embebido .tip span{font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:-.02em;opacity:.8}
+body.embebido .etq .txt{font:600 13px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#1D2520}
+body.embebido .etq .txt span{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;letter-spacing:-.03em}
+body.embebido .cargando{font:500 14px Inter,system-ui,sans-serif;color:#646C64}
 </style>
 <script type="importmap">
 {"imports":{
@@ -135,6 +132,8 @@ const estilo = {
   fondo: '#F6F0E4', bajo: '#DCE8DC', medio: '#F3EDE0', arena: '#EBCDA4', alto: '#C8795B', cumbre: '#A24E2E', tinta: '#063D2A',
   altoPiezas: 1, linea: .62, rayado: .2, muro: .8, luzAz: 320, luzAlt: 55, sombras: true, sombraOp: .1, vel: 1,
 };
+const EMBEBIDO = document.body.classList.contains('embebido');
+if (EMBEBIDO) estilo.fondo = '#F5F2EB';
 const tweens = [];
 function tween(obj, key, to, { dur = 900, delay = 0, ease = E.inOut, done } = {}) {
   for (let i = tweens.length - 1; i >= 0; i--) if (tweens[i].obj === obj && tweens[i].key === key) tweens.splice(i, 1);
@@ -402,8 +401,8 @@ const capaDe = d => capas[d.id] ??= new Capa(d.mpios, Math.max(d.R, 5) * .0012, 
 // ---------- cámara ----------
 function encuadre(b, elev = 50, hmax = 0, az = -14) {
   const A = innerWidth / innerHeight, f = THREE.MathUtils.degToRad(camera.fov) / 2, el = THREE.MathUtils.degToRad(elev);
-  const panel = innerWidth > 640 ? ($('#ficha').offsetWidth || 350) + 50 : 0, arriba = document.body.classList.contains('embebido') ? 128 : 150, abajo = document.body.classList.contains('embebido') ? (innerWidth <= 720 ? ($('#ficha').offsetHeight || 220) + 28 : 44) : 96;  // deja libre el espacio de la ficha
-  const util = (innerWidth - panel - 60) / innerWidth, utilV = (innerHeight - arriba - abajo) / innerHeight;
+  const panel = EMBEBIDO ? 0 : innerWidth > 640 ? ($('#ficha').offsetWidth || 350) + 50 : 0, arriba = EMBEBIDO ? 70 : 150, abajo = EMBEBIDO ? 64 : 96;  // deja libre el espacio de la ficha
+  const util = (innerWidth - panel - (EMBEBIDO ? 24 : 60)) / innerWidth, utilV = (innerHeight - arriba - abajo) / innerHeight;
   const azr = THREE.MathUtils.degToRad(az), ca = Math.abs(Math.cos(azr)), sa = Math.abs(Math.sin(azr));
   const halfW = (b.w * ca + b.h * sa) / 2 * 1.06, halfD = (b.w * sa + b.h * ca) / 2 * 1.06;
   const dV = (halfD * Math.sin(el) + hmax * Math.cos(el) * .6) / (Math.tan(f) * utilV);
@@ -554,6 +553,7 @@ function ui() {
   clearTimeout(ui.t);
   ui.t = setTimeout(() => { ficha.innerHTML = contenidoFicha(); ficha.scrollTop = 0; ficha.classList.remove('oculta'); }, 420);
   etqLista = null;
+  avisar({ evento: 'estado', estado: estadoMapa() });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ir],[data-pieza],[data-metrica]');
@@ -568,6 +568,78 @@ document.addEventListener('click', e => {
   }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') atras(); });
+
+// ---------- puente con el portal (solo embebido) ----------
+// El portal dibuja la ficha con sus propios componentes; el mapa le cuenta qué se ve y obedece sus clics.
+function avisar(msg) { if (EMBEBIDO) parent.postMessage({ tipo: 'cercania-mapa', ...msg }, location.origin); }
+const hex = t => '#' + rampa(t).getHexString(THREE.SRGBColorSpace);
+const suma = (ms, k) => ms.reduce((a, m) => a + (m.v[k] || 0), 0);
+function comparar(v, nat) {
+  if (metrica === 'dem' || v == null || !nat) return null;
+  const r = v / nat - 1;
+  if (Math.abs(r) < .03) return { texto: 'Igual al promedio del país', tono: 'igual' };
+  return { texto: `${Math.round(Math.abs(r) * 100)} % ${r > 0 ? 'más alto' : 'más bajo'} que el país`, tono: r > 0 ? 'alto' : 'bajo' };
+}
+function statsDe(ms) {
+  const sinCasa = ms.filter(m => !m.v.casas).length;
+  return [['Demanda 2025', entero(suma(ms, 'dem'))], ['Juzgados', entero(suma(ms, 'juz'))], ['Casas de justicia', entero(suma(ms, 'casas'))],
+    ['Sin casa de justicia', `${entero(sinCasa)} de ${entero(ms.length)}`, sinCasa / ms.length > .5]].map(([nombre, valor, alerta]) => ({ nombre, valor, alerta: !!alerta }));
+}
+function listaDe(items) {
+  const l = items.filter(h => h.val != null).sort((a, b) => b.val - a.val), tope = Math.max(1e-9, l[0]?.val || 0);
+  return l.map(h => ({ pieza: `${h.nivel}:${h.id}`, nombre: h.nombre, valor: fmtV(metrica, h.val), ancho: h.val / tope, color: hex(h.t) }));
+}
+function repartoMpios() {
+  const N = 32, bins = Array.from({ length: N }, (_, i) => ({ n: 0, sel: 0, color: hex((i + .5) / N) }));
+  const bin = t => Math.min(N - 1, Math.floor(t * N));
+  for (const m of mpios) if (m.val != null) { const b = bins[bin(m.t)]; b.n++; if (dptoActual && m.padre === dptoActual) b.sel++; }
+  return { bins, marca: mpioActual && mpioActual.val != null ? bin(mpioActual.t) : null, total: mpios.filter(m => m.val != null).length, sel: dptoActual ? dptoActual.nombre : null };
+}
+function estadoMapa() {
+  const M = METRICAS[metrica], nat = agregado(metrica, mpios);
+  const ruta = [{ ir: 'pais', nombre: 'Colombia' }];
+  if (dptoActual) ruta.push({ ir: 'dpto', nombre: dptoActual.nombre });
+  if (mpioActual) ruta.push({ ir: null, nombre: mpioActual.nombre });
+  let ficha;
+  if (nivel === 'pais') {
+    ficha = { kicker: 'Colombia, 2025', titulo: M.largo, cifra: fmtV(metrica, nat), unidad: M.unidadPais,
+      nota: `${entero(mpios.length)} municipios y ${entero(suma(mpios, 'dem'))} procesos y solicitudes en el año.`,
+      stats: statsDe(mpios), listaTitulo: 'Departamentos', lista: listaDe(dptos) };
+  } else if (nivel === 'dpto') {
+    const d = dptoActual;
+    ficha = { kicker: `Departamento, puesto ${d.rank} de ${dptos.length}`, titulo: d.nombre, cifra: fmtV(metrica, d.val), unidad: M.unidad,
+      comparado: comparar(d.val, nat), stats: statsDe(d.mpios), listaTitulo: 'Municipios', lista: listaDe(d.mpios) };
+  } else {
+    const m = mpioActual;
+    ficha = { kicker: `Municipio de ${dptoActual.nombre}`, titulo: m.nombre, cifra: fmtV(metrica, m.val), unidad: M.unidad,
+      comparado: comparar(m.val, nat), nota: `Puesto ${entero(m.rank)} de ${entero(mpios.length)} municipios. En naranja, lo que está en el cuarto más alto del país. Población: censo 2018; distancias en línea recta.`,
+      stats: STATS.map(([k, n]) => ({ nombre: n, valor: fmtV(k, m.v[k]), alerta: P75[k] != null && m.v[k] != null && m.v[k] >= P75[k] && m.v[k] > 0 })) };
+  }
+  return { nivel, metrica, metricas: Object.entries(METRICAS).map(([id, X]) => ({ id, corto: X.corto, largo: X.largo, desc: X.desc })),
+    ruta, ficha, reparto: repartoMpios(), rampa: PARADAS.map(hex), fuente: datos.fuente };
+}
+function resaltar(clave) {
+  const [tipo, id] = (clave || ':').split(':');
+  const capa = tipo === 'dpto' ? nacional : dptoActual ? capaDe(dptoActual) : null;
+  const p = tipo === 'dpto' ? dptos.find(d => d.id === id) : dptoActual?.mpios.find(m => m.id === id);
+  for (const c of [nacional, ...Object.values(capas)]) { if (c.hover >= 0) tween(c.lev, c.hover, 0, { dur: 320, ease: E.out }); c.hover = -1; }
+  if (p && capa) { capa.hover = p.idx; tween(capa.lev, p.idx, 1, { dur: 260, ease: E.out }); }
+  sobre = p || null; pedir();
+}
+if (EMBEBIDO) addEventListener('message', e => {
+  if (e.source !== parent || e.origin !== location.origin || e.data?.tipo !== 'cercania-mapa') return;
+  const { accion, valor } = e.data;
+  if (accion === 'metrica' && METRICAS[valor]) cambiarMetrica(valor);
+  else if (accion === 'atras') atras();
+  else if (accion === 'ir') { if (valor === 'pais' && nivel !== 'pais') irPais(); else if (valor === 'dpto' && nivel === 'mpio') salirMpio(); }
+  else if (accion === 'pieza') {
+    const [tipo, id] = String(valor).split(':');
+    if (tipo === 'dpto') { const d = dptos.find(x => x.id === id); if (d && d !== dptoActual) entrarDpto(d); else if (d && nivel === 'mpio') salirMpio(); }
+    else { const m = dptoActual?.mpios.find(x => x.id === id); if (m && m !== mpioActual) entrarMpio(m); }
+  }
+  else if (accion === 'resaltar') resaltar(valor);
+  else if (accion === 'estado') avisar({ evento: 'estado', estado: estadoMapa() });
+});
 
 // ---------- etiquetas: las tres piezas más altas ----------
 const CHISPA = '<svg viewBox="0 0 24 24"><path d="M3 13 L9 16"/><path d="M8 3 L12 10"/><path d="M20 4 L16 11"/></svg>';
@@ -622,6 +694,7 @@ function moverPuntero(e) {
     for (const c of [nacional, ...Object.values(capas)]) { if (c.hover >= 0) tween(c.lev, c.hover, 0, { dur: 320, ease: E.out }); c.hover = -1; }
     if (h) { h.capa.hover = p.idx; tween(h.capa.lev, p.idx, 1, { dur: 260, ease: E.out }); }
     sobre = p; pedir();
+    avisar({ evento: 'sobre', pieza: p ? `${p.nivel}:${p.id}` : null });
   }
   lienzo.style.cursor = p ? 'pointer' : 'grab';
   tip.style.opacity = p ? 1 : 0;
