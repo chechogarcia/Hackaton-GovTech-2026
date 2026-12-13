@@ -15,6 +15,7 @@ CercanIA es un servicio **gratis** que te orienta. Te dice a dónde ir, qué ped
 ### Qué datos usamos
 
 - **Lo que cuentas, escrito o con tu voz.** Para entender tu problema. **No lo guardamos.**
+- **Los documentos que descargas.** Para que los lleves a donde vas. Si agregas lo que pasó, ese texto no va a la inteligencia artificial. **No guardamos** los documentos ni se los enviamos a nadie: tú decides a quién se los muestras.
 - **Tu municipio o localidad, si lo dices.** Para mostrarte la sede que más te conviene. Solo lo guardamos si aceptas las estadísticas; en WhatsApp, también mientras dura la conversación.
 - **El tipo de problema y tu municipio, sin saber quién eres.** Para las estadísticas, **solo si aceptas**. Los guardamos sin límite de tiempo, porque nadie puede saber que son tuyos.
 - **Tu pasaporte, solo si aceptas.** Tu número de WhatsApp, la lista de tus orientaciones y los radicados que agregues. Lo guardamos hasta que lo borres.

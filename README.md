@@ -21,7 +21,8 @@ La persona escribe, o cuenta con su voz, por ejemplo: *"Mi vecino pone música h
 - **por qué**, con la norma citada y su texto;
 - qué hacer antes, qué llevar, si puede avanzar sin salir de casa y cómo llegar;
 - si necesita abogado y cómo conseguirlo gratis;
-- su siguiente paso.
+- su siguiente paso;
+- en la web, dos documentos PDF para llevar: sus pasos en lenguaje claro y un resumen para quien la atienda.
 
 Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta violencia o peligro, muestra **primero** los contactos de emergencia.
 
@@ -71,6 +72,17 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 **Si la persona habla de hacerse daño,** la app no muestra ninguna ruta legal, solo las líneas 106 y 123, y no guarda esa consulta en las estadísticas ni en el pasaporte.
 
+## Documentos para llevar
+
+Cuando hay una ruta clara, la web ofrece dos PDF ([`core/documentos.py`](core/documentos.py)):
+
+| Documento | Para quién | Qué trae |
+| --- | --- | --- |
+| Mis pasos | La persona | A dónde ir, qué decir, qué llevar y qué hacer si no funciona, en lenguaje claro |
+| Resumen del caso | Quien la atiende | Datos que dio la persona, competencia y su fundamento, normas, requisito previo y soportes |
+
+Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. Por ahora no se envían por WhatsApp ni a las entidades.
+
 ## Cómo elige la sede
 
 La app no manda a todo el mundo al mismo sitio. El código (no la IA) compara 4.274 lugares gratuitos de los 1.122 municipios del país, tomados de datos abiertos de MinJusticia, ICBF, MinTIC, MEN y la Defensoría, y reunidos por los abogados del equipo. Elige en este orden:
@@ -108,6 +120,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
+- Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad.
 - El pasaporte se puede descargar desde la web y borrar por completo, desde la web o desde WhatsApp.
 - El panel solo muestra datos agregados. Los grupos con menos de 10 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
 - Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.
@@ -119,6 +132,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 | Orientación en web y WhatsApp | Real |
 | Tabla de 43 rutas | Preparada por los abogados del equipo y firmada por el abogado Esteban Arce el 13 de diciembre. Si a alguna fila le falta la firma, la app muestra el aviso "Versión en construcción". |
 | Textos de consentimiento | Aprobados por los abogados el 13 de diciembre, salvo el aviso de voz. Falta nombrar al responsable de los datos y un correo de contacto. |
+| Documentos PDF | Reales. Formato pendiente de aprobación de los abogados. |
 | Datos del panel | **Simulados** para la demostración, con un aviso visible |
 | Estado de procesos judiciales | Consulta real a la Rama Judicial por medio de Croma |
 | Código de acceso al pasaporte | Llega por WhatsApp. Si `DEMO_MODE` está activo, aparece en pantalla con un aviso de "Modo demostración". |
@@ -136,6 +150,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - **FastAPI** en Render para el bot, con **Kapso** como conexión con WhatsApp.
 - **Claude API** con salidas estructuradas.
 - **PostgreSQL** en Supabase.
+- **fpdf2** para crear los documentos PDF.
 - **Croma API** para consultar procesos de la Rama Judicial.
 - **Whisper** en Groq para pasar la voz a texto, y **gTTS** para leer en voz alta el aviso de uso y las respuestas de WhatsApp.
 

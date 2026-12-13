@@ -65,3 +65,16 @@ def test_solo_registra_si_acepta_estadisticas(pagina, monkeypatch, acepta):
     assert not pagina.exception
     finales = [registro.a_fila(*d) for d in guardados if d[0].tipo != "pregunta"]
     assert [f["municipio"] for f in finales] == (["25754"] if acepta else [])
+
+
+def test_documentos_para_llevar(pagina):
+    aceptar(pagina)
+    pagina.text_area[0].input("El papá no paga la cuota de mi hija")
+    pagina.button[0].click().run()
+    next(b for b in pagina.button if b.label == "Sí").click().run()
+    assert not pagina.get("download_button")
+    pagina.text_area[0].input("No paga desde enero")
+    next(b for b in pagina.button if b.label == "Preparar mis documentos").click().run()
+    assert not pagina.exception and len(pagina.get("download_button")) == 2
+    next(b for b in pagina.button if b.label == "Volver a empezar").click().run()
+    assert "hechos_documento" not in pagina.session_state

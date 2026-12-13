@@ -1,0 +1,56 @@
+{
+  "estado": "Borrador del desarrollador (13 de diciembre de 2026). Los abogados deben aprobar estos textos y cambiar «aprobada» a true.",
+  "aprobada": false,
+  "en_revision": "Formato en revisión por los abogados del equipo.",
+  "web": {
+    "titulo": "📄 Llévate tu caso en un documento",
+    "explica": "Te preparamos dos documentos: uno con tus pasos, en lenguaje claro, y otro para entregarle a quien te atienda.",
+    "hechos": "¿Qué quieres que lea quien te atienda? (opcional)",
+    "hechos_ejemplo": "Cuenta qué pasó, cuándo y qué has intentado.",
+    "hechos_privacidad": "Esto no pasa por la inteligencia artificial y no lo guardamos: solo queda en tu documento. No escribas nombres ni números de documento. Puedes llenarlos a mano después.",
+    "sin_hechos": "El documento para quien te atienda trae un espacio para que escribas a mano qué pasó.",
+    "riesgo": "Si otra persona revisa tu celular, es más seguro no descargarlos. No necesitas ningún documento para pedir ayuda.",
+    "preparar": "Preparar mis documentos",
+    "ciudadano": "⬇️ Mis pasos (para ti)",
+    "entidad": "⬇️ Resumen del caso (para quien te atienda)",
+    "error": "No pudimos preparar los documentos. Toda la información está en esta página."
+  },
+  "ciudadano": {
+    "titulo": "Tus pasos",
+    "aviso": "Esto es orientación, no asesoría jurídica. Confirma la dirección y el horario antes de ir."
+  },
+  "entidad": {
+    "titulo": "Resumen del caso para quien atiende",
+    "aviso": "Documento informativo generado por CercanIA. No es una remisión oficial, una demanda, un concepto jurídico ni una prueba de que se intentó conciliar. Los datos los dio la persona y nadie los ha verificado. La ruta es una sugerencia: quien atiende debe confirmar la competencia y la vigencia de las normas.",
+    "riesgo": "Se detectaron posibles señales de riesgo. Valore primero la seguridad de la persona y no proponga un encuentro con la otra parte sin hacerlo."
+  },
+  "etiquetas": {
+    "arriendo": "Arriendo",
+    "deuda": "Deuda",
+    "cuota_alimentos": "Cuota de alimentos",
+    "convivencia": "Convivencia",
+    "danos": "Daños",
+    "familia": "Protección en la familia",
+    "contractual": "Contractual",
+    "extracontractual": "Extracontractual",
+    "no_aplica": "No aplica",
+    "ordinaria": "Ordinaria",
+    "plazo": "Puede haber un plazo corto",
+    "proteccion": "Protección"
+  },
+  "datos": {
+    "municipio": "Municipio",
+    "localidad": "Localidad",
+    "monto": "Valor aproximado",
+    "cuota_fijada": "La cuota ya está fijada por acuerdo o decisión",
+    "ultimas_48_horas": "La ocupación empezó hace 48 horas o menos",
+    "riesgo_actual": "Refiere peligro actual",
+    "acuerdo_fallido": "Refiere que ya buscó un acuerdo, sin resultado",
+    "violencia_familiar": "Posible violencia en la familia o la pareja",
+    "menor_en_riesgo": "Posible riesgo para un niño, niña o adolescente",
+    "violencia_contra_adulto": "Posible maltrato contra una persona adulta",
+    "ninos_en_casa": "Hay niños, niñas o adolescentes en el hogar",
+    "violencia_sexual_menor": "Posible violencia sexual contra un menor de edad",
+    "sexual_en_familia": "Posible violencia sexual dentro de la familia"
+  }
+}

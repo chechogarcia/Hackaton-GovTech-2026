@@ -230,6 +230,8 @@ Reglas de coincidencia:
 
 **Sin IA:** `flujo.sin_ia()` deja elegir el problema de una lista (`data/botones.json`) sin llamar al LLM. `core/privacidad.py` quita identificadores del relato antes de enviarlo. `data/politica_datos.md` debe describir solo lo que la app hace de verdad.
 
+**Documentos para llevar:** `core/documentos.py` arma dos PDF (pasos para la persona y resumen para quien atiende) con código, sin LLM, solo en la web y solo con ruta clara. Se crean en memoria y nunca se guardan. Sus textos están en `data/documentos.json`; mientras `aprobada` sea false, el PDF dice que el formato está en revisión.
+
 Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
 
 **Sedes:** `core/ubicacion.py` (`mejores`) elige la sede con código, nunca con un LLM, desde `data/directorio.json` (lo genera `scripts/directorio_a_json.py` a partir del CSV de los abogados; no editarlo a mano). `data/entidades.json` dice qué tipos de lugar sirven para cada entidad de la tabla y `data/sedes.json` corrige con sedes confirmadas en su página oficial. La columna `sedes` de la tabla ya no decide qué se muestra.

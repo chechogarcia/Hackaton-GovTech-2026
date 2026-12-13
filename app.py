@@ -5,7 +5,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion, voz
+from core import db, divipola, documentos, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion, voz
 
 log = logging.getLogger(__name__)
 
@@ -17,6 +17,7 @@ st.set_page_config(page_title="CercanIA", page_icon="🚪", layout="centered")
 def volver_a_empezar() -> None:
     st.session_state.pop("resultado", None)
     st.session_state.pop("aviso_voz", None)
+    st.session_state.pop("hechos_documento", None)
 
 
 def guardar_resultado(r: flujo.Resultado) -> None:
@@ -217,16 +218,18 @@ def pedir_localidad(entidad: str, municipio: str, datos: dict[str, str]) -> dict
     return {**datos, "localidad": elegida} if elegida else datos
 
 
-def mostrar_sedes(entidad: str, municipio: str, datos: dict[str, str]) -> None:
+def mostrar_sedes(entidad: str, municipio: str, datos: dict[str, str]) -> dict | None:
+    """Devuelve la mejor sede, para ponerla también en el documento."""
     sedes = ubicacion.mejores(entidad, municipio, pedir_localidad(entidad, municipio, datos))
     if not sedes:
-        return
+        return None
     st.markdown("⭐ **La opción que más te conviene**")
     mostrar_sede(sedes[0])
     if sedes[1:]:
         with st.expander(f"Ver otras opciones ({len(sedes) - 1})"):
             for sede in sedes[1:]:
                 mostrar_sede(sede)
+    return sedes[0]
 
 
 def pedir_municipio(r: flujo.Resultado) -> str:
@@ -263,7 +266,7 @@ def mostrar_sede(sede: dict) -> None:
             st.caption(f"Fuente: {sede['fuente']}")
 
 
-def calcular_abogado_arriendo() -> None:
+def calcular_abogado_arriendo() -> str:
     """En los arriendos depende del valor del contrato: dos preguntas y la cuenta la hace el código."""
     plazos = rutas.cargar("valores")["plazos_contrato"]["opciones"]
     canon = st.text_input(
@@ -272,18 +275,19 @@ def calcular_abogado_arriendo() -> None:
     if canon and monto.leer(canon) is None:
         st.caption("No entendí el valor. Escríbelo en números. Por ejemplo: 900000.")
     plazo = st.radio("¿Por cuánto tiempo firmaron el contrato?", [p["nombre"] for p in plazos], index=None)
-    if canon and plazo:
-        st.write(monto.abogado_por_contrato(canon, plazo))
-    else:
-        st.write(rutas.cargar("valores")["abogado_no_sabe"])
+    texto = (
+        monto.abogado_por_contrato(canon, plazo) if canon and plazo
+        else rutas.cargar("valores")["abogado_no_sabe"]
+    )
+    st.write(texto)
+    return texto
 
 
-def mostrar_abogado(r: flujo.Resultado) -> None:
+def mostrar_abogado(r: flujo.Resultado) -> str:
     datos = r.clasificacion.datos
     st.markdown("**¿Necesitas abogado?**")
     if r.fila.get("abogado_por_monto") == "arriendo":
-        calcular_abogado_arriendo()
-        return
+        return calcular_abogado_arriendo()
     if r.fila.get("abogado_por_monto") and monto.en_salarios(datos) is None:
         valor = st.text_input(
             "¿Cuánto dinero es? Dinos el valor y te decimos si necesitas abogado.",
@@ -293,7 +297,9 @@ def mostrar_abogado(r: flujo.Resultado) -> None:
         datos = {**datos, "monto": valor}
         if valor and monto.leer(valor) is None:
             st.caption("No entendí el valor. Escríbelo en números. Por ejemplo: 3000000.")
-    st.write(flujo.abogado(r.fila, monto.abogado(r.fila, datos), flujo.guia(r)))
+    texto = flujo.abogado(r.fila, monto.abogado(r.fila, datos), flujo.guia(r))
+    st.write(texto)
+    return texto
 
 
 def mostrar_frase(g: dict | None) -> None:
@@ -375,10 +381,11 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.write(fila["canal_alternativo"])
 
     lugar = ubicacion.lugar(fila)
+    municipio, sede, texto_abogado = r.clasificacion.datos.get("municipio", ""), None, ""
     if lugar:
         st.markdown(f"**Cómo llegar:** {lugar}")
         municipio = pedir_municipio(r)
-        mostrar_sedes(lugar, municipio, r.clasificacion.datos)
+        sede = mostrar_sedes(lugar, municipio, r.clasificacion.datos)
         st.link_button(
             "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
         )
@@ -391,13 +398,52 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.markdown("**Si eso no funciona**")
         st.write(fila["si_falla"])
     if fila.get("abogado"):
-        mostrar_abogado(r)
+        texto_abogado = mostrar_abogado(r)
     if fila.get("metodos") and not r.riesgo:
         with st.expander("Formas de resolverlo sin ir a juicio"):
             for metodo in fila["metodos"]:
                 m = rutas.cargar("mecanismos")[metodo]
                 st.markdown(f"**{m['nombre']}.** {m['uso']} {m['limite']}")
                 st.caption(m["fundamento"])
+    ofrecer_documentos(r, municipio, sede, texto_abogado)
+
+
+def ofrecer_documentos(r: flujo.Resultado, municipio: str, sede: dict | None, abogado: str) -> None:
+    """Los PDF se crean al pedirlos, en memoria. Lo que la persona escribe aquí no va a la IA."""
+    if not documentos.se_puede(r):
+        return
+    t = rutas.cargar("documentos")["web"]
+    with st.expander(t["titulo"]):
+        st.write(t["explica"])
+        if r.riesgo:
+            st.warning(t["riesgo"])
+        with st.form("documentos", border=False):
+            hechos = ""
+            if r.clasificacion.sin_ia:  # no aceptó el aviso de uso: no se le pide ningún relato
+                st.caption(t["sin_hechos"])
+            else:
+                hechos = st.text_area(
+                    t["hechos"], max_chars=documentos.MAX_HECHOS, placeholder=t["hechos_ejemplo"]
+                )
+                st.caption(t["hechos_privacidad"])
+            if st.form_submit_button(t["preparar"], width="stretch"):
+                st.session_state.hechos_documento = hechos
+        if "hechos_documento" not in st.session_state:
+            return
+        try:
+            archivos = (
+                documentos.ciudadano(r, sede, abogado),
+                documentos.entidad(r, municipio, st.session_state.hechos_documento),
+            )
+        except Exception as e:  # la orientación nunca debe caerse por un PDF
+            log.warning("No se pudieron crear los documentos (%s)", type(e).__name__)
+            st.caption(t["error"])
+            return
+        etiquetas = (t["ciudadano"], t["entidad"])
+        for etiqueta, archivo, nombre in zip(etiquetas, archivos, documentos.nombres(r)):
+            st.download_button(
+                etiqueta, archivo, nombre, "application/pdf", on_click="ignore", width="stretch"
+            )
 
 
 def mostrar_tema(tema: dict, guia: dict | None) -> None:
