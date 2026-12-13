@@ -1,5 +1,7 @@
-"""Voz en la web: pasa a texto lo que la persona dice (Groq) y lee un texto en voz alta (gTTS)."""
+"""Voz en la web y en WhatsApp: pasa a texto lo que la persona dice (Groq) y lee un texto en voz alta (gTTS)."""
 import io
+import re
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from gtts import gTTS
@@ -19,8 +21,11 @@ def disponible() -> bool:
     return bool(config.obtener("GROQ_API_KEY"))
 
 
-def transcribir(audio: bytes) -> str:
-    """Devuelve lo que dice el audio (WAV) en español. El audio no se guarda."""
+def transcribir(audio: bytes, archivo: str = "relato.wav") -> str:
+    """Devuelve lo que dice el audio en español. El audio no se guarda.
+
+    `archivo` solo le indica a Groq el formato: WAV en la web, OGG en WhatsApp.
+    """
     if not disponible():
         raise ErrorVoz("Falta GROQ_API_KEY")
     if len(audio) > MAX_BYTES:
@@ -29,7 +34,7 @@ def transcribir(audio: bytes) -> str:
         r = requests.post(
             URL,
             headers={"Authorization": f"Bearer {config.obtener('GROQ_API_KEY')}"},
-            files={"file": ("relato.wav", audio, "audio/wav")},
+            files={"file": (archivo, audio)},
             data={"model": MODELO, "language": "es", "response_format": "json"},
             timeout=30,
         )
@@ -44,10 +49,16 @@ def transcribir(audio: bytes) -> str:
 
 
 def leer(texto: str) -> bytes:
-    """MP3 con el texto leído en voz alta. Solo para textos fijos de la app, nunca el relato."""
-    salida = io.BytesIO()
+    """MP3 con el texto leído en voz alta. Solo para lo que responde la app, nunca el relato."""
+    frases = [f for f in re.split(r"(?<=[.?!;])\s+", texto.strip()) if f]
     try:
-        gTTS(texto, lang="es", tld="com.mx", timeout=10).write_to_fp(salida)
+        with ThreadPoolExecutor(8) as hilos:  # en orden, un texto largo tardaría 20 segundos
+            return b"".join(hilos.map(_leer_frase, frases))
     except Exception as e:  # gTTS deja pasar errores de red y propios
         raise ErrorVoz(type(e).__name__) from None
+
+
+def _leer_frase(frase: str) -> bytes:
+    salida = io.BytesIO()
+    gTTS(frase, lang="es", tld="com.mx", timeout=10).write_to_fp(salida)
     return salida.getvalue()

@@ -16,6 +16,8 @@ from whatsapp import mensajes
 MAX_CARACTERES = 2000
 SI = {"si", "acepto", "si acepto"}
 NO = {"no", "no acepto", "no gracias"}
+NUMEROS = {"uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6}
+RELLENO = {"opcion", "numero", "la", "el", "es"}  # «la opción dos», en una nota de voz
 
 
 # --- Estado ------------------------------------------------------------------------------
@@ -73,6 +75,19 @@ def _repetir(texto: str, respuesta: str) -> list[str]:
     return [*([mensajes.emergencia()] if hay_alerta(texto) else []), respuesta]
 
 
+def acepto_aviso(telefono: str) -> bool:
+    estado = leer(telefono)
+    return estado is not None and estado["paso"] != "aviso"
+
+
+def _numero(orden: str) -> int | None:
+    """El número que eligió la persona, escrito o dicho. Solo si no dijo nada más."""
+    palabras = [p for p in orden.split() if p not in RELLENO]
+    if len(palabras) != 1:
+        return None
+    return int(palabras[0]) if palabras[0].isdecimal() else NUMEROS.get(palabras[0])
+
+
 def atender(telefono: str, texto: str) -> list[str]:
     """Procesa un mensaje y devuelve las respuestas, en orden."""
     texto = texto.strip()
@@ -88,17 +103,19 @@ def atender(telefono: str, texto: str) -> list[str]:
     if paso == "aviso":
         if orden in SI:
             guardar(telefono, "relato")
-            return [mensajes.PEDIR_RELATO]
+            return [mensajes.pedir_relato()]
         if orden in NO:
             olvidar(telefono)
             return [mensajes.ADIOS]
+        if not texto:  # una nota de voz: todavía no se puede escuchar
+            return [mensajes.AUDIO_SIN_ACEPTAR]
         return _repetir(
             texto, "Para empezar necesito que aceptes el aviso. " + mensajes.NO_ENTENDI
         )
 
     if orden in ("nuevo", "empezar", "volver a empezar"):
         guardar(telefono, "relato")
-        return [mensajes.PEDIR_RELATO]
+        return [mensajes.pedir_relato()]
     if orden == "borrar mi pasaporte" and pasaporte.buscar(telefono):
         guardar(telefono, "borrar")
         return [mensajes.BORRAR]
@@ -118,8 +135,9 @@ def _pregunta(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     if opciones:
         valores = list(opciones)
         etiquetas = {normalizar(e): v for v, e in opciones.items()}
-        if orden.isdecimal() and 1 <= int(orden) <= len(valores):
-            valor = valores[int(orden) - 1]
+        numero = _numero(orden)
+        if numero and 1 <= numero <= len(valores):
+            valor = valores[numero - 1]
         elif orden in etiquetas:
             valor = etiquetas[orden]
         else:
