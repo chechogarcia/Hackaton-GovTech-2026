@@ -14,7 +14,7 @@ Una persona con un conflicto cotidiano (un arriendo, una deuda, la cuota de alim
 
 ## Qué hace
 
-La persona escribe, por ejemplo: *"Mi vecino pone música hasta las 3 de la mañana"*. En unos segundos recibe:
+La persona escribe, o cuenta con su voz en la web, por ejemplo: *"Mi vecino pone música hasta las 3 de la mañana"*. En unos segundos recibe:
 
 - la **autoridad competente** para resolver el caso (aquí, la Inspección de Convivencia y Paz);
 - el **paso para empezar** y a dónde acudir si no funciona;
@@ -90,6 +90,7 @@ El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 
 
 - **Nuestro sistema no guarda el relato**, ni en la base de datos ni en los registros técnicos.
 - El relato se procesa con Claude, un servicio externo de inteligencia artificial.
+- Si la persona usa el micrófono, Groq convierte el audio en texto. Nosotros no guardamos el audio. Groq tampoco lo conserva por defecto, pero puede guardarlo hasta 30 días para investigar fallas o abusos; eso se desactiva en los controles de datos de la cuenta.
 - **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
@@ -112,7 +113,7 @@ El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 
 - **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
 - Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Para otros temas (trabajo, salud, consumo, custodia, divorcio, herencias, estafas y comparendos, entre otros) da una orientación breve tomada de las fichas de los abogados ([`data/temas.json`](data/temas.json)) y remite a una persona. El resto se remite directamente.
 - Solo muestra dirección, horario y teléfono de tres sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
-- No recibe notas de voz.
+- La voz funciona solo en la web: el bot de WhatsApp no recibe notas de voz.
 
 ## Tecnología
 
@@ -121,6 +122,7 @@ El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 
 - **Claude API** con salidas estructuradas.
 - **PostgreSQL** en Supabase.
 - **Croma API** para consultar procesos de la Rama Judicial.
+- **Whisper** en Groq para pasar la voz a texto, y **gTTS** para leer en voz alta el aviso de uso.
 
 ```
 app.py            Orientación en la web
@@ -157,6 +159,7 @@ Con esa clave ya funciona la orientación. Lo demás es opcional:
 | --- | --- |
 | Estadísticas, panel y pasaporte | `DATABASE_URL` (PostgreSQL) |
 | Procesos judiciales | `CROMA_API_KEY` |
+| Contar el problema con la voz | `GROQ_API_KEY` ([console.groq.com](https://console.groq.com)) |
 | WhatsApp | `KAPSO_API_KEY`, `KAPSO_PHONE_NUMBER_ID` y `KAPSO_WEBHOOK_SECRET` |
 
 `.streamlit/secrets.toml` está excluido del repositorio. Nunca subas claves.

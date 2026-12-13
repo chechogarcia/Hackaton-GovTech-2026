@@ -3,3 +3,4 @@ anthropic>=2,<3
 psycopg[binary,pool]>=3.2,<4
 bcrypt>=4.2,<6
 requests>=2.32,<3
+gTTS>=2.5,<3
