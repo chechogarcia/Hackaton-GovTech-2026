@@ -83,6 +83,20 @@ Cuando hay una ruta clara, la web y el bot de WhatsApp ofrecen dos PDF ([`core/d
 
 Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. En WhatsApp, el bot pregunta antes de enviarlos, y los archivos quedan en el chat y en Kapso. No se envían a las entidades.
 
+## Derecho de petición con seguimiento
+
+Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
+
+1. **Preguntas, una por pantalla:** entidad, qué pide (con ideas sugeridas), por qué, nombre, documento, dónde recibir la respuesta y ciudad. Son los requisitos del art. 16 de la Ley 1755 de 2015.
+2. **Escrito formal** con la plantilla de [`data/peticion.json`](data/peticion.json). Lo arma el código, sin IA ([`core/peticion.py`](core/peticion.py)).
+3. **Versión en lenguaje claro** para que la persona revise cada pedido: lo deja, lo cambia, lo quita o agrega otro. Al aprobar se guarda una huella del escrito: si algo cambia, el visto bueno deja de valer.
+4. **Entrega:** PDF para imprimir o adjuntar y un enlace que abre el correo de la persona con el escrito listo. La entrega automática a las entidades **no está integrada**: abrir el correo no prueba el envío.
+5. **Plazo:** con la fecha de entrega, [`core/plazos.py`](core/plazos.py) calcula días hábiles con los festivos de la Ley 51 de 1983. Son 10 días para copias o información, 15 para lo general y 30 para consultas (Ley 1755, art. 14). Por ejemplo, 15 días hábiles desde el 13 de diciembre de 2026 vencen el martes 5 de enero de 2027.
+6. **Seguimiento:** con Mi pasaporte abierto, la pestaña **Mis peticiones** muestra cuántos días faltan y permite marcar «Ya me respondieron» o registrar una prórroga (máximo el doble del plazo). Solo se guardan la entidad, el tipo, el radicado y las fechas. El escrito, el nombre y el documento no se guardan.
+7. **Avisos por WhatsApp: preparados, pero desactivados.** WhatsApp exige una plantilla aprobada por Meta para escribirle a alguien días después. La web no los promete: pide anotar la fecha.
+
+Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato lo aprobó el abogado Esteban Arce ese mismo día.
+
 ## Cómo elige la sede
 
 La app no manda a todo el mundo al mismo sitio. El código (no la IA) compara 4.274 lugares gratuitos de los 1.122 municipios del país, tomados de datos abiertos de MinJusticia, ICBF, MinTIC, MEN y la Defensoría, y reunidos por los abogados del equipo. Elige en este orden:
@@ -121,6 +135,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
 - Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad. Si los pide por WhatsApp, pasan por WhatsApp y por Kapso, que los conserva en su plataforma.
+- El nombre, el documento y el contacto solo se piden para armar un derecho de petición. No van a la IA, no se guardan y no se envían a la entidad: la persona entrega el escrito.
 - El pasaporte se puede descargar desde la web y borrar por completo, desde la web o desde WhatsApp.
 - El panel solo muestra datos agregados. Los grupos con menos de 10 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
 - Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.

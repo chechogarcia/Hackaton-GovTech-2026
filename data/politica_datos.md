@@ -1,7 +1,7 @@
 ### Lo más importante
 
 - **Tú decides** qué nos cuentas. No tienes que hablar de violencia, salud, tus hijos ni otros temas íntimos.
-- **No guardamos tu relato.** Tampoco pedimos tu nombre, tu cédula ni tu ubicación exacta.
+- **No guardamos tu relato.** Para orientarte no pedimos tu nombre, tu cédula ni tu ubicación exacta. Solo los pedimos si quieres escribirle a una entidad, y no los guardamos.
 - **Una inteligencia artificial lee lo que escribes** para orientarte. Es de otra empresa y está en Estados Unidos.
 - **Nunca vendemos** tus datos.
 - Si creas un pasaporte, puedes **verlo, descargarlo y borrarlo** cuando quieras.
@@ -16,9 +16,10 @@ CercanIA es un servicio **gratis** que te orienta. Te dice a dónde ir, qué ped
 
 - **Lo que cuentas, escrito o con tu voz.** Para entender tu problema. **No lo guardamos.**
 - **Los documentos que descargas o pides por WhatsApp.** Para que los lleves a donde vas. Si agregas lo que pasó, ese texto no va a la inteligencia artificial. **No guardamos** los documentos ni se los enviamos a ninguna entidad: tú decides a quién se los muestras. Si los pides por WhatsApp, quedan en tu chat y en el sistema de Kapso.
+- **Tu petición a una entidad, si decides hacerla.** La ley pide que lleve tu nombre, tu documento y dónde responderte. Los usamos solo para armar el escrito. No van a la inteligencia artificial, **no los guardamos** ni se los enviamos a la entidad: la entregas tú.
 - **Tu municipio o localidad, si lo dices.** Para mostrarte la sede que más te conviene. Solo lo guardamos si aceptas las estadísticas; en WhatsApp, también mientras dura la conversación.
 - **El tipo de problema y tu municipio, sin saber quién eres.** Para las estadísticas, **solo si aceptas**. Los guardamos sin límite de tiempo, porque nadie puede saber que son tuyos.
-- **Tu pasaporte, solo si aceptas.** Tu número de WhatsApp, la lista de tus orientaciones y los radicados que agregues. Lo guardamos hasta que lo borres.
+- **Tu pasaporte, solo si aceptas.** Tu número de WhatsApp, la lista de tus orientaciones y los radicados que agregues. Si guardas la fecha de una petición, también la entidad, el tipo, el radicado y las fechas. Lo guardamos hasta que lo borres.
 - **Tu conversación de WhatsApp.** Tu número y los datos que sirven para orientarte, como el tipo de problema, el municipio o el valor. Nunca lo que escribiste. Deja de servir en 1 hora y se borra cuando el sistema recibe el siguiente mensaje de cualquier persona.
 - **El código para entrar a tu pasaporte.** Tu número y el código, protegido. Vence en 10 minutos y se borra después de un día, cuando alguien pide otro código.
 

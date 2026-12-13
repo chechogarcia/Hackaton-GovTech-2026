@@ -1,0 +1,128 @@
+{
+  "estado": "Aprobada por el abogado Esteban Arce el 13 de diciembre de 2026. Normas verificadas con Croma (Función Pública) el mismo día.",
+  "aprobada": true,
+  "fuentes": [
+    {
+      "norma": "Ley 1755 de 2015, arts. 13 a 23",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "consultada": "2026-12-13"
+    },
+    {
+      "norma": "Ley 51 de 1983, art. 1 (festivos)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4954",
+      "consultada": "2026-12-13"
+    },
+    {
+      "norma": "Ley 4 de 1913, art. 62 (días hábiles)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8426",
+      "consultada": "2026-12-13"
+    },
+    {
+      "norma": "Decreto 2591 de 1991 (acción de tutela)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "consultada": "2026-12-13"
+    }
+  ],
+  "tipos": {
+    "informacion": {
+      "dias": 10,
+      "etiqueta": "Copias o información",
+      "ayuda": "Copias de papeles, certificados o datos que tiene la entidad.",
+      "norma": "Ley 1755 de 2015, art. 14, num. 1",
+      "en_escrito": "las peticiones de documentos y de información deben resolverse dentro de los diez (10) días siguientes a su recepción (numeral 1)",
+      "asunto": "documentos e información"
+    },
+    "general": {
+      "dias": 15,
+      "etiqueta": "Que hagan o resuelvan algo",
+      "ayuda": "Una queja, un reclamo, que te reconozcan algo o que actúen.",
+      "norma": "Ley 1755 de 2015, art. 14, inciso primero",
+      "en_escrito": "toda petición debe resolverse dentro de los quince (15) días siguientes a su recepción",
+      "asunto": "interés particular"
+    },
+    "consulta": {
+      "dias": 30,
+      "etiqueta": "Una pregunta sobre su tema",
+      "ayuda": "Que te expliquen cómo aplican una regla de lo que ellos manejan.",
+      "norma": "Ley 1755 de 2015, art. 14, num. 2",
+      "en_escrito": "las consultas deben resolverse dentro de los treinta (30) días siguientes a su recepción (numeral 2)",
+      "asunto": "consulta"
+    }
+  },
+  "computo": {
+    "norma": "Ley 1755 de 2015, art. 14; Ley 4 de 1913, art. 62; Ley 51 de 1983, art. 1",
+    "nota": "Se cuentan días hábiles desde el día siguiente a la recepción, sin sábados, domingos ni festivos. Una ley especial puede fijar otro plazo."
+  },
+  "prorroga": {
+    "norma": "Ley 1755 de 2015, art. 14, parágrafo",
+    "factor_maximo": 2,
+    "explicacion": "La entidad puede pedir más tiempo, pero debe avisarte antes de que se venza el plazo y explicar por qué. El nuevo plazo no puede ser más del doble del primero."
+  },
+  "traslado": {
+    "norma": "Ley 1755 de 2015, art. 21",
+    "explicacion": "Si la entidad no es la que debe responder, tiene 5 días para enviarla a la correcta y avisarte. El plazo empieza de nuevo cuando la recibe la entidad correcta."
+  },
+  "sugerencias": [
+    {
+      "id": "copia_acuerdo",
+      "dato": "Copia del acta o del acuerdo anterior",
+      "pedido": "Que me entreguen copia del acta de conciliación o del acuerdo que firmé en esa entidad.",
+      "tipo": "informacion"
+    },
+    {
+      "id": "copia_decision",
+      "dato": "Copia de una decisión anterior",
+      "pedido": "Que me entreguen copia de la decisión o resolución que tomaron en mi caso.",
+      "tipo": "informacion"
+    },
+    {
+      "id": "copia_queja",
+      "dato": "Copia de la queja que ya presentaste",
+      "pedido": "Que me entreguen copia de la queja o solicitud que presenté y de su número de radicado.",
+      "tipo": "informacion"
+    },
+    {
+      "id": "estado_tramite",
+      "dato": "En qué va tu trámite",
+      "pedido": "Que me informen en qué estado está mi trámite y qué falta para resolverlo.",
+      "tipo": "informacion"
+    }
+  ],
+  "plantilla": {
+    "lugar_fecha": "{ciudad}, {fecha}",
+    "destinatario": "Señores\n{entidad}\nE. S. D.",
+    "asunto": "Asunto: Derecho de petición ({tipos})",
+    "introduccion": "{nombre}, mayor de edad, con documento de identidad n.º {cedula}, en ejercicio del derecho fundamental de petición consagrado en el artículo 23 de la Constitución Política y regulado por la Ley 1755 de 2015, presento respetuosamente la siguiente petición:",
+    "titulo_hechos": "I. HECHOS",
+    "titulo_peticiones": "II. PETICIONES",
+    "titulo_fundamentos": "III. FUNDAMENTOS DE DERECHO",
+    "fundamentos": "Artículo 23 de la Constitución Política. Ley 1755 de 2015, artículos 13, 14 y 16. De acuerdo con el artículo 14 de esa ley, {plazos}.",
+    "titulo_anexos": "IV. ANEXOS",
+    "sin_anexos": "No se aportan anexos.",
+    "titulo_notificaciones": "V. NOTIFICACIONES",
+    "notificaciones": "Recibiré la respuesta en:",
+    "cierre": "Atentamente,"
+  },
+  "sencillo": {
+    "titulo": "Esto es lo que vas a pedir",
+    "a_quien": "Le escribes a: {entidad}.",
+    "pedidos": "Vas a pedir:",
+    "por_que": "Les cuentas esto:",
+    "plazo": "{tipo}: tienen {dias} días hábiles para responderte.",
+    "respuesta": "Te responden en: {contacto}.",
+    "gratis": "Pedir esto es gratis y no necesitas abogado."
+  },
+  "mensajes": {
+    "radicada": "Tu petición a {entidad} quedó entregada el {fecha_radicacion}. Por ley tienen {dias} días hábiles para responderte: hasta el {fecha_limite}.",
+    "vence_hoy": "Hoy, {fecha_limite}, es el último día para que {entidad} te responda la petición. Si ya te respondieron, cuéntanos en Mi pasaporte.",
+    "vencida": "{entidad} no te respondió a tiempo. El plazo era el {fecha_limite}. Puedes presentar una acción de tutela para que te respondan. Es gratis y no necesitas abogado. Te ayudan gratis: {ayuda}.",
+    "prorroga": "{entidad} pidió más tiempo. Ahora tienen hasta el {fecha_limite}.",
+    "anota": "Anota esta fecha."
+  },
+  "tutela": {
+    "norma": "Constitución Política, art. 86; Decreto 2591 de 1991, arts. 10 y 14",
+    "explicacion": "La acción de tutela sirve para que un juez ordene a la entidad responderte. La puedes presentar tú misma o tú mismo, sin abogado y gratis.",
+    "ayuda": "la Personería de tu municipio, la Defensoría del Pueblo (01 8000 914 814) o un consultorio jurídico",
+    "ayuda_norma": "Ley 1755 de 2015, art. 23"
+  }
+}

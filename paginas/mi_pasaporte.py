@@ -8,7 +8,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import croma, db, kapso, pasaporte, rutas
+from core import croma, db, kapso, pasaporte, peticion, plazos, rutas, seguimiento
 
 log = logging.getLogger(__name__)
 
@@ -202,13 +202,58 @@ def mostrar_procesos(pasaporte_id: str) -> None:
         mostrar_proceso(pasaporte_id, fila)
 
 
+def mostrar_peticiones(pasaporte_id: str) -> None:
+    """Derechos de petición entregados: hasta cuándo tienen para responder."""
+    st.page_link("paginas/peticion.py", label="Pedir algo a una entidad", icon="✉️")
+    filas = seguimiento.listar(pasaporte_id)
+    if not filas:
+        st.caption("Cuando entregues una petición y guardes la fecha, la verás aquí.")
+    tipos, hoy = peticion.tipos(), seguimiento.hoy()
+    for f in filas:
+        with st.container(border=True):
+            st.markdown(f"**{f['entidad']}** · {tipos[f['tipo']]['etiqueta']}")
+            if f["radicado"]:
+                st.caption(f"Radicado {f['radicado']}")
+            st.caption(f"Entregada el {plazos.fecha_larga(f['fecha_radicacion'])}.")
+            frase = peticion.estado_en_palabras(f, hoy)
+            vencida = f["estado"] == "esperando" and hoy > f["fecha_limite"]
+            (st.error if vencida else st.success if f["estado"] == "respondida" else st.info)(frase)
+            if vencida:
+                t = peticion.datos()["tutela"]
+                st.write(f"{t['explicacion']} Te ayudan gratis: {t['ayuda']}.")
+                st.caption(f"{t['norma']}. {t['ayuda_norma']}.")
+            if f["estado"] == "esperando":
+                if st.button("Ya me respondieron", key=f"resp_{f['id']}", width="stretch"):
+                    seguimiento.marcar_respondida(pasaporte_id, f["id"])
+                    st.rerun()
+                with st.expander("Me avisaron que necesitan más tiempo"):
+                    st.write(peticion.datos()["prorroga"]["explicacion"])
+                    nueva = st.date_input("¿Hasta qué fecha?", key=f"pro_{f['id']}", format="DD/MM/YYYY",
+                                          min_value=f["fecha_radicacion"])
+                    if st.button("Guardar nueva fecha", key=f"guardar_pro_{f['id']}", width="stretch"):
+                        try:
+                            seguimiento.registrar_prorroga(pasaporte_id, f, nueva)
+                        except seguimiento.NoPermitido as e:
+                            st.warning(str(e))
+                        else:
+                            st.rerun()
+            elif st.button("Todavía no me han respondido", key=f"noresp_{f['id']}", width="stretch"):
+                seguimiento.marcar_respondida(pasaporte_id, f["id"], False)
+                st.rerun()
+            if st.button("Quitar de mi lista", key=f"quitar_pet_{f['id']}", width="stretch"):
+                seguimiento.quitar(pasaporte_id, f["id"])
+                st.rerun()
+
+
 def ofrecer_descarga(pasaporte_id: str) -> None:
     """Todo lo que guardamos de la persona, en un archivo."""
     procesos = [
         {k: f[k] for k in ("radicado", "alias", "ultima_consulta", "cache_json")}
         for f in pasaporte.radicados(pasaporte_id)
     ]
-    datos = {"orientaciones": pasaporte.historial(pasaporte_id), "procesos": procesos}
+    peticiones = [{k: f[k] for k in ("entidad", "tipo", "radicado", "fecha_radicacion", "fecha_limite", "estado")}
+                  for f in seguimiento.listar(pasaporte_id)]
+    datos = {"orientaciones": pasaporte.historial(pasaporte_id), "procesos": procesos, "peticiones": peticiones}
     st.download_button(
         "Descargar mis datos", json.dumps(datos, ensure_ascii=False, indent=2, default=str),
         file_name="mis_datos_cercania.json", mime="application/json", width="stretch",
@@ -217,7 +262,7 @@ def ofrecer_descarga(pasaporte_id: str) -> None:
 
 def mostrar_borrado(pasaporte_id: str) -> None:
     with st.expander("Borrar mi pasaporte"):
-        st.write("Se eliminan tu número, tu historial y tus radicados. No se puede deshacer.")
+        st.write("Se eliminan tu número, tu historial, tus peticiones y tus radicados. No se puede deshacer.")
         confirma = st.checkbox("Sí, quiero borrar todo")
         if st.button("Borrar mi pasaporte", disabled=not confirma, width="stretch"):
             pasaporte.borrar(pasaporte_id)
@@ -239,9 +284,11 @@ def mostrar_pagina() -> None:
         )
     pasaporte_id = sesion()
     if pasaporte_id:
-        orientaciones, procesos = st.tabs(["Mis orientaciones", "Mis procesos"])
+        orientaciones, peticiones, procesos = st.tabs(["Mis orientaciones", "Mis peticiones", "Mis procesos"])
         with orientaciones:
             mostrar_historial(pasaporte_id)
+        with peticiones:
+            mostrar_peticiones(pasaporte_id)
         with procesos:
             mostrar_procesos(pasaporte_id)
         ofrecer_descarga(pasaporte_id)

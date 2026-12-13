@@ -1,0 +1,18 @@
+# Pide al servicio de WhatsApp que envíe los avisos
+# de los derechos de petición que vencen hoy o que ya se vencieron.
+# Requiere el secreto del repositorio AVISOS_SECRET, igual al de Render.
+name: Avisos de peticiones
+# DESACTIVADO: solo corre a mano. Para activarlo hace falta una plantilla de WhatsApp aprobada
+# por Meta y el secreto. Después se agrega: schedule: [{cron: "0 13 * * *"}]
+on:
+  workflow_dispatch:
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Despertar el servicio
+        run: curl -fsS --retry 5 --retry-delay 20 https://a-que-puerta-toco-whatsapp.onrender.com/salud
+      - name: Enviar avisos
+        run: >
+          curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.AVISOS_SECRET }}"
+          https://a-que-puerta-toco-whatsapp.onrender.com/avisos

@@ -406,6 +406,9 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
                 st.markdown(f"**{m['nombre']}.** {m['uso']} {m['limite']}")
                 st.caption(m["fundamento"])
     ofrecer_documentos(r, municipio, sede, texto_abogado)
+    if not r.riesgo:
+        st.markdown("**¿Te falta un papel o una información que tiene una entidad?**")
+        st.page_link("paginas/peticion.py", label="Pídelo con un derecho de petición", icon="✉️")
 
 
 def ofrecer_documentos(r: flujo.Resultado, municipio: str, sede: dict | None, abogado: str) -> None:
@@ -545,6 +548,7 @@ st.navigation(
     [
         st.Page(orientacion, title="Orientación", icon="🚪", default=True),
         st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
+        st.Page("paginas/peticion.py", title="Pedir a una entidad", icon="✉️"),
         st.Page("paginas/tus_datos.py", title="Tus datos", icon="🔒"),
         st.Page("paginas/panel_entidades.py", title="Panel para entidades", icon="📊"),
     ]
