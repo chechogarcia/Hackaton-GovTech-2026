@@ -5,7 +5,7 @@ Este archivo explica el proyecto a Claude Code. Léelo completo antes de escribi
 ## 1. Contexto
 
 - **Evento:** Hackathon GovTech 2026 (Bogotá, 12–13 de diciembre), reto de Justicia propuesto por **MinJusticia**.
-- **Plazo:** 24 horas. La entrega cierra el **domingo 13 de diciembre a las 09:50**. Se entrega un repositorio público y un video de pitch de máximo 3 minutos.
+- **Plazo:** 24 horas. La entrega cierra el **domingo 13 de diciembre a las 13:00** (ampliada; antes era a las 09:50). Se entrega un repositorio público y un video de pitch de máximo 3 minutos.
 - **Equipo:** 3 abogados y **1 solo desarrollador**. El tiempo de desarrollo es el recurso más escaso: prioriza siempre lo simple y funcional sobre lo elegante, y respeta el orden de prioridades de la sección 15.
 - **Regla del evento:** solo cuenta lo construido durante el evento. Todo el código se escribe ahora.
 
@@ -146,10 +146,12 @@ En web: pantalla inicial con los avisos y un botón "Empezar"; usar `st.session_
 ## 10. Stack y arquitectura
 
 - **Python 3.12+**.
-- **Web: Streamlit multipágina** (`app.py` + `pages/`), desplegada en Streamlit Community Cloud: Orientación, Mi pasaporte, Panel para entidades.
-- **WhatsApp:** Twilio WhatsApp Sandbox (no la API oficial de Meta, que requiere verificación de empresa). Requiere un webhook público, que Streamlit no puede recibir:
-  - `whatsapp/bot.py`: servicio **FastAPI** con el webhook, desplegado en **Render** (plan gratis) e importando `core/`.
-  - Twilio corta el webhook a los 15 segundos: responder 200 de inmediato, procesar en segundo plano y enviar la respuesta con la API REST de Twilio.
+- **Web: Streamlit multipágina** (`app.py` + `paginas/`), desplegada en Streamlit Community Cloud: Orientación, Mi pasaporte, Panel para entidades.
+- **WhatsApp:** Sandbox de **Kapso** (no la API oficial de Meta, que requiere verificación de empresa). Se descartó Twilio porque su cuenta gratis solo admite 5 números y 100 mensajes. Requiere un webhook público, que Streamlit no puede recibir:
+  - `whatsapp/bot.py`: servicio **FastAPI** con el webhook, desplegado en **Render** (plan gratis) e importando `core/`. Dirección: https://a-que-puerta-toco-whatsapp.onrender.com (`/salud` para despertarlo).
+  - Kapso espera el 200 máximo 10 segundos y, si no llega, reintenta: responder de inmediato, procesar en segundo plano, enviar la respuesta con su API (`core/kapso.py`) e ignorar mensajes repetidos.
+  - Cada celular se registra a mano en Kapso y se activa con un código que vence en 15 minutos: el jurado prueba la web, no WhatsApp.
+  - Kapso conserva los mensajes en su plataforma: el aviso de uso debe decirlo.
   - El servicio gratis de Render se duerme: despertarlo antes de la demo.
   - Mantener el estado de la conversación (paso del flujo, consentimientos) en la base de datos, por número, con expiración de 1 hora; ese estado temporal **no incluye el relato** una vez clasificado.
 - **Base de datos:** una sola **PostgreSQL en Supabase** (plan gratis) para todo. Streamlit Cloud y Render no conservan archivos locales.
@@ -179,16 +181,16 @@ CLAUDE_MODEL = "claude-sonnet-5-5"
 CLAUDE_MODEL_RAPIDO = "claude-haiku-5-5"
 CROMA_API_KEY = "..."
 DATABASE_URL = "postgresql://..."      # Supabase
-TWILIO_ACCOUNT_SID = "..."
-TWILIO_AUTH_TOKEN = "..."
-TWILIO_WHATSAPP_FROM = "whatsapp:+..."
+KAPSO_API_KEY = "..."
+KAPSO_PHONE_NUMBER_ID = "..."
+KAPSO_WEBHOOK_SECRET = "..."           # solo en Render; la misma del webhook en Kapso
 DEMO_MODE = false
 GROQ_API_KEY = "..."      # opcional, voz
 TYPESAFE_API_KEY = "..."  # opcional
 FIRECRAWL_API_KEY = "..." # opcional
 ```
 
-Los secretos nunca van en el código ni en el repositorio (que es público). `.streamlit/secrets.toml` y `.env` deben estar en `.gitignore`. Validar la firma de Twilio en el webhook (`X-Twilio-Signature`).
+Los secretos nunca van en el código ni en el repositorio (que es público). `.streamlit/secrets.toml` y `.env` deben estar en `.gitignore`. Validar la firma de Kapso en el webhook (`X-Webhook-Signature`, HMAC-SHA256 del cuerpo).
 
 ## 12. Datos
 
@@ -213,6 +215,8 @@ Los abogados trabajan en una hoja compartida; un script (`scripts/hoja_a_json.py
 | `llevar` | Documentos, separados por `;` |
 | `canal_alternativo` | Si se puede hacer en línea o por teléfono, y cómo; o `ninguno` |
 | `fuente` | De dónde salió (fuente de Croma) |
+
+Columnas opcionales, agregadas por los abogados: `autoridad_competente` (quien resuelve el asunto), `alcance`, `fundamento` (norma de esa competencia), `acudir_a` (a dónde ir si el primer paso no funciona), `estrategia`, `prioridad`, `metodos`, `activa_con` y `aval_profesional`. Cuando hay `autoridad_competente`, `autoridad` es la puerta por donde empezar. La app muestra "Versión en construcción" mientras alguna fila no tenga `aprobada=si` y la firma de un abogado en `aval_profesional`.
 
 Reglas de coincidencia:
 - Una fila coincide si su `categoria` es la clasificada y todas sus `condiciones` coinciden con los datos extraídos.
@@ -257,8 +261,8 @@ id,relato,categoria_esperada,ruta_esperada
 
 ```
 app.py                      # Orientación (web)
-pages/1_Mi_pasaporte.py
-pages/2_Panel_entidades.py
+paginas/mi_pasaporte.py
+paginas/panel_entidades.py
 core/interprete.py          # LLM: categoría, subcategoría, datos, riesgo
 core/rutas.py               # carga de tablas y buscador determinista
 core/redactor.py            # explicación en lenguaje claro
@@ -271,7 +275,8 @@ core/db.py                  # acceso a Supabase
 core/pasaporte.py           # pasaporte, códigos de acceso, radicados
 core/auth_funcionarios.py   # login con bcrypt, bloqueo, registro de accesos
 core/voz.py                 # opcional
-whatsapp/bot.py             # FastAPI + Twilio (Render)
+core/kapso.py               # envío de mensajes de WhatsApp
+whatsapp/bot.py             # FastAPI + Kapso (Render)
 data/rutas.json  data/remision.json  data/alertas.json  data/textos_legales.json  data/casos.csv
 scripts/evaluar.py  scripts/hoja_a_json.py  scripts/crear_funcionario.py  scripts/simular_registros.py
 requirements.txt  README.md
@@ -289,7 +294,7 @@ Cada punto debe quedar funcionando y desplegado antes de pasar al siguiente.
 6. Verificador LLM (y su conteo en la evaluación).
 7. Supabase + registro anónimo + **panel para entidades con login** de funcionarios y datos simulados marcados.
 8. **Mi pasaporte** en web: acceso con código (en `DEMO_MODE` mientras no haya WhatsApp), historial, radicados con Croma y "Borrar mi pasaporte".
-9. **WhatsApp** con Twilio Sandbox en Render: mismo flujo de `core/`, consentimientos, creación de pasaporte y envío de los códigos de acceso (con esto, `DEMO_MODE` pasa a `false`).
+9. **WhatsApp** con el Sandbox de Kapso en Render: mismo flujo de `core/`, consentimientos, creación de pasaporte y envío de los códigos de acceso (con esto, `DEMO_MODE` pasa a `false`).
 10. Dirección, horario y teléfono exactos con Croma SUIT.
 11. Voz (web y notas de voz de WhatsApp).
 12. README en español: problema, cómo funciona, roles de los componentes, por qué no alucina, privacidad, resultados de la evaluación, qué es simulado y cómo correrlo.
@@ -298,7 +303,7 @@ Cada punto debe quedar funcionando y desplegado antes de pasar al siguiente.
 
 ## 16. Fuera de alcance
 
-- API oficial de WhatsApp Business (se usa el Sandbox de Twilio), apps nativas, sistemas multiagente con búsqueda libre.
+- API oficial de WhatsApp Business (se usa el Sandbox de Kapso), apps nativas, sistemas multiagente con búsqueda libre.
 - Contraseñas para ciudadanos (usan código por WhatsApp).
 - Guardar relatos o datos demográficos (edad, género, etnia).
 - Mapas embebidos, geocodificación y uso del GPS del usuario.
