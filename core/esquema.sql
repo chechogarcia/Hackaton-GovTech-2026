@@ -16,6 +16,8 @@ create table if not exists registros_anonimos (
     canal text not null check (canal in ('web', 'whatsapp')),
     simulado boolean not null default false
 );
+-- Solo en casos sin categoría clara: lo que sugiere el intérprete, sin confirmar.
+alter table registros_anonimos add column if not exists categoria_sugerida text;
 create index if not exists registros_departamento on registros_anonimos (departamento);
 alter table registros_anonimos enable row level security;
 

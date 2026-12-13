@@ -69,6 +69,25 @@ def test_registro_sin_datos_personales():
     assert registro.a_fila(Resultado("remision", True, motivo="error_tecnico"), "web") is None
 
 
+def test_categoria_sugerida_solo_sin_ruta_clara():
+    def fila(categoria, posible, motivo="sin_categoria", **extra):
+        c = Clasificacion(categoria, "ninguna", "baja", False, {}, categoria_posible=posible)
+        return registro.a_fila(Resultado("remision", False, c, motivo=motivo, **extra), "web")
+
+    f = fila("no_se", "laboral")
+    assert (f["categoria"], f["categoria_sugerida"], f["ruta_id"]) == ("no_se", "laboral", None)
+    assert fila("no_se", "ninguna")["categoria_sugerida"] is None
+    assert fila("deuda", "ninguna")["categoria_sugerida"] == "deuda"  # dudaba: queda como sugerencia
+    assert fila("deuda", "laboral", "varias_rutas")["categoria_sugerida"] is None
+
+
+def test_simulados_sin_categoria():
+    i, j = (simular_registros.COLUMNAS.index(x) for x in ("categoria", "categoria_sugerida"))
+    filas = simular_registros.generar(1500, date(2026, 12, 13))
+    assert 0.03 < sum(f[i] == "no_se" for f in filas) / len(filas) < 0.07
+    assert all(f[i] == "no_se" for f in filas if f[j])
+
+
 # Estas pruebas vacían las tablas: solo se permiten contra una base en este equipo.
 es_local = "@127.0.0.1" in os.environ.get("TEST_DATABASE_URL", "")
 con_base = pytest.mark.skipif(not es_local, reason="sin TEST_DATABASE_URL local")

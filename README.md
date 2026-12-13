@@ -108,6 +108,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
 - El pasaporte se puede borrar por completo, desde la web o desde WhatsApp.
 - El panel solo muestra datos agregados. Los grupos con menos de 5 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
+- Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.
 
 ## Qué es real y qué es simulado
 

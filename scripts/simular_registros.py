@@ -16,13 +16,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core import db, divipola, rutas  # noqa: E402
 
 SEMANAS = 12
+SIN_CATEGORIA = 0.05  # suposición para la demo, no una medición
 PESOS = {
     "11001": 30, "05001": 14, "76001": 12, "08001": 8, "13001": 6, "25754": 6, "68001": 5,
     "54001": 4, "66001": 4, "73001": 3, "50001": 3, "17001": 2, "41001": 2, "52001": 2,
 }
 COLUMNAS = (
     "fecha", "municipio", "departamento", "categoria", "subcategoria", "tipo_responsabilidad",
-    "ruta_id", "remitido", "motivo_remision", "riesgo", "canal", "simulado",
+    "ruta_id", "remitido", "motivo_remision", "categoria_sugerida", "riesgo", "canal", "simulado",
 )
 
 
@@ -40,16 +41,18 @@ def generar(cantidad: int, hoy: date, semilla: int = 2026) -> list[tuple]:
         riesgo = azar.random() < 0.06
         suerte = azar.random()
         f = azar.choice(rutas.rutas())
-        if suerte < 0.12:
+        sugerida = None
+        if suerte < SIN_CATEGORIA:
             detalle = ("no_se", None, None, None, True, "sin_categoria")
-        elif suerte < 0.20:
+            sugerida = azar.choice([*rutas.cargar("areas"), None])
+        elif suerte < SIN_CATEGORIA + 0.08:
             motivo = azar.choice(["datos_insuficientes", "varias_rutas"])
             detalle = (f["categoria"], f["subcategoria"], None, None, True, motivo)
         else:
             detalle = (
                 f["categoria"], f["subcategoria"], f["tipo_responsabilidad"], f["id"], False, None,
             )
-        filas.append((*comunes, *detalle, riesgo, canal, True))
+        filas.append((*comunes, *detalle, sugerida, riesgo, canal, True))
     return filas
 
 

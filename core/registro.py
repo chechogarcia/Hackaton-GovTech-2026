@@ -4,9 +4,15 @@ from threading import Thread
 
 from core import db, divipola, rutas
 from core.flujo import AUTOLESION, Resultado
-from core.interprete import NO_SE
+from core.interprete import NO_SE, Clasificacion
 
 log = logging.getLogger(__name__)
+
+
+def sugerida(c: Clasificacion) -> str | None:
+    """Categoría posible de un caso sin ruta clara. Es una sugerencia: no cuenta como categoría."""
+    posible = c.categoria if c.categoria != NO_SE else c.categoria_posible
+    return posible if posible and posible != rutas.NINGUNA else None
 
 
 def a_fila(r: Resultado, canal: str, municipio_elegido: str | None = None) -> dict | None:
@@ -21,6 +27,7 @@ def a_fila(r: Resultado, canal: str, municipio_elegido: str | None = None) -> di
         "municipio": municipio,
         "departamento": municipio[:2] if municipio else None,
         "categoria": NO_SE if sin_categoria else c.categoria,
+        "categoria_sugerida": sugerida(c) if sin_categoria else None,
         "subcategoria": r.fila["subcategoria"] if r.fila else subcategoria,
         "tipo_responsabilidad": r.fila["tipo_responsabilidad"] if r.fila else None,
         "ruta_id": r.fila["id"] if r.fila else None,

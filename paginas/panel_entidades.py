@@ -9,11 +9,14 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 
 from core import auth_funcionarios as auth
-from core import db, divipola, panel
+from core import db, divipola, panel, rutas
+from core.interprete import NO_SE
 
 log = logging.getLogger(__name__)
 
 AZUL = "#1F5FBF"
+GRIS = "#6B7A90"  # sugerencias sin confirmar: no se confunden con los datos
+SIN_CATEGORIA = "Otros temas o relato poco claro"
 MINUTOS_SESION = 30
 TODOS = "Todos"
 MOTIVOS = {
@@ -26,7 +29,13 @@ MOTIVOS = {
 
 
 def etiqueta(valor: str) -> str:
-    return "Sin clasificar" if valor == "no_se" else valor.replace("_", " ").capitalize()
+    return SIN_CATEGORIA if valor == NO_SE else valor.replace("_", " ").capitalize()
+
+
+def etiqueta_sugerida(valor: str | None) -> str:
+    if not valor:
+        return "Sin sugerencia"
+    return rutas.cargar("areas").get(valor, {}).get("nombre") or etiqueta(valor)
 
 
 def miles(n: int) -> str:
@@ -77,8 +86,12 @@ def tabla(datos: pd.DataFrame) -> None:
         st.dataframe(datos, hide_index=True, width="stretch")
 
 
-def barras(titulo: str, conteos: dict[str, int], columna: str) -> None:
+def barras(
+    titulo: str, conteos: dict[str, int], columna: str, color: str = AZUL, nota: str = ""
+) -> None:
     st.subheader(titulo)
+    if nota:
+        st.caption(nota)
     if not conteos:
         st.caption(f"No hay suficientes casos para mostrarlo (mínimo {panel.MINIMO}).")
         return
@@ -91,7 +104,7 @@ def barras(titulo: str, conteos: dict[str, int], columna: str) -> None:
         ),
         tooltip=[f"{columna}:N", alt.Tooltip("Total:N", title="Casos")],
     )
-    grafica = base.mark_bar(color=AZUL, size=18, cornerRadiusEnd=4) + base.mark_text(
+    grafica = base.mark_bar(color=color, size=18, cornerRadiusEnd=4) + base.mark_text(
         align="left", dx=6
     ).encode(text="Total:N")
     st.altair_chart(grafica.properties(height=34 * len(datos) + 10), width="stretch")
@@ -153,6 +166,7 @@ def con_nombres(r: dict) -> dict:
     return {
         **r,
         "categoria": etiqueta(r["categoria"]),
+        "categoria_sugerida": etiqueta_sugerida(r["categoria_sugerida"]),
         "subcategoria": etiqueta(r["subcategoria"] or "sin detalle"),
         "tipo_responsabilidad": etiqueta(r["tipo_responsabilidad"] or "sin ruta"),
         "municipio": divipola.municipios().get(r["municipio"], "Sin municipio"),
@@ -193,6 +207,14 @@ def mostrar_panel(funcionario: dict) -> None:
     barras("Conflictos más frecuentes", panel.por_campo(registros, "categoria"), "Categoría")
     detalle("Detalle por tipo de conflicto", registros, "categoria", "subcategoria",
             ["Categoría", "Subcategoría"])
+    sin_categoria = [r for r in registros if r["categoria"] == SIN_CATEGORIA]
+    if len(sin_categoria) >= panel.MINIMO:
+        barras(
+            "De qué podrían tratarse los otros temas",
+            panel.por_campo(sin_categoria, "categoria_sugerida"), "Categoría posible", GRIS,
+            f"💡 Sugerencia de la inteligencia artificial, sin confirmar, para los casos de «{SIN_CATEGORIA}». "
+            "No cambia los conteos de las otras gráficas ni la orientación que recibió la persona.",
+        )
     if len({r["municipio"] for r in registros}) > 1:
         detalle("Conflictos por municipio", registros, "municipio", "categoria",
                 ["Municipio", "Categoría"])

@@ -48,7 +48,12 @@ Reglas:
   valor de un mes sin decir cuántos. No hagas cuentas ni supongas.
 - municipio: el que mencione la persona; si no lo dice, "desconocido".
 - datos: usa "desconocido" si el relato no lo dice ni se deduce con claridad. No supongas. Los
-  datos que solo admiten "si" o "no" van en "si" únicamente cuando el relato lo cuenta."""
+  datos que solo admiten "si" o "no" van en "si" únicamente cuando el relato lo cuenta.
+- categoria_posible: elígela de última y sin que cambie ninguna otra respuesta. Es "ninguna" si
+  la categoría no es "no_se". Si es "no_se", di a qué categoría o área se parece más el problema.
+  Es solo una sugerencia para estadísticas, así que puede ser aproximada. Usa "ninguna" si el
+  relato no da ninguna pista. Además de las categorías de arriba, hay estas áreas:
+  {areas}"""
 
 
 @dataclass
@@ -60,6 +65,7 @@ class Clasificacion:
     datos: dict[str, str] = field(default_factory=dict)
     solo_accidente: bool = False  # hay riesgo, pero no por culpa de la otra persona
     autolesion: bool = False
+    categoria_posible: str = ""  # sugerencia para estadísticas: nunca decide la ruta
     tema: str = ""  # clave de data/temas.json cuando la tabla no cubre el problema
 
 
@@ -122,6 +128,9 @@ def _esquema() -> dict:
             "municipio": {"type": "string"},
             "monto": {"type": "string"},
             "datos": _objeto(condiciones),
+            "categoria_posible": _enum(
+                [*rutas.categorias(), *rutas.cargar("areas"), rutas.NINGUNA]
+            ),
         }
     )
 
@@ -135,6 +144,9 @@ def interpretar(relato: str) -> Clasificacion:
             temas="\n  ".join(
                 f"- {k}: {t['descripcion']}. Ejemplos: {' | '.join(t['ejemplos'])}"
                 for k, t in rutas.cargar("temas").items()
+            ),
+            areas="\n  ".join(
+                f"- {k}: {a['descripcion']}" for k, a in rutas.cargar("areas").items()
             ),
         ),
         f"<relato>\n{relato}\n</relato>",
@@ -154,6 +166,7 @@ def interpretar(relato: str) -> Clasificacion:
         solo_accidente=r.get("riesgo_solo_accidente", False),
         autolesion=r.get("autolesion", False),
         tema=r.get("tema", ""),
+        categoria_posible=r.get("categoria_posible", ""),
         datos=monto.completar(
             {**r["datos"], "municipio": municipio, "monto": r.get("monto", rutas.DESCONOCIDO)}
         ),

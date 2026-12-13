@@ -233,7 +233,9 @@ Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia
 ```
 registros_anonimos   fecha (día), municipio (DIVIPOLA), departamento, categoria, subcategoria,
                      tipo_responsabilidad (copiado de la fila; null si no hubo ruta),
-                     ruta_id, remitido, motivo_remision, riesgo, canal (web/whatsapp), simulado
+                     ruta_id, remitido, motivo_remision, riesgo, canal (web/whatsapp), simulado,
+                     categoria_sugerida (solo si no hubo categoría clara; sugerencia del intérprete
+                     con áreas de data/areas.json; nunca decide la ruta)
                      -- sin teléfono, sin id de usuario, sin relato
 
 pasaportes           id, telefono (E.164), creado, consentimiento_fecha

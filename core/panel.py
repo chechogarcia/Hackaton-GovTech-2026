@@ -13,7 +13,7 @@ def consultar(region: str) -> list[dict]:
     """Registros de la región. La región sale de la sesión del funcionario, nunca de la página."""
     with db.conexion() as c:
         return c.execute(
-            """select fecha, municipio, departamento, categoria, subcategoria,
+            """select fecha, municipio, departamento, categoria, categoria_sugerida, subcategoria,
                       tipo_responsabilidad, remitido, motivo_remision, simulado
                from registros_anonimos where %(r)s = %(n)s or departamento = %(r)s""",
             {"r": region, "n": NACIONAL},

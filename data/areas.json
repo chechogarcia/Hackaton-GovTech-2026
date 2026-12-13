@@ -1,0 +1,13 @@
+{
+  "laboral": {"nombre": "Trabajo", "descripcion": "Salarios, despidos, contratos, acoso o accidentes en el trabajo"},
+  "salud": {"nombre": "Salud", "descripcion": "EPS, medicamentos, citas, tratamientos u hospitales"},
+  "pension": {"nombre": "Pensiones", "descripcion": "Pensión negada, semanas cotizadas o fondos de pensiones"},
+  "servicios_publicos": {"nombre": "Servicios públicos", "descripcion": "Agua, luz, gas, aseo, teléfono o internet"},
+  "consumo": {"nombre": "Compras y garantías", "descripcion": "Productos defectuosos, garantías o servicios pagados que no cumplieron"},
+  "bancos_y_seguros": {"nombre": "Bancos y seguros", "descripcion": "Bancos, aseguradoras o reportes en centrales de riesgo"},
+  "familia_otros": {"nombre": "Otros temas de familia", "descripcion": "Divorcio, custodia, visitas o herencias, sin violencia"},
+  "transito": {"nombre": "Multas de tránsito", "descripcion": "Comparendos, fotomultas, licencias o vehículos inmovilizados"},
+  "delitos": {"nombre": "Robos y estafas", "descripcion": "Robo, estafa, engaño u otro posible delito"},
+  "negocios": {"nombre": "Negocios y sociedades", "descripcion": "Socios, empresas, marcas o contratos entre comerciantes"},
+  "tramites": {"nombre": "Trámites con el Estado", "descripcion": "Documentos, subsidios, impuestos, colegios públicos o peticiones sin respuesta"}
+}

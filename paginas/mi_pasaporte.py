@@ -109,7 +109,7 @@ def sesion() -> str | None:
 
 
 def etiqueta(categoria: str) -> str:
-    return "Sin clasificar" if categoria == "no_se" else categoria.replace("_", " ").capitalize()
+    return "Otros temas" if categoria == "no_se" else categoria.replace("_", " ").capitalize()
 
 
 def fecha_corta(iso: str | None) -> str:
