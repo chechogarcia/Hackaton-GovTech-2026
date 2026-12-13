@@ -25,5 +25,21 @@
       "si": "Sí",
       "no": "No"
     }
+  },
+  "riesgo_actual": {
+    "pregunta": "¿Está pasando ahora o hay amenazas o peligro inmediato?",
+    "opciones": {
+      "si": "Sí",
+      "no": "No"
+    }
+  },
+  "violencia_familiar": {
+    "pregunta": "¿Cuenta maltrato físico, psicológico, sexual o económico, control o amenazas por parte de su pareja, expareja o familiar?"
+  },
+  "menor_en_riesgo": {
+    "pregunta": "¿Un niño, niña o adolescente es quien recibe maltrato o abuso, o está solo y sin cuidados? No, si el maltrato es contra un adulto aunque haya niños en la casa, o si solo falta la cuota de alimentos."
+  },
+  "acuerdo_fallido": {
+    "pregunta": "¿Dice que ya le reclamó o le propuso una solución a la otra persona, y esta se negó, no respondió o no cumplió lo acordado?"
   }
 }

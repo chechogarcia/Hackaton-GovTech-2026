@@ -1,6 +1,6 @@
 """Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
 from core import rutas, ubicacion
-from core.flujo import MENSAJES_REMISION, Pregunta, Resultado
+from core.flujo import Pregunta, Resultado, mensaje_remision
 
 PIE = "_Esto es orientación, no asesoría jurídica._"
 PEDIR_RELATO = (
@@ -56,18 +56,28 @@ def _ruta(r: Resultado, municipio: str) -> str:
         if fila["requisito_previo"] == "ninguno"
         else fila["requisito_previo"]
     )
+    acuerdo, lugar = rutas.primero_acuerdo(fila), ubicacion.lugar(fila)
+    directorio = ubicacion.directorio(lugar)
     partes = [
         f"Entendimos: {fila['descripcion_corta']}",
-        f"🚪 *Puedes acudir a:*\n{fila['autoridad']}",
+        f"🤝 *Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
+        f"🚪 *{'Si no funciona, acude a' if acuerdo else 'Puedes acudir a'}:*\n"
+        f"{fila['acudir_a'] if acuerdo else fila['autoridad']}",
+        "⏰ *Puede haber un plazo corto.* Pide ayuda hoy."
+        if fila.get("prioridad") == "plazo"
+        else "",
         f"*¿Por qué?*\n{texto['por_que']}" if "por_que" in texto else "",
         f"*Norma:* {fila['norma']}",
-        f"*Antes de ir*\n{antes}",
+        f"*{'Qué hacer primero' if acuerdo else 'Antes de ir'}*\n{antes}",
         "*Qué llevar*\n" + "\n".join(f"• {d}" for d in fila["llevar"]) if fila["llevar"] else "",
         f"*Sin salir de casa*\n{fila['canal_alternativo']}"
         if fila["canal_alternativo"] != "ninguno"
         else "",
-        f"*Cómo llegar*\n{ubicacion.como_llegar(fila['autoridad'], municipio)}\n"
-        "Confirma la dirección y el horario antes de ir.",
+        f"*Cómo llegar: {lugar}*\n{ubicacion.como_llegar(lugar, municipio)}\n"
+        + (f"{directorio['nombre']}: {directorio['url']}\n" if directorio else "")
+        + "Confirma la dirección y el horario antes de ir."
+        if lugar
+        else "",
         f"✅ *Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
         f"*Si eso no funciona*\n{fila['si_falla']}" if fila["si_falla"] else "",
         PIE,
@@ -83,7 +93,7 @@ def _remision(r: Resultado, municipio: str) -> str:
     return "\n\n".join(
         [
             "*Es mejor que hables con una persona*",
-            f"{MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:",
+            mensaje_remision(r.motivo),
             *personas,
             PIE,
         ]

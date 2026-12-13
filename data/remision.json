@@ -1,27 +1,34 @@
 {
-  "estado": "PRUEBA",
+  "estado": "Datos de los abogados (12 de diciembre de 2026), pendientes de aprobación",
   "personas": [
     {
-      "nombre": "PRUEBA Consultorio jurídico",
-      "contacto": "PRUEBA Teléfono y dirección",
-      "fuente": "PRUEBA"
+      "nombre": "Defensoría del Pueblo",
+      "contacto": "Orientación gratuita en la línea 01 8000 914 814.",
+      "enlace": "https://www.defensoria.gov.co/orientacion-al-ciudadano",
+      "fuente": "Abogados del equipo, Puerta Abierta"
+    },
+    {
+      "nombre": "Casa de Justicia",
+      "contacto": "Orientación gratuita en tu municipio. Confirma en el mapa oficial qué servicios tiene la sede.",
+      "enlace": "https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx",
+      "fuente": "Abogados del equipo, Puerta Abierta"
     }
   ],
   "emergencia": [
     {
       "nombre": "Emergencias",
       "telefono": "123",
-      "fuente": "PRUEBA: falta verificar"
+      "fuente": "https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155"
     },
     {
       "nombre": "Orientación a mujeres víctimas de violencia",
       "telefono": "155",
-      "fuente": "PRUEBA: falta verificar"
+      "fuente": "https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155"
     },
     {
       "nombre": "ICBF, cuando hay niños, niñas o adolescentes",
       "telefono": "141",
-      "fuente": "PRUEBA: falta verificar"
+      "fuente": "https://www.icbf.gov.co/linea-141"
     }
   ]
 }

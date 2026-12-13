@@ -33,7 +33,7 @@ def es_valida(explicacion: dict[str, str], fila: dict) -> bool:
     fuente = " ".join(
         " ".join(v) if isinstance(v, list) else str(v)
         for c, v in fila.items()
-        if c not in ("id", "condiciones")
+        if c not in ("id", "condiciones", "metodos")
     )
 
     en_fila = _normas(fuente)

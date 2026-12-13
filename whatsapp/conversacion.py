@@ -54,12 +54,13 @@ def _a_datos(r: Resultado) -> dict:
 
 
 def _a_resultado(d: dict) -> Resultado:
+    fila = next((f for f in rutas.rutas() if f["id"] == d["fila"]), None)
     return Resultado(
         **{
             **d,
             "clasificacion": Clasificacion(**d["clasificacion"]) if d["clasificacion"] else None,
             "pregunta": Pregunta(**d["pregunta"]) if d["pregunta"] else None,
-            "fila": next((f for f in rutas.rutas() if f["id"] == d["fila"]), None),
+            "fila": rutas.tras_intento(fila, d["clasificacion"]["datos"]) if fila else None,
         }
     )
 

@@ -1,0 +1,26 @@
+{
+  "Casa de Justicia": {
+    "nombre": "Mapa oficial de Casas de Justicia",
+    "url": "https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx"
+  },
+  "Consultorio jurídico universitario": {
+    "nombre": "Consultorios jurídicos en LegalApp",
+    "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+  },
+  "Centro de conciliación en derecho de una entidad pública": {
+    "nombre": "Directorio oficial de centros de conciliación",
+    "url": "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k"
+  },
+  "Centro público de conciliación en derecho de familia": {
+    "nombre": "Directorio oficial de centros de conciliación",
+    "url": "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k"
+  },
+  "Centro público autorizado para insolvencia": {
+    "nombre": "Directorio oficial de centros de conciliación",
+    "url": "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k"
+  },
+  "Centro zonal del ICBF": {
+    "nombre": "Página del ICBF sobre cuota de alimentos",
+    "url": "https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos"
+  }
+}

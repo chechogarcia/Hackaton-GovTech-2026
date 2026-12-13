@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from core import config, flujo, interprete, llm, rutas, ubicacion, validador
+from core.interprete import Clasificacion
 
 
 def fila(id, categoria, subcategoria, condiciones=None, letra="A"):
@@ -196,7 +197,8 @@ def test_tabla_real_bien_formada(monkeypatch):
     monkeypatch.setattr(rutas, "cargar", cargar)
     filas = rutas.rutas()
     assert len({f["id"] for f in filas}) == len(filas)
-    columnas = {*fila("x", "y", "z"), "aprobada"}
+    columnas = {*fila("x", "y", "z"), "aprobada", "acudir_a", "estrategia", "prioridad",
+                "metodos", "activa_con"}
     preguntas = rutas.cargar("preguntas")
     for f in filas:
         assert set(f) == columnas, f["id"]
@@ -204,3 +206,58 @@ def test_tabla_real_bien_formada(monkeypatch):
         assert f["categoria"] in rutas.cargar("categorias")
         assert all(c in preguntas for c in f["condiciones"])
     json.dumps(interprete._esquema())
+
+
+# --- Reglas de los abogados: protección primero y acuerdo solo si es seguro -----------------
+
+
+@pytest.fixture
+def tabla_reglas(monkeypatch):
+    base = {"si_falla": "PRUEBA si falla", "descripcion_corta": "PRUEBA", "llevar": [],
+            "texto_norma": "PRUEBA", "canal_alternativo": "ninguno", "requisito_previo": "ninguno",
+            "norma": "PRUEBA Ley 1 de 2000", "ejemplos": ["PRUEBA"], "condiciones": {},
+            "tipo_responsabilidad": "no_aplica", "activa_con": "", "acudir_a": ""}
+    tabla = [
+        {**base, "id": "acuerdo", "categoria": "deuda", "subcategoria": "prestamo",
+         "autoridad": "PRUEBA Propuesta", "acudir_a": "PRUEBA Centro",
+         "estrategia": "acuerdo_voluntario"},
+        {**base, "id": "menor", "categoria": "familia", "subcategoria": "menor",
+         "autoridad": "PRUEBA Línea", "estrategia": "proteccion", "activa_con": "menor_en_riesgo"},
+        {**base, "id": "violencia", "categoria": "familia", "subcategoria": "violencia",
+         "autoridad": "PRUEBA Comisaría", "estrategia": "proteccion",
+         "activa_con": "violencia_familiar"},
+    ]
+    monkeypatch.setattr(rutas, "rutas", lambda: tabla)
+    monkeypatch.setattr(flujo, "_explicar", lambda f: (None, None))
+
+
+def seguir(riesgo=False, categoria="deuda", **datos):
+    subcategoria = "prestamo" if categoria == "deuda" else "ninguna"
+    return flujo._avanzar(Clasificacion(categoria, subcategoria, "alta", riesgo, datos), [])
+
+
+def test_acuerdo_solo_si_es_seguro(tabla_reglas):
+    r = seguir()
+    assert r.fila["id"] == "acuerdo" and rutas.primero_acuerdo(r.fila)
+    r = seguir(riesgo=True)
+    assert (r.tipo, r.motivo) == ("remision", "riesgo")
+
+
+def test_si_ya_lo_intento_pasa_a_la_entidad(tabla_reglas):
+    r = seguir(acuerdo_fallido="si")
+    assert r.fila["autoridad"] == "PRUEBA Centro" and not rutas.primero_acuerdo(r.fila)
+    assert r.fila["requisito_previo"] == "PRUEBA si falla" and r.fila["id"] == "acuerdo"
+    assert rutas.rutas()[0]["autoridad"] == "PRUEBA Propuesta"  # la tabla no cambia
+
+
+def test_la_proteccion_va_antes_que_el_conflicto(tabla_reglas):
+    assert seguir(True, violencia_familiar="si").fila["id"] == "violencia"
+    assert seguir(True, violencia_familiar="si", menor_en_riesgo="si").fila["id"] == "menor"
+    assert seguir(True, "no_se", violencia_familiar="si").fila["id"] == "violencia"
+
+
+def test_senales_van_en_el_esquema_y_no_se_preguntan(tabla_reglas):
+    assert rutas.senales() == ["acuerdo_fallido", "menor_en_riesgo", "violencia_familiar"]
+    datos = interprete._esquema()["properties"]["datos"]["properties"]
+    assert datos["violencia_familiar"]["enum"] == ["si", "no"]
+    assert "violencia_familiar" not in rutas.valores_de_condiciones()

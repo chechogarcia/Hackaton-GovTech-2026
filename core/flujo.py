@@ -16,8 +16,14 @@ MENSAJES_REMISION = {
     "sin_categoria": "Tu caso no encaja con claridad en los que sabemos orientar.",
     "datos_insuficientes": "Nos falta información para decirte con seguridad a dónde ir.",
     "varias_rutas": "Hay más de una autoridad posible para tu caso.",
+    "riesgo": "Por lo que cuentas puede haber peligro. No busques a la otra persona por tu cuenta.",
     "error_tecnico": "Tuvimos un problema técnico y no pudimos analizar tu caso.",
 }
+
+
+def mensaje_remision(motivo: str) -> str:
+    adivinar = "" if motivo == "riesgo" else " Preferimos no adivinar."
+    return f"{MENSAJES_REMISION[motivo]}{adivinar} Aquí te pueden ayudar:"
 
 
 @dataclass
@@ -48,7 +54,7 @@ def iniciar(relato: str) -> Resultado:
     except ErrorLLM as e:
         log.warning("Intérprete no disponible: %s", e)
         return Resultado("remision", riesgo=alerta, motivo="error_tecnico")
-    c.riesgo = c.riesgo or alerta
+    c.riesgo = c.riesgo or alerta or rutas.de_proteccion(c.datos) is not None
     return _avanzar(c, [])
 
 
@@ -66,16 +72,33 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
     def remitir(motivo: str) -> Resultado:
         return Resultado("remision", c.riesgo, c, preguntadas, motivo=motivo)
 
+    def mostrar(fila: dict) -> Resultado:
+        fila = rutas.tras_intento(fila, c.datos)
+        explicacion, rechazo = _explicar(fila)
+        return Resultado(
+            "ruta", c.riesgo, c, preguntadas,
+            fila=fila, explicacion=explicacion, rechazo=rechazo,
+        )
+
+    # La protección va primero, sin importar el conflicto que cuente la persona.
+    if proteccion := rutas.de_proteccion(c.datos):
+        return mostrar(proteccion)
+
     if c.categoria == interprete.NO_SE or c.confianza == "baja":
         return remitir("sin_categoria")
 
+    if c.riesgo and not any(
+        rutas.apta_con_riesgo(f)
+        for f in rutas.rutas()
+        if (f["categoria"], f["subcategoria"]) == (c.categoria, c.subcategoria)
+    ):
+        return remitir("riesgo")
+
     b = rutas.buscar(c.categoria, c.subcategoria, c.datos)
     if b.fila:
-        explicacion, rechazo = _explicar(b.fila)
-        return Resultado(
-            "ruta", c.riesgo, c, preguntadas,
-            fila=b.fila, explicacion=explicacion, rechazo=rechazo,
-        )
+        if c.riesgo and not rutas.apta_con_riesgo(b.fila):
+            return remitir("riesgo")
+        return mostrar(b.fila)
     if b.falta and b.falta not in preguntadas and len(preguntadas) < MAX_PREGUNTAS:
         return Resultado(
             "pregunta", c.riesgo, c, preguntadas, pregunta=_pregunta(b.falta, c.categoria)

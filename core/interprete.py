@@ -34,7 +34,8 @@ Reglas:
   Decide por lo que cuenta el relato. Un cobro, un incumplimiento o una discusión sin
   violencia ni peligro no son riesgo.
 - municipio: el que mencione la persona; si no lo dice, "desconocido".
-- datos: usa "desconocido" si el relato no lo dice ni se deduce con claridad. No supongas."""
+- datos: usa "desconocido" si el relato no lo dice ni se deduce con claridad. No supongas. Los
+  datos que solo admiten "si" o "no" van en "si" únicamente cuando el relato lo cuenta."""
 
 
 @dataclass
@@ -51,12 +52,14 @@ def _catalogo() -> str:
     lineas = []
     for categoria in rutas.categorias():
         lineas.append(f"\n## {categoria}: {descripciones.get(categoria, '')}")
-        for fila in rutas.rutas():
-            if fila["categoria"] == categoria:
-                ejemplos = " | ".join(fila["ejemplos"])
-                lineas.append(
-                    f"- {fila['subcategoria']}: {fila['descripcion_corta']}. Ejemplos: {ejemplos}"
-                )
+        # Una línea por subcategoría, aunque tenga varias filas según sus condiciones.
+        for subcategoria in dict.fromkeys(
+            f["subcategoria"] for f in rutas.rutas() if f["categoria"] == categoria
+        ):
+            filas = [f for f in rutas.rutas() if f["subcategoria"] == subcategoria]
+            descripcion = "; o ".join(f["descripcion_corta"] for f in filas)
+            ejemplos = " | ".join(e for f in filas for e in f["ejemplos"])
+            lineas.append(f"- {subcategoria}: {descripcion}. Ejemplos: {ejemplos}")
     return "\n".join(lineas)
 
 
@@ -82,6 +85,9 @@ def _esquema() -> dict:
         }
         for clave, valores in rutas.valores_de_condiciones().items()
     }
+    for clave in rutas.senales():
+        pregunta = preguntas.get(clave, {}).get("pregunta", clave)
+        condiciones[clave] = {**_enum(["si", "no"]), "description": pregunta}
     return _objeto(
         {
             "categoria": _enum([*rutas.categorias(), NO_SE]),

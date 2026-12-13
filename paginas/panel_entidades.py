@@ -20,6 +20,7 @@ MOTIVOS = {
     "sin_categoria": "No encaja en una categoría",
     "datos_insuficientes": "Faltaron datos",
     "varias_rutas": "Varias autoridades posibles",
+    "riesgo": "Señales de peligro",
 }
 
 

@@ -1,0 +1,44 @@
+{
+  "negociacion_directa": {
+    "nombre": "Negociación directa",
+    "uso": "Propón por escrito una solución concreta, un plazo y cómo confirmar el cumplimiento.",
+    "limite": "Solo si hay libertad y seguridad. No sustituye una conciliación exigida.",
+    "fundamento": "Código Civil, art. 1602",
+    "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf"
+  },
+  "transaccion": {
+    "nombre": "Transacción",
+    "uso": "Si hacen concesiones para prevenir o cerrar una disputa, revisa obligaciones, alcance y firmas.",
+    "limite": "Solo sobre derechos disponibles. Revisa lo que renuncias y cómo afecta un proceso abierto.",
+    "fundamento": "Código Civil, arts. 2469 a 2487 y CGP, art. 312",
+    "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425"
+  },
+  "mediacion": {
+    "nombre": "Mediación",
+    "uso": "Solicita a una persona neutral que facilite el diálogo.",
+    "limite": "Verifica la materia. En asuntos penales exige evaluación especial y participación voluntaria. No proponer contacto con el agresor.",
+    "fundamento": "Ley 1801, art. 233 y Ley 906, arts. 523 a 527",
+    "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+  },
+  "conciliacion_en_derecho": {
+    "nombre": "Conciliación en derecho",
+    "uso": "Solicita audiencia a un operador autorizado. Conserva el acta o la constancia que corresponda.",
+    "limite": "Verificar competencia, excepciones, necesidad de abogado y gratuidad. En asuntos administrativos revisar régimen especial.",
+    "fundamento": "Ley 2220 de 2022, arts. 5 a 12 y 67 a 69",
+    "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  },
+  "conciliacion_en_equidad": {
+    "nombre": "Conciliación en equidad",
+    "uso": "Pide un conciliador en equidad en tu comunidad para resolver un asunto disponible.",
+    "limite": "Confirma su habilitación. No asumir que cumple un requisito de conciliación en derecho.",
+    "fundamento": "Ley 2220 de 2022",
+    "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766"
+  },
+  "amigable_composicion": {
+    "nombre": "Amigable composición",
+    "uso": "Revisen el pacto, el encargo, el costo y la elección del tercero que decidirá con efectos vinculantes.",
+    "limite": "Solo controversias contractuales de libre disposición con acuerdo de las partes. No se presume gratuita ni es diálogo facilitado.",
+    "fundamento": "Ley 1563 de 2012, arts. 59 a 61",
+    "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48366"
+  }
+}

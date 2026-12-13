@@ -137,9 +137,15 @@ def pedir_municipio(r: flujo.Resultado) -> str:
 def mostrar_ruta(r: flujo.Resultado) -> None:
     fila, texto = r.fila, r.explicacion or {}
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
+    acuerdo = rutas.primero_acuerdo(fila)
     with st.container(border=True):
-        st.markdown("Puedes acudir a")
-        st.subheader(f"🚪 {fila['autoridad']}")
+        st.markdown("Primero intenta" if acuerdo else "Puedes acudir a")
+        st.subheader(f"{'🤝' if acuerdo else '🚪'} {fila['autoridad']}")
+        if acuerdo:
+            st.markdown("Si no funciona, acude a")
+            st.subheader(f"🚪 {fila['acudir_a']}")
+    if fila.get("prioridad") == "plazo":
+        st.warning("**Puede haber un plazo corto.** Pide ayuda hoy.")
 
     st.markdown("**¿Por qué?**")
     if "por_que" in texto:
@@ -148,7 +154,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     with st.expander("Leer el texto de la norma"):
         st.write(fila["texto_norma"])
 
-    st.markdown("**Antes de ir**")
+    st.markdown("**Qué hacer primero**" if acuerdo else "**Antes de ir**")
     if "antes" in texto:
         st.write(texto["antes"])
     elif fila["requisito_previo"] == "ninguno":
@@ -162,24 +168,32 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.markdown("**Sin salir de casa**")
         st.write(fila["canal_alternativo"])
 
-    st.markdown("**Cómo llegar**")
-    municipio = pedir_municipio(r)
-    st.link_button(
-        "🗺️ Buscar en Google Maps",
-        ubicacion.como_llegar(fila["autoridad"], municipio),
-        width="stretch",
-    )
-    st.caption("Confirma la dirección y el horario antes de ir.")
+    lugar = ubicacion.lugar(fila)
+    if lugar:
+        st.markdown(f"**Cómo llegar:** {lugar}")
+        municipio = pedir_municipio(r)
+        st.link_button(
+            "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
+        )
+        if directorio := ubicacion.directorio(lugar):
+            st.link_button(f"📋 {directorio['nombre']}", directorio["url"], width="stretch")
+        st.caption("Confirma la dirección y el horario antes de ir.")
     if "siguiente_paso" in texto:
         st.success(f"**Tu siguiente paso:** {texto['siguiente_paso']}")
     if fila["si_falla"]:
         st.markdown("**Si eso no funciona**")
         st.write(fila["si_falla"])
+    if fila.get("metodos") and not r.riesgo:
+        with st.expander("Formas de resolverlo sin ir a juicio"):
+            for metodo in fila["metodos"]:
+                m = rutas.cargar("mecanismos")[metodo]
+                st.markdown(f"**{m['nombre']}.** {m['uso']} {m['limite']}")
+                st.caption(m["fundamento"])
 
 
 def mostrar_remision(r: flujo.Resultado) -> None:
     st.subheader("Es mejor que hables con una persona")
-    st.write(f"{flujo.MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:")
+    st.write(flujo.mensaje_remision(r.motivo))
     municipio = pedir_municipio(r)
     for p in rutas.cargar("remision")["personas"]:
         with st.container(border=True):
@@ -190,6 +204,8 @@ def mostrar_remision(r: flujo.Resultado) -> None:
                 ubicacion.como_llegar(p["nombre"], municipio),
                 width="stretch",
             )
+            if p.get("enlace"):
+                st.link_button("📋 Página oficial", p["enlace"], width="stretch")
 
 
 def orientacion() -> None:

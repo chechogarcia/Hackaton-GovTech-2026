@@ -21,6 +21,8 @@ COLUMNAS = [
     "canal_alternativo", "fuente",
 ]
 PUEDEN_IR_VACIAS = {"condiciones", "si_falla", "llevar", "canal_alternativo"}
+# Opcionales: si la hoja no las trae, la app funciona sin ellas.
+OPCIONALES = ["acudir_a", "estrategia", "prioridad", "metodos", "activa_con"]
 CODIGOS = ("id", "categoria", "subcategoria", "tipo_responsabilidad")
 TIPOS = {"contractual", "extracontractual", "no_aplica"}
 
@@ -86,6 +88,14 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
         fila["condiciones"] = condiciones
         # Columna opcional: mientras falte una aprobación, la app avisa que está en revisión.
         fila["aprobada"] = normalizar(original.get("aprobada", "")) == "si"
+        for c in OPCIONALES:
+            valor = original.get(c, "")
+            fila[c] = valor if c == "acudir_a" else _codigo(valor)
+        fila["metodos"] = [_codigo(m) for m in _lista(original.get("metodos", ""))]
+        for m in set(fila["metodos"]) - set(rutas.cargar("mecanismos")):
+            errores.append(f"{lugar}: el método {m} no está en data/mecanismos.json")
+        if fila["estrategia"] in rutas.PRIMERO_ACUERDO and not fila["acudir_a"]:
+            avisos.append(f"{lugar}: falta acudir_a, la entidad a la que se va si no hay acuerdo")
         fila["ejemplos"], fila["llevar"] = _lista(fila["ejemplos"]), _lista(fila["llevar"])
         filas.append(fila)
 
@@ -99,7 +109,8 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
     descripciones, preguntas = rutas.cargar("categorias"), rutas.cargar("preguntas")
     for categoria in sorted({f["categoria"] for f in filas} - set(descripciones) - {""}):
         errores.append(f"La categoría {categoria} no tiene descripción en data/categorias.json")
-    for clave in sorted({c for f in filas for c in f["condiciones"]} - set(preguntas)):
+    claves = {c for f in filas for c in [*f["condiciones"], f["activa_con"]] if c}
+    for clave in sorted(claves - set(preguntas)):
         avisos.append(f"La condición {clave} no tiene pregunta en data/preguntas.json")
 
     for a, b in combinations(filas, 2):

@@ -9,6 +9,12 @@ from core.texto import normalizar
 NINGUNA = "ninguna"
 DESCONOCIDO = "desconocido"
 OTRO = "otro"
+INTENTO = "acuerdo_fallido"  # dato que dice si la persona ya intentó un acuerdo
+
+# Estrategias de la tabla. Con las primeras, la ficha propone un paso propio antes de ir a una
+# entidad; con las segundas, además hay que encontrarse con la otra persona.
+PRIMERO_ACUERDO = {"acuerdo_voluntario", "autogestion"}
+CON_LA_OTRA_PERSONA = PRIMERO_ACUERDO | {"conciliacion_derecho", "conciliacion_familia"}
 
 
 @lru_cache
@@ -39,6 +45,42 @@ def valores_de_condiciones() -> dict[str, list[str]]:
         # "otro" permite decir que el caso no es ninguno de los de la tabla.
         valores |= {"si", "no"} if valores <= {"si", "no"} else {OTRO}
     return {clave: sorted(valores) for clave, valores in sorted(claves.items())}
+
+
+def senales() -> list[str]:
+    """Datos que no se preguntan: señales de protección de la tabla e intento de acuerdo."""
+    claves = {f["activa_con"] for f in rutas() if f.get("activa_con")}
+    if any(primero_acuerdo(f) for f in rutas()):
+        claves.add(INTENTO)
+    return sorted(claves)
+
+
+def de_proteccion(datos: dict[str, str]) -> dict | None:
+    """Ruta de protección que va antes que cualquier otra. Si hay varias, gana un menor en riesgo."""
+    activas = [f for f in rutas() if f.get("activa_con") and datos.get(f["activa_con"]) == "si"]
+    return min(activas, key=lambda f: f["activa_con"], default=None)
+
+
+def primero_acuerdo(fila: dict) -> bool:
+    return fila.get("estrategia") in PRIMERO_ACUERDO and bool(fila.get("acudir_a"))
+
+
+def tras_intento(fila: dict, datos: dict[str, str]) -> dict:
+    """Si la persona ya intentó el acuerdo, la ficha empieza en el paso siguiente (`si_falla`)."""
+    if not (primero_acuerdo(fila) and datos.get(INTENTO) == "si" and fila["si_falla"]):
+        return fila
+    return {
+        **fila,
+        "autoridad": fila["acudir_a"],
+        "requisito_previo": fila["si_falla"],
+        "si_falla": "",
+        "estrategia": "orientacion",
+    }
+
+
+def apta_con_riesgo(fila: dict) -> bool:
+    """Con señales de peligro no se propone un encuentro con la otra persona."""
+    return fila.get("estrategia") not in CON_LA_OTRA_PERSONA
 
 
 def en_revision() -> bool:

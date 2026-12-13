@@ -1,7 +1,8 @@
 {
-  "arriendo": "Depósitos, cánones atrasados, desalojos, daños al inmueble. Una deuda de arriendo va aquí, no en deuda.",
+  "arriendo": "Depósitos, cánones atrasados, desalojos, aumentos, terminación del contrato, reparaciones. Una deuda de arriendo va aquí, no en deuda.",
   "deuda": "Préstamos entre personas, letras o pagarés, deudas con empresas. No incluye deudas de arriendo.",
   "cuota_alimentos": "Fijar cuota, incumplimiento, aumento o rebaja.",
-  "convivencia": "Ruido, mascotas, conjuntos residenciales, daños entre vecinos.",
-  "danos": "Daños causados por un hecho puntual, sin contrato de por medio (accidentes de tránsito, algo que otra persona rompió o dañó). Si el daño es parte de un problema de convivencia entre vecinos, va en convivencia."
+  "convivencia": "Ruido, suciedad o molestias de mascotas, conjuntos residenciales, ocupación de un predio, paso por un camino. No incluye daños a la casa o a las cosas, aunque los cause un vecino: eso va en danos.",
+  "danos": "Daños a bienes o personas sin contrato de por medio: accidentes de tránsito, algo que otra persona, su mascota o su obra rompió o dañó, humedades y filtraciones. Incluye los daños entre vecinos.",
+  "familia": "Solo protección: violencia en la familia o la pareja, o un niño en peligro o abandonado. No incluye divorcio, custodia, visitas ni herencias."
 }

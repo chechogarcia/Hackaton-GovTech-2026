@@ -1,6 +1,7 @@
 """Enlaces "Cómo llegar" de Google Maps, sin API key ni GPS. Sirven en web y en WhatsApp."""
 from urllib.parse import quote
 
+from core import rutas
 from core.rutas import DESCONOCIDO
 
 
@@ -13,3 +14,13 @@ def como_llegar(lugar: str, municipio: str = "", direccion: str = "") -> str:
     if direccion:
         return f"https://www.google.com/maps/dir/?api=1&destination={destino}&travelmode=transit"
     return f"https://www.google.com/maps/search/?api=1&query={destino}"
+
+
+def lugar(fila: dict) -> str:
+    """Entidad que se puede buscar en el mapa; vacío si es una línea telefónica."""
+    return fila.get("acudir_a", fila["autoridad"])
+
+
+def directorio(lugar: str) -> dict | None:
+    """Directorio oficial de esa entidad: {nombre, url}."""
+    return rutas.cargar("directorios").get(lugar)
