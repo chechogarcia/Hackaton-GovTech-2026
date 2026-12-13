@@ -34,7 +34,7 @@ def cambio() -> None:
 
 def empezar_de_nuevo() -> None:
     for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_enviada", "pet_enviando",
-                  "pet_guardada"):
+                  "pet_guardada", "pet_entidad_sugerida"):
         st.session_state.pop(clave, None)
 
 
@@ -72,8 +72,9 @@ def usar_orientacion() -> None:
     st.session_state.pet = peticion.desde_orientacion(
         r.fila, r.clasificacion.datos if r.clasificacion else {}, st.session_state.get("relato_peticion", "")
     )
+    st.session_state.pet_entidad_sugerida = True
     cambio()
-    siguiente()
+    ir("entidad")  # la ruta nombra un tipo de entidad: la persona confirma la sede exacta
 
 
 # --- Preguntas: una por pantalla ---------------------------------------------------------
@@ -82,6 +83,9 @@ def usar_orientacion() -> None:
 def preguntar_entidad(p: Peticion) -> None:
     st.subheader("¿A qué entidad le quieres escribir?")
     st.write("Es la entidad que tiene el papel o la información, o la que debe resolver lo que pides.")
+    if st.session_state.get("pet_entidad_sugerida"):
+        st.info("Te sugerimos esta entidad por lo que nos contaste. Escribe el nombre exacto de la oficina, "
+                "por ejemplo con tu localidad o municipio.")
     with st.form("entidad"):
         valor = st.text_input("Nombre de la entidad", value=p.entidad, max_chars=120,
                               placeholder="Por ejemplo: Comisaría de Familia de Bosa")

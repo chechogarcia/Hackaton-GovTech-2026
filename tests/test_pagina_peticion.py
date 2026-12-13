@@ -99,7 +99,12 @@ def test_empieza_con_lo_que_ya_conto():
     p = at.session_state.pet
     assert p.entidad == "Comisaría de Familia PRUEBA" and p.ciudad == "Bogotá"
     assert p.hechos == ["En marzo firmamos la cuota en la comisaría.", "No me dieron copia del acta."]
-    assert at.session_state.pet_paso == "pedidos"  # solo pregunta lo que falta
+    assert at.session_state.pet_paso == "entidad"  # confirma la oficina exacta
+    assert "nombre exacto de la oficina" in texto(at)
+    at.text_input[0].input("Comisaría de Familia PRUEBA de Bosa")
+    enviar_formulario(at, "entidad")
+    assert at.session_state.pet.entidad == "Comisaría de Familia PRUEBA de Bosa"
+    assert at.session_state.pet_paso == "pedidos"  # después solo pregunta lo que falta
 
 
 def test_con_riesgo_no_reutiliza_el_relato():

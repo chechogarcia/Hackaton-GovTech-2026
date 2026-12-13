@@ -1,6 +1,6 @@
 {
-  "estado": "Borrador técnico. Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. Pendiente de aprobación de los abogados del equipo.",
-  "aprobada": false,
+  "estado": "Aprobado por el equipo jurídico el 13 de diciembre de 2026. Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026.",
+  "aprobada": true,
   "fuentes": [
     {
       "norma": "Ley 1755 de 2015, arts. 13 a 23",
@@ -139,7 +139,7 @@
     "ayuda": "la Personería de tu municipio, la Defensoría del Pueblo (01 8000 914 814) o un consultorio jurídico",
     "ayuda_norma": "Ley 1755 de 2015, art. 23"
   },
-  "modelo": "MODELO PQR del equipo (PDF entregado el 13 de diciembre de 2026). Cambios frente al modelo, para revisión de Esteban: nombre completo del Código (Ley 1437 de 2011) y quitar la repetición del texto; artículos 15 y 16 sustituidos por la Ley 1755; «identificado» cambia a «con» para no suponer el género; anexos solo si la persona aporta documentos.",
+  "modelo": "MODELO PQR del equipo (PDF entregado el 13 de diciembre de 2026). Formato aprobado por el equipo jurídico el 13 de diciembre de 2026. Cambios aprobados por Esteban Arce el 13 de diciembre de 2026: «con Cédula de Ciudadanía No.» en lugar de «identificado», nombre completo del Código (Ley 1437 de 2011) sin la frase repetida, artículos 15 y 16 sustituidos por la Ley 1755, anexos solo si la persona aporta documentos.",
   "tipos_documento": {
     "CC": "Cédula de Ciudadanía",
     "CE": "Cédula de Extranjería",
