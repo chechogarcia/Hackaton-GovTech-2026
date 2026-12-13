@@ -55,6 +55,8 @@ const PERIODOS = {
 let raiz, lienzo, titulo, chip, sub, alcance, barraPestanas, contenido, zonaMapa, globo, avisoLateral, usuario, botonOir;
 let pantallaAcceso, barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null, mapaPendiente = null;
 let ctx = null;
+let miniMapa, miniDatos = null, miniCargando = false, miniSobre = null, indNav, indPestanas;
+let transicion = false, vistaPintada = null;
 let vista = null; // 'consultas' | 'zonas' | 'guia'
 let pestana = 'resumen';
 let ultimo = {};
@@ -82,7 +84,9 @@ export function render(datos, contenedor, contexto) {
 function construir(contenedor) {
   globo = h('div', { class: 'globo', role: 'tooltip', 'aria-hidden': 'true' });
 
+  indNav = h('span', { class: 'desliza desliza--nav', 'aria-hidden': 'true', hidden: true });
   const nav = h('nav', { class: 'lateral__nav', 'aria-label': 'Portal de entidades' },
+    indNav,
     h('p', { class: 'lateral__grupo' }, 'Consultas en cercanIA'),
     itemNav('consultas', 'Tablero', 'tablero'),
     h('p', { class: 'lateral__grupo' }, 'Datos oficiales'),
@@ -101,7 +105,7 @@ function construir(contenedor) {
       h('img', { src: 'img/marca.png', alt: '', width: 380, height: 380 }),
       h('span', {}, h('b', {}, 'Portal de entidades'), h('small', {}, 'cercanIA'))),
     nav,
-    h('div', { class: 'lateral__espacio' }),
+    h('div', { class: 'lateral__espacio' }, miniMapa = h('section', { class: 'mini-mapa', 'aria-label': 'Índice de zona caliente por departamento' })),
     avisoLateral,
     h('div', { class: 'lateral__pie' },
       h('a', { class: 'nav-item', href: '/', target: '_top' }, ico('atras'), h('span', {}, 'Volver a cercanIA')),
@@ -117,10 +121,11 @@ function construir(contenedor) {
     h('div', { class: 'lienzo__titulos' }, h('div', { class: 'lienzo__fila' }, titulo, chip, chipFuente), sub),
     alcance);
 
-  barraPestanas = h('div', { class: 'pestanas', role: 'tablist', 'aria-label': 'Vistas del tablero' });
+  indPestanas = h('span', { class: 'desliza', 'aria-hidden': 'true', hidden: true });
+  barraPestanas = h('div', { class: 'pestanas pestanas--desliza', role: 'tablist', 'aria-label': 'Vistas del tablero' }, indPestanas);
   for (const [id, texto] of PESTANAS) {
     const b = h('button', { type: 'button', role: 'tab', 'aria-selected': 'false' }, texto);
-    b.addEventListener('click', () => { if (pestana !== id) { pestana = id; pintar(); } });
+    b.addEventListener('click', () => { if (pestana !== id) { pestana = id; transicion = true; pintar(); } });
     botonesPestana[id] = b;
     barraPestanas.append(b);
   }
@@ -146,6 +151,11 @@ function construir(contenedor) {
   contenedor.replaceChildren(raiz);
   activarGlobos();
   activarFoco();
+  // Las fuentes y el ancho de la ventana cambian el tamaño de los botones: los indicadores se recolocan sin animar.
+  const recolocar = () => colocarIndicadores(false);
+  new ResizeObserver(recolocar).observe(barraPestanas);
+  new ResizeObserver(recolocar).observe(nav);
+  if (document.fonts) document.fonts.ready.then(recolocar);
 }
 
 function itemNav(id, texto, nombreIcono) {
@@ -159,12 +169,142 @@ function itemNav(id, texto, nombreIcono) {
 function irA(id) {
   if (vista === id) return;
   vista = id;
+  transicion = true;
   pintar();
   document.body.scrollTo({ top: 0, behavior: 'instant' });
   titulo.focus({ preventScroll: true });
 }
 
 function pintar() {
+  const primera = animar;
+  pintarVista();
+  if (ultimo.pantalla === 'acceso') { vistaPintada = null; return; }
+  colocarIndicadores(true);
+  pintarMini();
+  if ((transicion || primera) && !reducido) entrada(vistaPintada !== vista);
+  transicion = false;
+  vistaPintada = vista;
+}
+
+/** Lo que cambió entra con un leve ascenso escalonado: responde a lo que tocó la persona. */
+function entrada(cambioVista) {
+  const piezas = vista === 'zonas' ? [escenario, fichaMapa] : [...contenido.querySelectorAll(':scope > :not(.rejilla), :scope > .rejilla > *')];
+  if (cambioVista) piezas.unshift(lienzo.querySelector('.lienzo__titulos'));
+  piezas.forEach((el, i) => {
+    el.classList.remove('sube');
+    void el.offsetWidth;
+    el.style.setProperty('--n', String(i));
+    el.classList.add('sube');
+  });
+}
+
+function colocarIndicadores(animado) {
+  colocar(indNav, navBotones[vista], 'y', animado);
+  colocar(indPestanas, barraPestanas.hidden ? null : botonesPestana[pestana], 'x', animado);
+}
+
+/** Una pastilla que se desliza hasta la opción elegida, en vez de aparecer de golpe. */
+function colocar(ind, boton, eje, animado) {
+  const visible = !!boton && boton.offsetParent !== null && boton.offsetWidth > 0;
+  ind.hidden = !visible;
+  if (!visible) { delete ind.dataset.listo; return; }
+  ind.classList.toggle('quieto', !animado || !ind.dataset.listo || reducido);
+  if (eje === 'y') { ind.style.transform = `translateY(${boton.offsetTop}px)`; ind.style.height = `${boton.offsetHeight}px`; }
+  else { ind.style.transform = `translateX(${boton.offsetLeft}px)`; ind.style.width = `${boton.offsetWidth}px`; }
+  ind.dataset.listo = '1';
+}
+
+// ---------- Mini mapa del lateral: el índice de zona caliente de cada departamento ----------
+// Verde donde la justicia está cerca, arcilla donde queda lejos: el mismo sentido del mapa grande, con más contraste sobre el fondo.
+const RAMPA_MAPA = [[0, [178, 202, 180]], [0.45, [232, 210, 172]], [0.75, [207, 138, 102]], [1, [150, 66, 36]]];
+function colorRampa(t) {
+  let i = 0;
+  while (i < RAMPA_MAPA.length - 2 && t > RAMPA_MAPA[i + 1][0]) i++;
+  const [t0, a] = RAMPA_MAPA[i];
+  const [t1, b] = RAMPA_MAPA[i + 1];
+  const k = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+  return `rgb(${a.map((x, j) => Math.round(x + (b[j] - x) * k)).join(',')})`;
+}
+const decimal = (x) => x.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function pintarMini() {
+  if (!miniMapa) return;
+  if (!miniDatos) {
+    if (!miniCargando) {
+      miniCargando = true;
+      fetch('mapa/datos-reales.json').then((r) => r.json()).then((datos) => { miniDatos = armarMini(datos); pintarMini(); })
+        .catch(() => { miniMapa.hidden = true; });
+    }
+    return;
+  }
+  const elegido = vista === 'zonas' ? (mapaEstado && mapaEstado.dpto) || null : (ultimo.pantalla === 'panel' && ultimo.filtros && ultimo.filtros.departamento) || null;
+  if (elegido !== miniDatos.elegido) {
+    for (const [c, el] of miniDatos.piezas) el.classList.toggle('elegido', c === elegido);
+    const el = miniDatos.piezas.get(elegido);
+    if (el) el.parentNode.append(el, miniDatos.marca);  // el borde del elegido queda encima de sus vecinos, y el punto encima de todo
+    miniDatos.elegido = elegido;
+  }
+  pintarDatoMini();
+}
+
+function armarMini(datos) {
+  const lista = datos.dptos.filter((d) => typeof d.idx === 'number');
+  const vals = lista.map((d) => d.idx);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const d of lista) for (const pol of d.p) for (const anillo of pol) for (const [x, y] of anillo) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const S = 20;
+  const svg = h('svg', { class: 'mini-mapa__svg', viewBox: `-4 -4 ${((x1 - x0) * S + 8).toFixed(1)} ${((y1 - y0) * S + 8).toFixed(1)}`, 'aria-hidden': 'true' });
+  const piezas = new Map();
+  const porCodigo = new Map();
+  for (const d of lista) {
+    const t = Math.pow((d.idx - lo) / Math.max(1e-9, hi - lo), 1.15);
+    const ruta = d.p.map((pol) => pol.map((anillo) => `M${anillo.map(([x, y]) => `${((x - x0) * S).toFixed(1)} ${((y1 - y) * S).toFixed(1)}`).join('L')}Z`).join('')).join('');
+    const el = h('path', { d: ruta, 'data-c': d.c, style: `--c:${colorRampa(t)};--retraso:${Math.round(120 + t * 700)}ms` });
+    piezas.set(d.c, el);
+    porCodigo.set(d.c, { c: d.c, n: d.n, idx: d.idx, t, color: colorRampa(t) });
+    svg.append(el);
+  }
+  const marca = h('g', { class: 'mini-mapa__marca' }, h('circle', { class: 'mini-mapa__onda', r: 3.2 }), h('circle', { r: 3.2 }));
+  svg.append(marca);
+  const top = [...porCodigo.values()].sort((a, b) => b.idx - a.idx)[0];
+
+  svg.addEventListener('pointerover', (e) => {
+    const c = (e.target.getAttribute && e.target.getAttribute('data-c')) || null;
+    if (c !== miniSobre) { miniSobre = c; pintarDatoMini(); }
+  });
+  svg.addEventListener('pointerleave', () => { miniSobre = null; pintarDatoMini(); });
+  svg.addEventListener('click', (e) => { const c = e.target.getAttribute && e.target.getAttribute('data-c'); if (c) verEnMapa(c); });
+
+  const dato = h('button', { type: 'button', class: 'mini-mapa__dato' });
+  dato.addEventListener('click', () => verEnMapa(dato.dataset.c));
+  miniMapa.replaceChildren(h('p', { class: 'lateral__grupo' }, 'Índice de zona caliente'), svg, dato);
+  requestAnimationFrame(() => requestAnimationFrame(() => miniMapa.classList.add('listo')));
+  return { svg, piezas, porCodigo, top, marca, dato, hi, elegido: undefined };
+}
+
+function pintarDatoMini() {
+  const m = miniDatos;
+  const c = miniSobre || m.elegido || m.top.c;
+  const d = m.porCodigo.get(c);
+  if (!d) return;
+  const etiqueta = miniSobre ? 'Ver en el mapa' : m.elegido ? (vista === 'zonas' ? 'En el mapa' : 'Estás viendo') : 'Más urgente';
+  m.dato.dataset.c = c;
+  m.dato.setAttribute('aria-label', `${d.n}: índice de zona caliente ${decimal(d.idx)}. Ver en el mapa`);
+  m.dato.replaceChildren(
+    h('span', { class: 'mini-mapa__fila' }, h('i', { style: `background:${d.color}` }), h('b', {}, d.n), h('span', { class: 'num' }, decimal(d.idx))),
+    h('small', {}, etiqueta));
+  const el = m.piezas.get(c);
+  if (el) {
+    const b = el.getBBox();
+    m.marca.style.transform = `translate(${(b.x + b.width / 2).toFixed(1)}px, ${(b.y + b.height / 2).toFixed(1)}px)`;
+  }
+}
+
+function pintarVista() {
   const d = ultimo;
   const dentro = d.pantalla === 'panel';
   // Sin sesión, todo el portal queda detrás de la pantalla de acceso.
@@ -239,9 +379,9 @@ function pintar() {
 
 function pintarLateral(d, dentro) {
   if (dentro && d.simulados) {
-    avisoLateral.replaceChildren(h('div', { class: 'aviso-t' },
-      h('p', { class: 'aviso-t__titulo' }, ico('alerta'), 'Datos simulados'),
-      h('p', {}, 'Son de prueba para la demostración. No describen casos reales.')));
+    // El aviso grande está en el encabezado; aquí basta una línea que lo recuerde en todas las vistas.
+    avisoLateral.replaceChildren(h('p', { class: 'aviso-linea', tabindex: '0', 'data-globo': 'Son de prueba para la demostración. No describen casos reales.' },
+      h('i'), 'Datos simulados'));
   } else if (!dentro) {
     avisoLateral.replaceChildren(h('div', { class: 'aviso-t aviso-t--suave' },
       h('p', { class: 'aviso-t__titulo' }, ico('mapa'), 'El mapa es público'),
@@ -304,6 +444,7 @@ function pintarMapa() {
   fichaMapa.replaceChildren(...fichaDelMapa(m));
   if (cambioNivel && !reducido) { fichaMapa.classList.remove('entra'); void fichaMapa.offsetWidth; fichaMapa.classList.add('entra'); }
   chipFuente.setAttribute('data-globo', `Fuentes: ${m.fuente}`);
+  pintarMini();
 }
 
 function fichaDelMapa(m) {
@@ -416,6 +557,7 @@ function consultasDelDepto(m) {
     pestana = 'resumen';
     irA('consultas');
     if (fl.departamentos && fl.departamento !== m.dpto) {
+      transicion = true;
       lienzo.classList.add('cargando');
       ctx.enviar('portal.filtrar', { departamento: m.dpto, municipio: null }).finally(() => lienzo.classList.remove('cargando'));
     }
@@ -428,6 +570,7 @@ function pintarAlcance(d) {
   const depto = fl.departamentos ? (fl.departamentos.find((x) => x.valor === fl.departamento) || {}).nombre : fl.departamento_fijo;
   const mpio = (fl.municipios || []).find((x) => x.valor === fl.municipio);
   const cambiar = (departamento, municipio) => {
+    transicion = true;
     lienzo.classList.add('cargando');
     ctx.enviar('portal.filtrar', { departamento, municipio }).finally(() => lienzo.classList.remove('cargando'));
   };
@@ -933,6 +1076,8 @@ function grafLinea(p, P) {
         svg.append(h('text', { x: X(i), y: H - 12, 'text-anchor': 'middle', class: 'linea-t__eje' }, corta(x.fecha)));
       }
     });
+    // La semana en curso sigue sumando: un pulso suave lo dice sin palabras.
+    svg.append(h('circle', { cx: pts[n - 1][0], cy: pts[n - 1][1], r: 4, class: 'linea-t__latido' }));
     svg.append(h('circle', { cx: pts[n - 1][0], cy: pts[n - 1][1], r: 4, class: `linea-t__fin${nueva ? ' aparece' : ''}` }));
     const guia = h('line', { class: 'linea-t__cursor', y1: ar - 6, y2: H - ab, x1: 0, x2: 0, visibility: 'hidden' });
     const punto = h('circle', { class: 'linea-t__punto', r: 5.5, cx: 0, cy: 0, visibility: 'hidden' });
