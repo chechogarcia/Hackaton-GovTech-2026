@@ -51,8 +51,11 @@ def test_un_papel_sin_clasificar_no_se_adivina():
 
 def test_la_peticion_conserva_los_datos_y_cambia_el_pedido():
     papel = papeles.faltantes(["El papel donde quedó la cuota"], set())[0]
-    p = papeles.empezar_peticion(papel, Peticion(entidad="Otra", nombre="N", cedula="1", hechos="viejo"))
-    assert (p.entidad, p.hechos, p.nombre, p.cedula) == ("", "", "N", "1")
+    anterior = Peticion(entidad="Otra", nombre="N", cedula="1", hechos=["viejo"],
+                        tipo_documento="CE", celular="3000000000")
+    p = papeles.empezar_peticion(papel, anterior)
+    assert (p.tipo_documento, p.celular) == ("CE", "3000000000")
+    assert (p.entidad, p.hechos, p.nombre, p.cedula) == ("", [], "N", "1")
     assert [x.texto for x in p.pedidos] == [papel["pedido"]]
 
 
@@ -78,7 +81,10 @@ def test_recorrido_en_la_web(todos):
         next(b for b in at.button if b.label == "Ver qué me falta").click().run()
         assert "Te falta 1 de 5" in " ".join(m.value for m in at.markdown)
         pedir = [b for b in at.button if "Pedir este papel" in b.label]
+        at.session_state.pet_enviada = {"destino": "prueba@ejemplo.test"}
+        at.session_state.pet_grupo = "EPS"
         pedir[0].click().run()
+        assert "pet_enviada" not in at.session_state and "pet_grupo" not in at.session_state
         assert not at.exception and at.session_state.pet_paso == "entidad"
         assert "Quién tiene el papel" in " ".join(i.value for i in at.info)
         assert not any(b.label.startswith("Usar:") for b in at.button)

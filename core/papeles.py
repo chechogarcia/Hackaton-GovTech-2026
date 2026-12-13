@@ -42,6 +42,7 @@ def faltantes(nombres: list[str], tiene: set[str]) -> list[dict]:
 def empezar_peticion(papel: dict, anterior: Peticion | None) -> Peticion:
     """Petición con el papel ya pedido. Si la persona ya había escrito sus datos, no se los pide otra vez."""
     nueva = Peticion(pedidos=[Pedido(papel["pedido"], "informacion")])
-    for campo in ("nombre", "cedula", "direccion", "correo", "telefono", "ciudad"):
-        setattr(nueva, campo, getattr(anterior, campo) if anterior else "")
+    if anterior:
+        for campo in ("nombre", "tipo_documento", "cedula", "direccion", "correo", "celular", "ciudad"):
+            setattr(nueva, campo, getattr(anterior, campo))
     return nueva
