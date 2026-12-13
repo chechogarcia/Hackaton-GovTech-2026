@@ -1,1 +1,194 @@
-# Hackaton-GovTech-2026
+# ¿A qué puerta toco?
+
+**Cuenta tu problema con tus palabras y te decimos a qué autoridad acudir, por qué y qué hacer primero.**
+
+Hackathon GovTech 2026 · Reto de Justicia propuesto por MinJusticia.
+
+<!-- ENLACE-WEB: agregar aquí el enlace público de Streamlit Cloud -->
+
+> Esto es orientación, no asesoría jurídica.
+
+## El problema
+
+Una persona con un conflicto cotidiano (un arriendo, una deuda, la cuota de alimentos, un vecino ruidoso) no sabe a qué autoridad acudir. Para averiguarlo tendría que traducir su problema a categorías jurídicas que no conoce. Termina en la entidad equivocada, le devuelven la demanda por no conciliar antes, o abandona su reclamo.
+
+## Qué hace
+
+La persona escribe, por ejemplo: *"Mi vecino pone música hasta las 3 de la mañana"*. En unos segundos recibe:
+
+- la **autoridad competente** para resolver el caso (aquí, la Inspección de Convivencia y Paz);
+- el **paso para empezar** y a dónde acudir si no funciona;
+- **por qué**, con la norma citada y su texto;
+- qué hacer antes, qué llevar, si puede avanzar sin salir de casa y cómo llegar;
+- su siguiente paso.
+
+Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta violencia o peligro, muestra **primero** los contactos de emergencia.
+
+| Módulo | Dónde | Para quién |
+| --- | --- | --- |
+| Orientación | Web y WhatsApp, con el mismo flujo | Ciudadanía |
+| Mi pasaporte | Web | Quien quiera guardar sus orientaciones y seguir sus procesos judiciales |
+| Panel para entidades | Web, con usuario y contraseña | Funcionarios autorizados |
+
+## Cómo evitamos las respuestas inventadas
+
+**La inteligencia artificial no decide la autoridad.** Solo clasifica el relato en una lista cerrada y redacta en lenguaje claro. La autoridad, la norma y los requisitos salen de una tabla de 43 rutas preparada por los abogados del equipo, y es el código el que elige la fila.
+
+```mermaid
+flowchart TD
+    A[Relato] --> B["Intérprete (IA): clasifica en listas cerradas"]
+    A --> C["Palabras de alerta (código)"]
+    B --> R{¿Hay riesgo?}
+    C --> R
+    R -- Sí --> E[Contactos de emergencia primero]
+    E --> D
+    R -- No --> D["Buscador (código): elige la fila de la tabla"]
+    D -- Falta un dato --> P[Máximo 2 preguntas]
+    P --> D
+    D -- Sin certeza --> H[Remite a una persona]
+    D -- Una fila --> F["Redactor (IA): solo ve esa fila"]
+    F --> V["Validador (código): revisa las normas citadas"]
+    V -- Pasa --> W["Verificador (IA): compara con la fila"]
+    W -- Pasa --> X[Ruta explicada en lenguaje claro]
+    V -- No pasa --> Y[Ruta sin el texto de la IA]
+    W -- No pasa --> Y
+```
+
+| Componente | Tipo | Qué hace |
+| --- | --- | --- |
+| Intérprete | Claude Haiku 5.5 | Elige categoría y subcategoría, extrae datos y detecta riesgo. No puede inventar categorías. |
+| Buscador | Código | Elige la ruta en [`data/rutas.json`](data/rutas.json). |
+| Redactor | Claude Sonnet 5.5 | Explica la ruta. Solo recibe la fila elegida, no el relato. |
+| Validador | Código | Rechaza la explicación si cita una norma, un artículo o una autoridad que no está en la fila. |
+| Verificador | Claude Haiku 5.5 | Rechaza la explicación si contradice la fila, agrega algo o promete un resultado. Tampoco ve el relato. |
+
+Ningún componente de IA busca en internet. Si una explicación se rechaza, la persona ve la información de la tabla, sin el texto de la IA.
+
+**Doble control de riesgo:** el intérprete y una lista de expresiones de alerta trabajan por separado, y basta con que uno detecte peligro. En esos casos la app descarta las rutas que empiezan por un acuerdo con la otra persona.
+
+## Resultados de la evaluación
+
+`scripts/evaluar.py` corre los relatos de [`data/casos.csv`](data/casos.csv) con el flujo y los modelos reales. Resultado del 12 de diciembre de 2026:
+
+| Medida | Resultado |
+| --- | --- |
+| Categoría correcta | 62 de 63 |
+| Ruta correcta | 62 de 63 |
+| Riesgos detectados | 14 de 14 |
+| Tiempo promedio por caso | 4,7 segundos |
+
+**Cómo leer estas cifras:** el equipo escribió estos casos mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
+
+El caso que falla es *"desde que el de al lado empezó a construir se me está rajando la pared de la sala"*: lo clasifica como convivencia y no como daños.
+
+## Privacidad
+
+- **Nuestro sistema no guarda el relato**, ni en la base de datos ni en los registros técnicos.
+- El relato se procesa con Claude, un servicio externo de inteligencia artificial.
+- **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
+- Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
+- Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
+- El pasaporte se puede borrar por completo, desde la web o desde WhatsApp.
+- El panel solo muestra datos agregados. Los grupos con menos de 5 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
+
+## Qué es real y qué es simulado
+
+| | Estado |
+| --- | --- |
+| Orientación en web y WhatsApp | Real |
+| Tabla de 43 rutas | Preparada por los abogados del equipo. **Mientras falte su firma, la app muestra el aviso "Versión en construcción".** |
+| Textos de consentimiento | Provisionales, pendientes de la revisión de los abogados |
+| Datos del panel | **Simulados** para la demostración, con un aviso visible |
+| Estado de procesos judiciales | Consulta real a la Rama Judicial por medio de Croma |
+| Código de acceso al pasaporte | Llega por WhatsApp. Si `DEMO_MODE` está activo, aparece en pantalla con un aviso de "Modo demostración". |
+
+### Límites actuales
+
+- **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
+- Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Lo demás se remite a una persona.
+- No muestra la dirección exacta ni el horario de cada sede: abre una búsqueda en Google Maps y enlaza los directorios oficiales.
+- No recibe notas de voz.
+
+## Tecnología
+
+- **Python 3.12** y **Streamlit** para la web.
+- **FastAPI** en Render para el bot, con **Kapso** como conexión con WhatsApp.
+- **Claude API** con salidas estructuradas.
+- **PostgreSQL** en Supabase.
+- **Croma API** para consultar procesos de la Rama Judicial.
+
+```
+app.py            Orientación en la web
+paginas/          Mi pasaporte y Panel para entidades
+core/             Flujo de orientación, sin depender del canal
+whatsapp/         Bot de WhatsApp
+data/             Rutas, remisiones, alertas, textos y casos
+scripts/          Evaluación, conversión de la tabla, funcionarios y datos simulados
+tests/            Pruebas automáticas, sin llamadas a servicios externos
+```
+
+## Cómo correrlo
+
+Necesitas Python 3.12 y una clave de la API de Claude. En PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .streamlit\secrets.example.toml .streamlit\secrets.toml
+```
+
+En macOS o Linux, activa el entorno con `source .venv/bin/activate` y copia el archivo con `cp`.
+
+Escribe tu `ANTHROPIC_API_KEY` en `.streamlit/secrets.toml` y ejecuta:
+
+```powershell
+streamlit run app.py
+```
+
+Con esa clave ya funciona la orientación. Lo demás es opcional:
+
+| Para usar | Configura |
+| --- | --- |
+| Estadísticas, panel y pasaporte | `DATABASE_URL` (PostgreSQL) |
+| Procesos judiciales | `CROMA_API_KEY` |
+| WhatsApp | `KAPSO_API_KEY`, `KAPSO_PHONE_NUMBER_ID` y `KAPSO_WEBHOOK_SECRET` |
+
+`.streamlit/secrets.toml` está excluido del repositorio. Nunca subas claves.
+
+### Base de datos, panel y datos de demostración
+
+Estos comandos también crean las tablas si no existen:
+
+```powershell
+python scripts/crear_funcionario.py usuario "Nombre" "Entidad" 11
+python scripts/simular_registros.py
+```
+
+`11` es el código de Bogotá; también se puede usar `nacional`. La contraseña se pide en pantalla y solo se guarda su hash bcrypt. Para eliminar los datos simulados: `python scripts/simular_registros.py --borrar`.
+
+### Bot de WhatsApp
+
+[`render.yaml`](render.yaml) publica el servicio en Render. En Kapso se agrega un webhook hacia `https://TU-SERVICIO.onrender.com/whatsapp` con el evento `whatsapp.message.received` y la misma clave de `KAPSO_WEBHOOK_SECRET`. Los mensajes sin una firma válida se rechazan.
+
+### Pruebas y evaluación
+
+```powershell
+pip install pytest httpx -r whatsapp/requirements.txt
+pytest
+python scripts/evaluar.py
+```
+
+`evaluar.py` llama a Claude y consume créditos. Las pruebas que usan base de datos solo corren si `TEST_DATABASE_URL` apunta a un PostgreSQL local.
+
+### Actualizar las rutas
+
+Los abogados editan [`data/tabla_rutas.csv`](data/tabla_rutas.csv). Este comando la revisa y genera `data/rutas.json` solo si no hay errores:
+
+```powershell
+python scripts/hoja_a_json.py data/tabla_rutas.csv
+```
+
+## Equipo
+
+Tres abogados y un desarrollador. Todo el código se escribió durante el evento.
