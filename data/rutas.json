@@ -22,7 +22,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 24, 25, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Ley 820 art. 21 https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | CGP, arts. 151 a 154 y 312 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Ley 820, arts. 24, 25 y 32–33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Alcaldía o dependencia de arrendamientos",
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
@@ -38,7 +38,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_002",
@@ -62,7 +62,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 24, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Ley 820 art. 21 https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | CGP, arts. 151 a 154 y 312 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Ley 820, arts. 24, 25 y 32–33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Alcaldía o dependencia de arrendamientos",
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
@@ -76,7 +76,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_003",
@@ -102,12 +102,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 22, 23 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Ley 820 art. 21 https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 26.6, 28.7 y 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -118,7 +118,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_arr_004",
@@ -143,12 +143,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 22, 23 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Ley 820 art. 21 https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 26.6, 28.7 y 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -159,7 +159,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_arr_005",
@@ -184,12 +184,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 820 de 2003, art. 22 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 26.6, 28.7 y 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -200,7 +200,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_arr_006",
@@ -225,12 +225,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, art. 22 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 26.6, 28.7 y 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -241,7 +241,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_arr_007",
@@ -267,12 +267,12 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 8, 24, 27 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · SIDN · Código Civil (Ley 84 de 1873), art. 1985 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Ley 820, arts. 8 y 33. CGP, arts. 17, 18 y 20 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Incumplimiento contractual. Para vivienda compartida bajo vigilancia, verificar también la competencia local.",
     "fundamento": "Ley 820, arts. 8 y 33. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
@@ -284,7 +284,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_008",
@@ -309,7 +309,7 @@
     ],
     "canal_alternativo": "Si necesitas ayuda para acordar, busca un centro público gratuito de conciliación en derecho.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 18, 20, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 820, arts. 20, 32 y 33.a.5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Alcaldía o dependencia de arrendamientos",
     "alcance": "Control del reajuste en vivienda urbana. El cobro de dineros discutidos puede requerir vía civil.",
     "fundamento": "Ley 820, arts. 20, 32 y 33.a.5",
@@ -324,9 +324,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_009",
@@ -351,7 +352,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 7, 14 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -367,7 +368,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_arr_010",
@@ -392,7 +393,7 @@
     ],
     "canal_alternativo": "Si necesitas ayuda para acordar, busca un centro público gratuito de conciliación en derecho.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 820 de 2003, arts. 15, 16, 32, 33 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 820, arts. 15, 16 y 33.a.3 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8738",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Alcaldía o dependencia de arrendamientos",
     "alcance": "Control del depósito prohibido en vivienda urbana. Distinguir garantías de servicios públicos.",
     "fundamento": "Ley 820, arts. 15, 16 y 33.a.3",
@@ -407,9 +408,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_ten_001",
@@ -434,12 +436,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 518, 520, 524 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 26.6, 28.7 y 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -450,7 +452,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_ten_002",
@@ -475,12 +477,12 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 518, 519, 520 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Código de Comercio, arts. 518–524. CGP, arts. 17, 18 y 20 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Diferencias por renovación comercial. Verificar ocupación de dos años con el mismo establecimiento y excepciones.",
     "fundamento": "Código de Comercio, arts. 518 a 524. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
     "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
@@ -492,7 +494,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "arriendo"
   },
   {
     "id": "civ_deu_001",
@@ -517,7 +519,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 780, 789, 793 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -533,7 +535,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_deu_002",
@@ -558,7 +560,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 718, 729, 730 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -572,7 +574,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_deu_003",
@@ -598,7 +600,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Código de Comercio (Decreto 410 de 1971), arts. 772, 773, 774, 789 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -614,7 +616,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_deu_005",
@@ -643,7 +645,7 @@
     ],
     "canal_alternativo": "Si necesitas ayuda para acordar, busca un centro público gratuito de conciliación en derecho.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 25, 28, 419, 420, 421 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 25 y 419–421 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal",
     "alcance": "Monitorio para deuda contractual en dinero determinada, exigible y de mínima cuantía. Puede conocer el despacho de pequeñas causas donde exista.",
     "fundamento": "Código General del Proceso, arts. 17, 25 y 419 a 421",
@@ -662,7 +664,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_deu_006",
@@ -691,7 +693,7 @@
     ],
     "canal_alternativo": "Busca el servicio de insolvencia en el directorio. Confirma autorización, gratuidad y posibles gastos externos.",
     "fuente": "Croma · Regla y extracto · SIDN · Ley 2445 de 2025, arts. 4, 5, 9, 10, 16, 29 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202025/Ley%202445%20de%202025.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), art. 25 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · SIDN · Decreto 1136 de 2025, arts. 2, 3 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201136%20de%202025.pdf | Ley 2445 art. 7 https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202025/Ley%202445%20de%202025.pdf | Decreto 1136 https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%201136%20DEL%2027%20DE%20OCTUBRE%20DE%202025.pdf | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 533–539. Ley 2445 de 2025 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Conciliador de insolvencia autorizado",
     "alcance": "Negociación ante centro habilitado o notaría. Los acreedores deciden el acuerdo. Las controversias judiciales corresponden al juez civil según el art. 534.",
     "fundamento": "Código General del Proceso, arts. 533 a 539. Ley 2445 de 2025",
@@ -703,7 +705,7 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_deu_008",
@@ -729,7 +731,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 424, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 791 de 2002, art. 8 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6921 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -745,7 +747,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_pro_005",
@@ -771,12 +773,12 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Regla y extracto · SIDN · Ley 675 de 2001, art. 58 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 28, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 1801, arts. 231 a 234 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 2220 de 2022, arts. 5 y 8 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 675, art. 58. CGP, art. 17.4 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal",
     "alcance": "Diferencias internas por ley o reglamento. El comité no impone sanciones.",
     "fundamento": "Ley 675, art. 58. Código General del Proceso, art. 17.4",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "abogado": "Primero se intenta con el comité de convivencia o el administrador. Si no funciona, un consultorio jurídico te orienta gratis.",
     "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
@@ -790,7 +792,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_pro_006",
@@ -815,7 +817,7 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · SIDN · Ley 675 de 2001, arts. 29, 48 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 422, 430, 442, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Competencia · CGP, arts. 17, 18, 20, 25 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
@@ -831,7 +833,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_pro_007",
@@ -857,12 +859,12 @@
     ],
     "canal_alternativo": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 20, 28, 382, 590 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · SIDN · Ley 675 de 2001, art. 49 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Competencia · CGP, arts. 20.8 y 382 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil del Circuito",
     "alcance": "Impugnación del acto de asamblea. Revisar de inmediato el término y si hay inscripción.",
     "fundamento": "Código General del Proceso, arts. 20.8 y 382",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "",
+    "abogado": "Para esto necesitas abogado. No te preocupes: un consultorio jurídico puede ayudarte gratis, y si no te toman el caso, puedes pedir uno gratis (amparo de pobreza). Hay poco tiempo para hacerlo: busca ayuda pronto.",
     "seguridad": "",
     "estrategia": "plazo",
     "prioridad": "plazo",
@@ -873,7 +875,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_res_002",
@@ -899,7 +901,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · SIDN · Código Civil (Ley 84 de 1873), arts. 2341, 2356 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 18, 20, 25, 26, 28, 82, 84, 167, 368, 390 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Código Civil, arts. 2341 y 2353 según el hecho. CGP, arts. 17, 18 y 20 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
@@ -916,7 +918,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "fam_ali_001",
@@ -944,7 +946,7 @@
     ],
     "canal_alternativo": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 24, 82, 98, 111, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia, trámite y soportes · Función Pública · Ley 2541 de 2025, art. 3 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=262716 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | ICBF, centros zonales · https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 1098 de 2006, art. 98 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia · CGP, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
@@ -958,7 +960,7 @@
     ],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_002",
@@ -984,7 +986,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · Corte Constitucional · T-432 de 2021 · https://www.corteconstitucional.gov.co/relatoria/2021/T-432-21.htm | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17.6, 21.7 y 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
@@ -1000,7 +1002,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_003",
@@ -1026,7 +1028,7 @@
     ],
     "canal_alternativo": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 82, 98, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | ICBF, centros zonales · https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 1098 de 2006, art. 98 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia · CGP, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
@@ -1040,7 +1042,7 @@
     ],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_004",
@@ -1066,7 +1068,7 @@
     ],
     "canal_alternativo": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397A · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 82, 98, 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | ICBF, centros zonales · https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 1098 de 2006, art. 98 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia · CGP, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
@@ -1080,7 +1082,7 @@
     ],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_005",
@@ -1105,7 +1107,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · Corte Constitucional · T-432 de 2021 · https://www.corteconstitucional.gov.co/relatoria/2021/T-432-21.htm | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17.6, 21.7 y 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
@@ -1121,7 +1123,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_006",
@@ -1150,7 +1152,7 @@
     ],
     "canal_alternativo": "Pide orientación al ICBF en el 01 8000 91 80 80.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 306, 397A, 422, 431, 447, 599 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Función Pública · Ley 1098 de 2006, arts. 129, 130 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia, trámite y soportes · Función Pública · Ley 2541 de 2025, art. 4 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=262716 | Procedibilidad · Función Pública · Ley 2220 de 2022, art. 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · ICBF · Trámites conciliables · https://www.icbf.gov.co/sites/default/files/procesos/pu2.g1.rc_cartilla_abc_tramites_conciliables_v1.pdf | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | ICBF, centros zonales · https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 1098 de 2006, art. 98 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia · CGP, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
@@ -1162,7 +1164,7 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_008",
@@ -1188,7 +1190,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17.6, 21.7 y 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
@@ -1204,7 +1206,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_ali_009",
@@ -1230,7 +1232,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · Regla y extracto · Función Pública · CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390, 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · Secretaría del Senado · Código Civil, art. 411 · http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr012.html | Competencia, trámite y soportes · Función Pública · Ley 2442 de 2024, art. 5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=257036 | Procedibilidad · Función Pública · Ley 2220 de 2022, arts. 67, 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · CGP, arts. 17.6, 21.7 y 397 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado de Familia",
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
@@ -1246,7 +1248,7 @@
     "sedes": [
       "D08"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_con_003",
@@ -1270,7 +1272,7 @@
     ],
     "canal_alternativo": "El 141 recibe reportes sobre niños las 24 horas. Ante peligro inmediato llama al 123. No esperes documentos ni una cita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 2126 de 2021, art. 5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066 | Competencia, trámite y soportes · Función Pública · Ley 1257 de 2008, arts. 16, 17 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34054 | Competencia, trámite y soportes · Función Pública · Ley 294 de 1996, arts. 9, 11, 17 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5387 | Competencia, trámite y soportes · Función Pública · Ley 575 de 2000, art. 5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5372 | Presentación digital · Función Pública · Ley 2213 de 2022, art. 6 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=187626 | Complemento · Ministerio de Justicia y del Derecho · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-es-victima-de-agresiones-por-un-familiar-cercano1212-4688.aspx | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Fiscalía, denuncias · https://www.fiscalia.gov.co/colombia/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/ | Ley 1098, arts. 82 y 111 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 2126, art. 5, parágrafos 1 y 2 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066 | https://www.icbf.gov.co/linea-141",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Comisaría de Familia",
     "alcance": "Protección por violencia en la familia, incluida violencia de pareja con niños expuestos. La línea 141 es un canal de apoyo.",
     "fundamento": "Ley 2126, art. 5, parágrafos 1 y 2",
@@ -1282,7 +1284,7 @@
     "metodos": [],
     "activa_con": "violencia_familiar",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "fam_con_004",
@@ -1305,7 +1307,7 @@
     ],
     "canal_alternativo": "Marca 141 para protección de menores o 123 si hay peligro inmediato.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 1098 de 2006, arts. 82, 96, 97, 98, 99, 100 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 | Competencia, trámite y soportes · Función Pública · Ley 2126 de 2021, art. 5 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066 | Competencia, trámite y soportes · Función Pública · CGP (Ley 1564 de 2012), art. 21 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia, trámite y soportes · SIDN · Ley 1878 de 2018, art. 4 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202018/Ley%201878%20de%202018.pdf | Portal ICBF - Instituto Colombiano de Bienestar Familiar ICBF · https://www.icbf.gov.co/linea-141 | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | ICBF, centros zonales · https://www.icbf.gov.co/portafolio-de-servicios-icbf/fijacion-cuota-de-alimentos | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 2126, art. 5. Ley 1098, arts. 96–100 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066 | https://www.icbf.gov.co/linea-141",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Defensoría de Familia del ICBF",
     "alcance": "Amenaza a menores fuera de violencia familiar o violencia sexual infantil, salvo el supuesto mixto del numeral 4. Verificar competencia subsidiaria.",
     "fundamento": "Ley 2126, art. 5. Ley 1098, arts. 96 a 100",
@@ -1317,7 +1319,7 @@
     "metodos": [],
     "activa_con": "menor_en_riesgo",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "pol_con_001",
@@ -1345,7 +1347,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 77, 79, 80, 206, 216, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 1801, arts. 77, 79, 80 y 206 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
@@ -1357,9 +1359,10 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "pol_con_002",
@@ -1386,7 +1389,7 @@
     ],
     "canal_alternativo": "Si está ocurriendo o hay riesgo, llama al 123 para pedir intervención preventiva. No esperes una cita.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 77, 79, 80, 81 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 1801, art. 81 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Policía Nacional",
     "alcance": "Intervención preventiva frente a ocupación por vías de hecho dentro de las primeras 48 horas. Después, valorar amparo en la Inspección.",
     "fundamento": "Ley 1801, art. 81",
@@ -1398,7 +1401,7 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "pol_con_003",
@@ -1424,7 +1427,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 1801 de 2016, arts. 78, 79, 80, 206, 216, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 1801, arts. 78, 79 y 206 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Protección del ejercicio de una servidumbre existente. Para constituirla o discutir el derecho, vía civil.",
     "fundamento": "Ley 1801, arts. 78, 79 y 206",
@@ -1436,9 +1439,10 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "pol_con_004",
@@ -1464,7 +1468,7 @@
     ],
     "canal_alternativo": "Consulta si la Casa de Justicia local ofrece mediación gratuita. Si no existe, pide orientación al 01 8000 914 814.",
     "fuente": "Croma · Regla y extracto · Función Pública · Ley 2450 de 2025, art. 18 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=259638 | Competencia, trámite y soportes · Función Pública · Ley 1801 de 2016, arts. 33, 206, 216, 222, 223 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | Competencia, trámite y soportes · Función Pública · Ley 2492 de 2025, art. 10 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536 | Policía Nacional de Colombia · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Policía Nacional, emergencias · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Ley 2220 de 2022, arts. 5 y 8 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 1801, arts. 33, 206 y 209. Ley 2450 de 2025 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Policía Nacional para intervención inmediata. Inspección para la medida de su competencia o controversia sobre comparendo.",
     "fundamento": "Ley 1801, arts. 33, 206 y 209. Ley 2450 de 2025",
@@ -1480,9 +1484,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_deu_017",
@@ -1511,7 +1516,7 @@
     ],
     "canal_alternativo": "Consulta el directorio de centros, filtra por municipio y confirma que sea público, gratuito y atienda tu asunto.",
     "fuente": "Croma · CGP, arts. 25, 26, 368, 419 y 422. Ley 2220 de 2022, arts. 8, 11, 67 y 68 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Competencia · CGP, arts. 18, 20, 25, 368, 419 y 422 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Sin título y por encima de 40 salarios mínimos, evaluar declarativo. Hasta 150 conoce el municipal, por encima el circuito. No procede monitorio.",
     "fundamento": "Código General del Proceso, arts. 18, 20, 25, 368, 419 y 422",
@@ -1529,7 +1534,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "pol_con_006",
@@ -1556,7 +1561,7 @@
     ],
     "canal_alternativo": "Consulta si la Casa de Justicia local ofrece mediación gratuita. Si no existe, pide orientación al 01 8000 914 814.",
     "fuente": "Croma · Ley 1801 de 2016, arts. 124.3 y 231 a 234. Ley 675 de 2001, art. 58 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Código Civil, arts. 1602 y 2469 a 2487 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Policía Nacional, emergencias · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Ley 2220 de 2022, arts. 5 y 8 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Competencia · Ley 1801, arts. 124, 206 y 209 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Conductas de convivencia con animales. Policía para atención inicial. Inspección para la medida de su competencia. Daños económicos en ruta civil.",
     "fundamento": "Ley 1801, arts. 124, 206 y 209",
@@ -1572,9 +1577,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_res_011",
@@ -1600,7 +1606,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Código Civil, arts. 2341 y 2353. Ley 2220 de 2022, arts. 67 y 68 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | CGP, arts. 151 a 154 y 312 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Policía Nacional, emergencias · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Competencia · Código Civil, arts. 2341 y 2353 según el hecho. CGP, arts. 17, 18 y 20 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Juzgado Civil Municipal o del Circuito",
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
@@ -1619,7 +1625,7 @@
       "D07",
       "D08"
     ],
-    "abogado_por_monto": true
+    "abogado_por_monto": "si"
   },
   {
     "id": "civ_res_012",
@@ -1645,7 +1651,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Ley 1801 de 2016, art. 77.2. Ley 675 de 2001, arts. 18.2, 51.7 y 58. Código Civil, art. 2341 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf | https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-tengo-desacuerdos-o-conflictos-con-un-vecino-de-mi-edificio-o-conjunto-o-con-los-administradores.aspx | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Ley 2220, arts. 5, 7, 8, 11, 12, 50 y 67 a 69 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | Policía Nacional, emergencias · https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | Competencia · Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
@@ -1660,9 +1666,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_res_013",
@@ -1689,7 +1696,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Código Civil, art. 2341. Ley 1801 de 2016, art. 77.2. Ley 2220 de 2022, arts. 67 y 68 · https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201873/Ley%20084%20de%201873.pdf | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | MinJusticia, consultorios · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx | Datos Abiertos, directorio de centros · https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | CGP, arts. 151 a 154 y 312 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | Ley 2113, arts. 7 a 9 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 | Competencia · Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
@@ -1705,9 +1712,10 @@
     ],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_011",
@@ -1732,7 +1740,7 @@
     ],
     "canal_alternativo": "Marca 123 desde un lugar seguro. No esperes a tener documentos.",
     "fuente": "Croma · Ley 1801 de 2016, arts. 77.5, 79, 80 y 81. CGP, art. 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puedo-hacer-si-alguien-est%C3%A1-alterando-o-perturbando-la-propiedad-de-la-cual-soy-arrendatario.aspx | https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 1801, arts. 77, 79, 80 y 206 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
@@ -1744,7 +1752,7 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   },
   {
     "id": "civ_arr_012",
@@ -1772,7 +1780,7 @@
     ],
     "canal_alternativo": "Consulta el mapa de Casas de Justicia. Confirma qué servicios hay en la sede.",
     "fuente": "Croma · Ley 1801 de 2016, arts. 77.5, 79, 80 y 81. CGP, art. 384 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 | https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puedo-hacer-si-alguien-est%C3%A1-alterando-o-perturbando-la-propiedad-de-la-cual-soy-arrendatario.aspx | https://www.policia.gov.co/noticia/policia-nacional-sensibiliza-comunidad-sobre-uso-las-lineas-emergencia-123-155 | MinJusticia, mapa de Casas de Justicia · https://www.minjusticia.gov.co/programas-co/casas-de-justicia/Paginas/mapa-de-casas-de-justicia-territorio-colombiano.aspx | Defensoría, atención · https://www.defensoria.gov.co/orientacion-al-ciudadano | MinJusticia, convivencia · https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFEn-qu%C3%A9-consiste-la-conciliaci%C3%B3n-en-materia-policiva.aspx | Defensoría Pública · https://www.defensoria.gov.co/defensoria-publica | MinJusticia, servicios locales · https://www.minjusticia.gov.co/programas/casas-de-justicia | Competencia · Ley 1801, arts. 77, 79, 80 y 206 · https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 | https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=263536",
-    "aprobada": false,
+    "aprobada": true,
     "autoridad_competente": "Inspección de Convivencia y Paz",
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
@@ -1784,8 +1792,9 @@
     "metodos": [],
     "activa_con": "",
     "sedes": [
+      "D03",
       "D04"
     ],
-    "abogado_por_monto": false
+    "abogado_por_monto": ""
   }
 ]

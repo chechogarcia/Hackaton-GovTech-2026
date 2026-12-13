@@ -23,6 +23,8 @@ Reglas:
   que tendrías que adivinar. No fuerces una categoría parecida.
 - Elige una subcategoría solo si su descripción cubre el problema central. Usa "ninguna" si la
   categoría es clara pero el problema solo se parece a las subcategorías.
+- Antes de usar "ninguna", revisa las subcategorías de las demás categorías: si una cubre el
+  problema, usa esa subcategoría y su categoría.
 - confianza: "alta" si el relato es claro, "media" si es razonable pero hay dudas menores,
   "baja" si podría ser otra categoría.
 - riesgo: true si hay violencia física, sexual, psicológica o económica, amenazas, extorsión,
@@ -35,8 +37,11 @@ Reglas:
   violencia ni peligro no son riesgo.
 - riesgo_solo_accidente: true únicamente si el peligro viene solo de un animal o de un accidente
   y nadie amenazó, agredió ni quiso dañar a otra persona o a sí mismo. Ante la duda, false.
-- tema: solo si las categorías no cubren el problema central y este es claramente uno de los
-  temas de esta lista. Si no, "ninguno". No uses un tema parecido:
+- autolesion: true solo si la persona que escribe habla de no querer vivir, de hacerse daño o de
+  suicidarse. No si se trata de otra persona, ni si otro la amenaza.
+- tema: elígelo después de la categoría y sin que cambie tu elección. Es "ninguno" si alguna
+  categoría cubre el problema. Si la categoría es "no_se", usa el tema de esta lista que
+  corresponda al problema, o "ninguno" si no hay uno:
   {temas}
 - monto: el total de dinero que la persona quiere cobrar o le están cobrando, en pesos y con
   cifras (por ejemplo, "3000000"). Usa "desconocido" si no lo dice o si solo da una parte, como el
@@ -54,6 +59,7 @@ class Clasificacion:
     riesgo: bool
     datos: dict[str, str] = field(default_factory=dict)
     solo_accidente: bool = False  # hay riesgo, pero no por culpa de la otra persona
+    autolesion: bool = False
     tema: str = ""  # clave de data/temas.json cuando la tabla no cubre el problema
 
 
@@ -111,6 +117,7 @@ def _esquema() -> dict:
             "confianza": _enum(["alta", "media", "baja"]),
             "riesgo": {"type": "boolean"},
             "riesgo_solo_accidente": {"type": "boolean"},
+            "autolesion": {"type": "boolean"},
             "tema": _enum([*rutas.cargar("temas"), rutas.NINGUNO]),
             "municipio": {"type": "string"},
             "monto": {"type": "string"},
@@ -145,6 +152,7 @@ def interpretar(relato: str) -> Clasificacion:
         confianza=r["confianza"],
         riesgo=r["riesgo"],
         solo_accidente=r.get("riesgo_solo_accidente", False),
+        autolesion=r.get("autolesion", False),
         tema=r.get("tema", ""),
         datos=monto.completar(
             {**r["datos"], "municipio": municipio, "monto": r.get("monto", rutas.DESCONOCIDO)}
@@ -160,10 +168,19 @@ def hay_alerta(relato: str, accidentes: bool = True) -> bool:
 
     Con accidentes=False ignora las frases sobre animales y accidentes.
     """
+    grupos = rutas.cargar("alertas")["frases"]
+    return _dice(relato, tuple(g for g in grupos if accidentes or g != ACCIDENTES))
+
+
+def dice_autolesion(relato: str) -> bool:
+    return _dice(relato, ("autolesion",))
+
+
+def _dice(relato: str, grupos: tuple[str, ...]) -> bool:
     texto = _solo_palabras(relato)
     cortes = _cortes(relato)
     inicio = 0
-    while m := _alertas(accidentes).search(texto, inicio):
+    while m := _alertas(grupos).search(texto, inicio):
         if not _negada(texto[: m.start()].split(), cortes):
             return True
         inicio = m.start() + 1
@@ -195,11 +212,11 @@ def _negada(antes: list[str], cortes: set[int]) -> bool:
 
 
 @lru_cache
-def _alertas(accidentes: bool = True) -> re.Pattern:
+def _alertas(grupos: tuple[str, ...]) -> re.Pattern:
     """Une las frases en una expresión: «*» admite terminaciones y «...» hasta 4 palabras."""
     partes = []
-    for grupo, frases in rutas.cargar("alertas")["frases"].items():
-        for frase in frases if accidentes or grupo != ACCIDENTES else []:
+    for grupo in grupos:
+        for frase in rutas.cargar("alertas")["frases"][grupo]:
             tramos = []
             for tramo in frase.split("..."):
                 palabras = normalizar(tramo).split()

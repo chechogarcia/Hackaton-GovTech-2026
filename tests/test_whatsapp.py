@@ -53,7 +53,7 @@ def decir(texto):
 
 
 def test_recorrido_completo(bot_listo):
-    assert "asesoría jurídica" in decir("hola") and "SÍ" in decir("qué es esto")
+    assert "no somos tu abogado" in decir("hola") and "SÍ" in decir("qué es esto")
     assert "Cuéntame" in decir("Sí.")
     r = decir("SECRETO el papá no paga la cuota")
     assert "*1.*" in r and "Responde con el número" in r

@@ -72,7 +72,7 @@ def _a_resultado(d: dict) -> Resultado:
 
 def _repetir(texto: str, respuesta: str) -> list[str]:
     """La persona no respondió lo esperado: si contó un peligro, los contactos van primero."""
-    return [*([mensajes.emergencia()] if hay_alerta(texto) else []), respuesta]
+    return [*([mensajes.ayuda_urgente(texto)] if hay_alerta(texto) else []), respuesta]
 
 
 def acepto_aviso(telefono: str) -> bool:
@@ -116,7 +116,7 @@ def atender(telefono: str, texto: str) -> list[str]:
     if orden in ("nuevo", "empezar", "volver a empezar"):
         guardar(telefono, "relato")
         return [mensajes.pedir_relato()]
-    if orden == "borrar mi pasaporte" and pasaporte.buscar(telefono):
+    if orden in ("borrar", "borrar mi pasaporte") and pasaporte.buscar(telefono):
         guardar(telefono, "borrar")
         return [mensajes.BORRAR]
     return _PASOS[paso](telefono, texto, orden, datos)
@@ -142,17 +142,19 @@ def _pregunta(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
             valor = etiquetas[orden]
         else:
             return _repetir(texto, f"Responde con un número del 1 al {len(valores)}.")
-    alerta = [mensajes.emergencia()] if not opciones and hay_alerta(texto) else []
+    alerta = [mensajes.ayuda_urgente(texto)] if not opciones and hay_alerta(texto) else []
     return [*alerta, *_mostrar(telefono, flujo.responder(anterior, valor))]
 
 
 def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:
-    alerta = [mensajes.emergencia()] if r.riesgo and primera else []
+    alerta = [mensajes.emergencia()] if r.riesgo and primera and r.motivo != flujo.AUTOLESION else []
+    if alerta and r.clasificacion and r.clasificacion.autolesion:
+        alerta = [mensajes.autolesion(), *alerta]
     if r.tipo == "pregunta":
         guardar(telefono, "pregunta", _a_datos(r))
         return [*alerta, mensajes.pregunta(r.pregunta)]
     respuestas = [*alerta, mensajes.resultado(r)]
-    if registro.a_fila(r, "whatsapp") is None:  # error técnico: no hay nada que guardar
+    if registro.a_fila(r, "whatsapp") is None:  # error técnico o autolesión: no se guarda nada
         guardar(telefono, "relato")
         return [*respuestas, mensajes.OTRA]
     guardar(telefono, "estadisticas", _a_datos(r))
@@ -183,7 +185,7 @@ def _pasaporte(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     pasaporte.agregar_orientacion(pasaporte.crear(telefono), _a_resultado(datos))
     return [
         "Creamos tu pasaporte y guardamos esta orientación. Entra a *Mi pasaporte* en nuestra "
-        "página con este mismo número.\n\nPara eliminarlo, escribe *BORRAR MI PASAPORTE*. "
+        "página con este mismo número.\n\nPara eliminarlo, escribe *BORRAR*. "
         + mensajes.OTRA
     ]
 

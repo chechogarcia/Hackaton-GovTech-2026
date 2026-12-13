@@ -65,18 +65,20 @@ flowchart TD
 
 Ningún componente de IA busca en internet. Si una explicación se rechaza, la persona ve la información de la tabla, sin el texto de la IA.
 
-**El dinero se calcula con código:** la persona dice cuánto es («3 millones») y [`core/monto.py`](core/monto.py) lo compara con los topes de la tabla, usando el salario mínimo de [`data/valores.json`](data/valores.json). La persona nunca tiene que pensar en salarios mínimos.
+**El dinero se calcula con código:** la persona dice cuánto es («3 millones») y [`core/monto.py`](core/monto.py) lo compara con los topes de la tabla, usando el salario mínimo de [`data/valores.json`](data/valores.json). La persona nunca tiene que pensar en salarios mínimos. Con esa cuenta también le dice si necesita abogado.
 
 **Doble control de riesgo:** el intérprete y una lista de expresiones de alerta trabajan por separado, y basta con que uno detecte peligro. En esos casos la app descarta las rutas que empiezan por un acuerdo con la otra persona. Además, cuando propone hablar con la otra persona, advierte que no lo haga si no es seguro.
 
+**Si la persona habla de hacerse daño,** la app no muestra ninguna ruta legal, solo las líneas 106 y 123, y no guarda esa consulta en las estadísticas ni en el pasaporte.
+
 ## Resultados de la evaluación
 
-`scripts/evaluar.py` corre los relatos de [`data/casos.csv`](data/casos.csv) con el flujo y los modelos reales. Resultado del 12 de diciembre de 2026:
+`scripts/evaluar.py` corre los relatos de [`data/casos.csv`](data/casos.csv) con el flujo y los modelos reales. Resultado del 13 de diciembre de 2026:
 
 | Medida | Resultado |
 | --- | --- |
-| Categoría correcta | Entre 62 y 63 de 63 |
-| Ruta correcta | Entre 62 y 63 de 63 |
+| Categoría correcta | 62 de 63 |
+| Ruta correcta | 62 de 63 |
 | Riesgos detectados | 14 de 14 |
 | Tiempo promedio por caso | 5 segundos |
 
@@ -84,7 +86,7 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 **Cómo leer estas cifras:** el equipo escribió los 63 casos de la primera tabla mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
 
-El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 y 62 casos, y los fallos fueron distintos. En uno dio la ruta de protección de menores, después de mostrar los contactos de emergencia, en vez de remitir a una persona. En el otro remitió a una persona un caso de daños que sí tiene ruta.
+El caso que falla es *"desde que el de al lado empezó a construir se me está rajando la pared de la sala"*: la app no está segura y lo remite a una persona, aunque la tabla sí tiene una ruta. El modelo no siempre responde igual: en otras corridas acertó entre 61 y 63.
 
 ## Privacidad
 
@@ -102,8 +104,8 @@ El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 
 | | Estado |
 | --- | --- |
 | Orientación en web y WhatsApp | Real |
-| Tabla de 43 rutas | Preparada por los abogados del equipo. **Mientras falte su firma, la app muestra el aviso "Versión en construcción".** |
-| Textos de consentimiento | Provisionales, pendientes de la revisión de los abogados |
+| Tabla de 43 rutas | Preparada por los abogados del equipo y firmada por el abogado Esteban Arce el 13 de diciembre. Si a alguna fila le falta la firma, la app muestra el aviso "Versión en construcción". |
+| Textos de consentimiento | Aprobados por los abogados el 13 de diciembre, salvo el aviso de voz. Falta nombrar al responsable de los datos y un correo de contacto. |
 | Datos del panel | **Simulados** para la demostración, con un aviso visible |
 | Estado de procesos judiciales | Consulta real a la Rama Judicial por medio de Croma |
 | Código de acceso al pasaporte | Llega por WhatsApp. Si `DEMO_MODE` está activo, aparece en pantalla con un aviso de "Modo demostración". |
@@ -111,8 +113,8 @@ El modelo no siempre responde igual: en tres corridas acertó la ruta en 62, 63 
 ### Límites actuales
 
 - **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
-- Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Para otros temas (trabajo, salud, consumo, custodia, divorcio, herencias, estafas y comparendos, entre otros) da una orientación breve tomada de las fichas de los abogados ([`data/temas.json`](data/temas.json)) y remite a una persona. El resto se remite directamente.
-- Solo muestra dirección, horario y teléfono de tres sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
+- Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Para otros temas (trabajo, salud, consumo, servicios públicos, centrales de riesgo, custodia, divorcio, herencias, estafas y comparendos, entre otros) da una orientación breve tomada de las fichas de los abogados ([`data/temas.json`](data/temas.json)) y remite a una persona. El resto se remite directamente.
+- Solo muestra dirección, horario y teléfono de cuatro sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
 - En WhatsApp, quien manda una nota de voz recibe el texto completo y un audio con lo esencial. El audio lo genera gTTS, un servicio de Google que recibe el texto de la respuesta, nunca el relato ni el teléfono.
 
 ## Tecnología

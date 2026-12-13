@@ -97,7 +97,8 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
         fila["metodos"] = [_codigo(m) for m in _lista(original.get("metodos", ""))]
         for m in set(fila["metodos"]) - set(rutas.cargar("mecanismos")):
             errores.append(f"{lugar}: el método {m} no está en data/mecanismos.json")
-        fila["abogado_por_monto"] = fila["abogado_por_monto"] == "si"
+        if fila["abogado_por_monto"] not in ("", "si", "arriendo"):
+            errores.append(f"{lugar}: abogado_por_monto debe ser «si», «arriendo» o vacío")
         fila["sedes"] = _lista(original.get("sedes", ""))
         for s in set(fila["sedes"]) - set(rutas.cargar("sedes")):
             errores.append(f"{lugar}: la sede {s} no está en data/sedes.json")

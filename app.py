@@ -81,7 +81,8 @@ def mostrar_consentimiento() -> None:
         ofrecer_escuchar(aviso)
     estadisticas, municipio = False, None
     if db.disponible():
-        estadisticas = st.checkbox(rutas.cargar("textos_legales")["estadisticas"])
+        st.write(rutas.cargar("textos_legales")["estadisticas"])
+        estadisticas = st.checkbox("Sí, acepto (opcional)")
         if estadisticas:
             nombres = divipola.municipios()
             municipio = st.selectbox(
@@ -222,9 +223,27 @@ def mostrar_sede(sede: dict) -> None:
         pagina.link_button("📋 Página oficial", sede["fuente"], width="stretch")
 
 
+def calcular_abogado_arriendo() -> None:
+    """En los arriendos depende del valor del contrato: dos preguntas y la cuenta la hace el código."""
+    plazos = rutas.cargar("valores")["plazos_contrato"]["opciones"]
+    canon = st.text_input(
+        "¿Cuánto es el arriendo al mes?", placeholder="Por ejemplo: 900 mil o 1.200.000", max_chars=60
+    )
+    if canon and monto.leer(canon) is None:
+        st.caption("No entendí el valor. Escríbelo en números. Por ejemplo: 900000.")
+    plazo = st.radio("¿Por cuánto tiempo firmaron el contrato?", [p["nombre"] for p in plazos], index=None)
+    if canon and plazo:
+        st.write(monto.abogado_por_contrato(canon, plazo))
+    else:
+        st.write(rutas.cargar("valores")["abogado_no_sabe"])
+
+
 def mostrar_abogado(r: flujo.Resultado) -> None:
     datos = r.clasificacion.datos
     st.markdown("**¿Necesitas abogado?**")
+    if r.fila.get("abogado_por_monto") == "arriendo":
+        calcular_abogado_arriendo()
+        return
     if r.fila.get("abogado_por_monto") and monto.en_salarios(datos) is None:
         valor = st.text_input(
             "¿Cuánto dinero es? Dinos el valor y te decimos si necesitas abogado.",
@@ -317,10 +336,17 @@ def mostrar_tema(tema: dict) -> None:
         if tema["primer_paso"]:
             st.markdown(f"**Para empezar:** {tema['primer_paso']}")
         st.markdown(f"**Ayuda gratis:** {tema['ayuda']}")
-        st.caption(f"Norma: {tema['norma'].replace(' | ', '; ')}")
+        if tema["norma"]:
+            st.caption(f"Norma: {tema['norma'].replace(' | ', '; ')}")
         if not tema["aprobada"]:
             st.caption("Información en revisión por los abogados del equipo.")
         st.link_button(f"📋 {tema['enlace']['nombre']}", tema["enlace"]["url"], width="stretch")
+
+
+def mostrar_autolesion() -> None:
+    apoyo = rutas.cargar("remision")["autolesion"]
+    st.error(f"**{apoyo['texto']}**\n\n{apoyo['alcance']}")
+    st.link_button(f"📋 {apoyo['enlace']['nombre']}", apoyo["enlace"]["url"], width="stretch")
 
 
 def mostrar_remision(r: flujo.Resultado) -> None:
@@ -359,7 +385,13 @@ def orientacion() -> None:
     resultado = st.session_state.get("resultado")
     if resultado is None:
         mostrar_formulario()
+    elif resultado.motivo == flujo.AUTOLESION:
+        mostrar_autolesion()
+        st.button("Volver a empezar", on_click=volver_a_empezar, width="stretch")
+        return
     else:
+        if resultado.clasificacion and resultado.clasificacion.autolesion:
+            mostrar_autolesion()
         if resultado.riesgo:
             mostrar_emergencia()
         {"pregunta": mostrar_pregunta, "ruta": mostrar_ruta, "remision": mostrar_remision}[

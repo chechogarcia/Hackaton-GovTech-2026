@@ -88,7 +88,8 @@ def pedir_codigo(telefono: str) -> None:
 def ofrecer_creacion(telefono: str) -> None:
     st.subheader("Todavía no tienes pasaporte")
     st.write("Créalo para guardar tus orientaciones y seguir tus procesos judiciales.")
-    acepta = st.checkbox(rutas.cargar("textos_legales")["pasaporte"])
+    st.write(rutas.cargar("textos_legales")["pasaporte"])
+    acepta = st.checkbox("Sí, acepto")
     if st.button("Crear mi pasaporte", type="primary", disabled=not acepta, width="stretch"):
         abrir(pasaporte.crear(telefono))
     st.button("No, gracias", on_click=salir, width="stretch")

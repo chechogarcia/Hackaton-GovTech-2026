@@ -26,12 +26,17 @@ def directorio(lugar: str) -> dict | None:
     return rutas.cargar("directorios").get(lugar)
 
 
+def _limites(sede: dict, salarios: float | None) -> str:
+    tope = sede.get("si_supera")
+    return tope["texto"] if tope and (salarios or 0) > tope["salarios"] else sede["limites"]
+
+
 def sedes(fila: dict, municipio: str, datos: dict[str, str] | None = None) -> list[dict]:
     """Sedes con dirección confirmada para esta ruta, en el municipio y por el monto del caso."""
     todas = rutas.cargar("sedes")
     codigo, salarios = divipola.codigo_municipio(municipio), monto.en_salarios(datos or {})
     return [
-        {**s, "limites": monto.en_pesos(s["limites"])}
+        {**s, "limites": _limites(s, salarios)}
         for s in (todas[i] for i in fila.get("sedes", []))
         if codigo
         and codigo == divipola.codigo_municipio(s["municipio"])

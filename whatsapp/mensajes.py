@@ -2,7 +2,8 @@
 import re
 
 from core import monto, rutas, ubicacion, voz
-from core.flujo import TEMA_SIN_RUTA, Pregunta, Resultado, mensaje_remision, tema
+from core.flujo import AUTOLESION, TEMA_SIN_RUTA, Pregunta, Resultado, mensaje_remision, tema
+from core.interprete import dice_autolesion
 
 PIE = "_Esto es orientación, no asesoría jurídica._"
 OTRA = "Escribe *NUEVO* para contar otro problema."
@@ -82,6 +83,16 @@ def emergencia() -> str:
     )
 
 
+def autolesion() -> str:
+    apoyo = rutas.cargar("remision")["autolesion"]
+    return f"💙 *{apoyo['texto']}*\n\n{apoyo['alcance']}\n\n{apoyo['enlace']['nombre']}:\n{apoyo['enlace']['url']}"
+
+
+def ayuda_urgente(texto: str) -> str:
+    """Qué contactos mostrar cuando las frases de alerta aparecen en un mensaje."""
+    return autolesion() if dice_autolesion(texto) else emergencia()
+
+
 def pregunta(p: Pregunta) -> str:
     texto = f"{p.texto}\n{p.ayuda}" if p.ayuda else p.texto
     if not p.opciones:
@@ -91,6 +102,8 @@ def pregunta(p: Pregunta) -> str:
 
 
 def resultado(r: Resultado) -> str:
+    if r.motivo == AUTOLESION:
+        return autolesion()
     municipio = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
     if r.tipo == "ruta":
         return ConVoz(_ruta(r, municipio), _ruta_hablada(r))
@@ -195,7 +208,7 @@ def _tema(t: dict) -> list[str]:
         f"*Para empezar:* {t['primer_paso']}" if t["primer_paso"] else "",
         f"*Ayuda gratis:* {t['ayuda']}",
         f"*{t['enlace']['nombre']}:*\n{t['enlace']['url']}",
-        f"*Norma:* {t['norma'].replace(' | ', '; ')}",
+        f"*Norma:* {t['norma'].replace(' | ', '; ')}" if t["norma"] else "",
         "" if t["aprobada"] else "_Información en revisión por los abogados del equipo._",
         "*También te pueden ayudar*",
     ]

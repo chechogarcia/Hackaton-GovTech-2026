@@ -1,4 +1,16 @@
 {
+  "D03": {
+    "municipio": "Bogotá",
+    "nombre": "Casa de Justicia Bosa Centro",
+    "servicio": "Unidad de Mediación y Conciliación (gratuita)",
+    "direccion": "Carrera 81D No. 59A-59 Sur",
+    "horario": "L-V 7:30 a.m.–4:00 p.m.",
+    "telefono": "(601) 377 9595 opción 1 · WhatsApp 317 362 9201 · 01 8000 11 3090",
+    "materias": "Convivencia, arriendos, familia, vecinos. En la misma sede: Comisaría de Familia, Inspecciones 7A y 7B y Fiscalía",
+    "limites": "",
+    "fuente": "https://scj.gov.co/atencion-ciudadano/casas-de-justicia",
+    "verificado": "2026-12-13"
+  },
   "D04": {
     "municipio": "Bogotá",
     "nombre": "Casa de Justicia Bosa Campo Verde",
@@ -19,9 +31,13 @@
     "horario": "Radicación L-J 8:00 a.m.–12:00 m., con cita telefónica",
     "telefono": "Pedir cita por teléfono (número en la página)",
     "materias": "Civil y comercial: arriendos, deudas, daños",
-    "limites": "Hasta 150 salarios mínimos; sin límite para estratos 1 y 2 o protección especial",
+    "limites": "",
     "fuente": "https://apps.procuraduria.gov.co/portal/centro-conciliacion-civil-comercial.page",
-    "verificado": "2026-12-12"
+    "verificado": "2026-12-12",
+    "si_supera": {
+      "salarios": 150,
+      "texto": "Por el valor de tu caso, solo atiende a personas de estratos 1 y 2 o con protección especial"
+    }
   },
   "D08": {
     "municipio": "Bogotá",
@@ -31,7 +47,7 @@
     "horario": "L-V 8:00–12:00 y 1:00–4:00 p.m.",
     "telefono": "(601) 316 5000 ext. 29483",
     "materias": "Conciliación y asuntos de competencia de consultorios",
-    "limites": "Hasta 50 salarios mínimos; atención por estudiantes supervisados",
+    "limites": "Atención por estudiantes supervisados",
     "fuente": "https://derecho.bogota.unal.edu.co/centro-conciliacion/",
     "verificado": "2026-12-12",
     "tope_salarios": 50

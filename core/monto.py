@@ -24,7 +24,6 @@ _NUMERO = re.compile(
     r"(\d[\d.,']*)\s*(?:(millones|millon|palos|palo|melones|melon|mil|k)\b)?(\s+y\s+medio)?"
 )
 _SALARIOS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:salarios|smmlv|smlmv)")
-_TOPE = re.compile(r"(\d+) salarios mínimos(?: mensuales)?")
 MINIMO = 10_000  # «3» o «300» no dicen si son miles o millones: se vuelve a preguntar
 
 
@@ -81,19 +80,38 @@ def completar(datos: dict[str, str]) -> dict[str, str]:
     return {**datos, **{c: "si" if salarios <= tope else "no" for c, tope in topes.items()}}
 
 
-def en_pesos(texto: str) -> str:
-    """Cambia «40 salarios mínimos» por su valor aproximado en pesos."""
-    def cambiar(m: re.Match) -> str:
-        millones = f"{int(m[1]) * salario_minimo() / 1e6:.0f}"
-        return f"{millones} millones de pesos"
-
-    return _TOPE.sub(cambiar, texto)
+def sin_topes(texto: str, salarios: float | None = None) -> str:
+    """Quita los topes de la ficha: el valor ya se comparó aquí y la persona no los necesita."""
+    for f in rutas.cargar("valores")["sin_topes"]["frases"]:
+        if "supera" in f and (salarios or 0) <= f["supera"]:
+            texto = texto.replace(f["si_no"], "")
+        texto = texto.replace(f["dice"], f["mostrar"])
+    return texto
 
 
 def abogado(fila: dict, datos: dict[str, str]) -> str:
     """Si la persona necesita abogado, según el valor del caso cuando la ficha lo pide."""
     salarios = en_salarios(datos)
-    if not fila.get("abogado_por_monto") or salarios is None:
+    # En los arriendos el valor es el del contrato, no lo que debe la persona.
+    if fila.get("abogado_por_monto") != "si" or salarios is None:
         return fila.get("abogado", "")
+    return _por_valor(salarios)
+
+
+def abogado_por_contrato(canon: str, plazo: str) -> str:
+    """Igual que `abogado`, con el valor del contrato: arriendo mensual por el plazo pactado."""
+    valores = rutas.cargar("valores")
+    opcion = next(p for p in valores["plazos_contrato"]["opciones"] if p["nombre"] == plazo)
+    pesos = leer(canon)
+    if not (pesos and opcion["meses"]):
+        return valores["abogado_no_sabe"]
+    salarios = pesos * opcion["meses"] / salario_minimo()
+    # «Más de 1 año» solo da un mínimo: sirve si ya pasa del último tope.
+    if opcion.get("minimo") and salarios <= valores["abogado_por_monto"][-2]["hasta"]:
+        return valores["abogado_no_sabe"]
+    return _por_valor(salarios)
+
+
+def _por_valor(salarios: float) -> str:
     tramos = rutas.cargar("valores")["abogado_por_monto"]
     return next(t["texto"] for t in tramos if t["hasta"] is None or salarios <= t["hasta"])

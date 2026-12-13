@@ -354,7 +354,7 @@ def test_con_el_monto_en_el_relato_no_pregunta(prestamo):
     r = prestamo(monto="3000000")
     assert r.fila["id"] == "civ_deu_005"
     texto = mensajes.resultado(r)
-    assert "puedes hacerlo tú, sin abogado" in texto and "salario" not in texto.lower()
+    assert "puedes hacerlo sin abogado" in texto and "salario" not in texto.lower()
     texto = mensajes.resultado(prestamo(monto="90000000"))
     assert "amparo de pobreza" in texto and "salario" not in texto.lower()
 
@@ -395,7 +395,7 @@ def test_tema_claro_sin_ruta_orienta_y_remite(simular):
 def test_tema_con_peligro_no_propone_hablar_con_la_otra_persona(simular):
     simular(categoria="no_se", subcategoria="ninguna", tema="visitas", riesgo=True)
     assert flujo.tema(flujo.iniciar("x"))["primer_paso"] == ""
-    simular(categoria="no_se", subcategoria="ninguna", tema="salud_o_derecho_urgente", riesgo=True)
+    simular(categoria="no_se", subcategoria="ninguna", tema="salud_eps", riesgo=True)
     assert flujo.tema(flujo.iniciar("x"))["primer_paso"]
 
 
@@ -407,7 +407,7 @@ def test_sin_tema_remite_como_siempre(simular):
 
 def test_temas_bien_formados():
     for t in rutas.cargar("temas").values():
-        assert t["resuelve"] and t["ayuda"] and t["norma"] and t["fuente"]
+        assert t["resuelve"] and t["ayuda"] and t["primer_paso"] and t["fuente"]
         assert t["enlace"]["url"].startswith("https://")
 
 
@@ -427,3 +427,57 @@ def test_corte_de_servicios_solo_alerta_si_lo_hace_una_persona():
     assert not interprete.hay_alerta("me cortaron la luz y yo pagué")
     assert interprete.hay_alerta("el dueño me cortó la luz")
     assert interprete.hay_alerta("me cortaron el agua para sacarme")
+
+
+# --- Respuestas de los abogados del 13 de diciembre ---
+def test_la_persona_nunca_ve_topes():
+    reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
+    for f in reales:
+        for monto_dicho in ("desconocido", "3 millones", "80 millones", "200 millones"):
+            vista = flujo.sin_topes(f, {"monto": monto_dicho})
+            textos = " ".join(str(vista[k]) for k in (
+                "descripcion_corta", "requisito_previo", "si_falla", "canal_alternativo", "alcance"))
+            assert "salarios" not in textos, f["id"]
+    grande = next(f for f in reales if f["id"] == "civ_deu_017")
+    previo = [flujo.sin_topes(grande, {"monto": m})["requisito_previo"] for m in ("80 millones", "90 millones")]
+    assert "no el centro universitario" not in previo[0] and "no el centro universitario" in previo[1]
+
+
+@pytest.mark.parametrize("canon,plazo,esperado", [
+    ("1 millón", "1 año", "puedes hacerlo sin abogado"),
+    ("5.800.000", "No tiene fecha de fin", "puedes hacerlo sin abogado"),
+    ("7 millones", "1 año", "un consultorio jurídico puede llevar tu caso"),
+    ("8 millones", "Más de 1 año", "amparo de pobreza"),
+    ("1 millón", "Más de 1 año", "a saber si necesitas abogado"),
+    ("1 millón", "No sé", "a saber si necesitas abogado"),
+])
+def test_abogado_en_arriendo_segun_el_contrato(canon, plazo, esperado):
+    assert esperado in monto.abogado_por_contrato(canon, plazo)
+
+
+def test_en_arriendo_no_se_usa_lo_que_debe_la_persona():
+    fila = {"abogado": "general", "abogado_por_monto": "arriendo"}
+    assert monto.abogado(fila, {"monto": "200 millones"}) == "general"
+
+
+def test_autolesion_no_muestra_ruta_ni_se_guarda(simular):
+    from core import pasaporte, registro
+    simular(autolesion=True)
+    r = flujo.iniciar("ya no quiero vivir, debo mucha plata")
+    assert (r.tipo, r.motivo, r.fila, r.riesgo) == ("remision", "autolesion", None, True)
+    texto = mensajes.resultado(r)
+    assert "106" in texto and "123" in texto and "Defensoría" not in texto
+    assert registro.a_fila(r, "web") is None and not pasaporte.se_puede_guardar(r)
+
+
+def test_autolesion_por_codigo_si_falla_el_llm(simular, monkeypatch):
+    def falla(*_):
+        raise llm.ErrorLLM("x")
+
+    monkeypatch.setattr(llm, "pedir_json", falla)
+    assert flujo.iniciar("me quiero morir").motivo == "autolesion"
+
+
+def test_violencia_con_autolesion_conserva_la_ruta_de_proteccion(tabla_reglas):
+    c = Clasificacion("no_se", "ninguna", "alta", True, {"violencia_familiar": "si"}, autolesion=True)
+    assert flujo._avanzar(c, []).fila["id"] == "violencia"

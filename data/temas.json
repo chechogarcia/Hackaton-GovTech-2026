@@ -8,13 +8,13 @@
     ],
     "resuelve": "Juzgado Laboral Municipal o del Circuito",
     "primer_paso": "Si es seguro, pide por escrito a tu empleador el reconocimiento de lo adeudado y conserva el recibido. No renuncies a derechos ciertos e indiscutibles.",
-    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "ayuda": "Ministerio del Trabajo: llama gratis al 120 desde el celular o al 01 8000 513 100. En Bogotá, Centro COLabora, Carrera 7 No. 32-63, piso 1.",
     "enlace": {
-      "nombre": "Consultorios jurídicos gratuitos",
-      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+      "nombre": "Centro COLabora, Ministerio del Trabajo",
+      "url": "https://bogota.gov.co/servicios/puntos-de-atencion/centro-de-orientacion-y-atencion-laboral-colabora-ministerio-del-trabajo"
     },
     "norma": "CST (Decreto 2663 de 1950), arts. 127, 134, 249, 306 | CPTSS (Ley 2452 de 2025), arts. 7, 10, 11, 13, 14, 16, 61, 63, 317, 319, 330 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 7, 13 y 67",
-    "fuente": "Ficha LAB_IND_004 de los abogados del equipo",
+    "fuente": "Ficha LAB_IND_004 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": true
   },
@@ -27,13 +27,13 @@
     ],
     "resuelve": "Juzgado Laboral Municipal o del Circuito",
     "primer_paso": "Si es seguro, pide por escrito a tu empleador el reconocimiento de lo adeudado y conserva el recibido. No renuncies a derechos ciertos e indiscutibles.",
-    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "ayuda": "Ministerio del Trabajo: llama gratis al 120 desde el celular o al 01 8000 513 100. En Bogotá, Centro COLabora, Carrera 7 No. 32-63, piso 1.",
     "enlace": {
-      "nombre": "Consultorios jurídicos gratuitos",
-      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+      "nombre": "Centro COLabora, Ministerio del Trabajo",
+      "url": "https://bogota.gov.co/servicios/puntos-de-atencion/centro-de-orientacion-y-atencion-laboral-colabora-ministerio-del-trabajo"
     },
     "norma": "CST (Decreto 2663 de 1950), arts. 62, 64 | CPTSS (Ley 2452 de 2025), arts. 7, 10, 11, 13, 14, 16, 61, 63, 317, 330 | Ley 2220 de 2022, art. 67 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 7, 13 y 67",
-    "fuente": "Ficha LAB_IND_005 de los abogados del equipo",
+    "fuente": "Ficha LAB_IND_005 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": true
   },
@@ -75,11 +75,29 @@
     "aprobada": false,
     "evitar_con_riesgo": false
   },
-  "salud_o_derecho_urgente": {
-    "nombre": "Salud u otro derecho fundamental",
-    "descripcion": "Pedir protección inmediata de un derecho fundamental amenazado o vulnerado",
+  "salud_eps": {
+    "nombre": "Salud: problema con la EPS",
+    "descripcion": "La EPS no entrega, no autoriza o demora un medicamento, una cita o un tratamiento",
     "ejemplos": [
       "Mi EPS no entrega un medicamento urgente",
+      "La EPS no autoriza la cirugía"
+    ],
+    "resuelve": "Superintendencia Nacional de Salud. Si hay urgencia, un juez de tutela",
+    "primer_paso": "Primero reclama a la EPS. Si no responde, acude a la Superintendencia de Salud. Si hay urgencia, pide ayuda gratuita para redactar y presentar hoy la tutela. No exige abogado ni conciliación.",
+    "ayuda": "Superintendencia de Salud: llama gratis al 01 8000 513 700. En Bogotá, (601) 483 7000.",
+    "enlace": {
+      "nombre": "Superintendencia Nacional de Salud",
+      "url": "https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos"
+    },
+    "norma": "Decreto 2591 de 1991, arts. 1, 6, 7, 14, 27, 31, 37, 42",
+    "fuente": "Ficha ADM_DER_004 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
+  "derecho_fundamental": {
+    "nombre": "Derecho fundamental en riesgo",
+    "descripcion": "Pedir protección inmediata de un derecho fundamental amenazado o vulnerado",
+    "ejemplos": [
       "La entidad lleva meses sin responder mi petición"
     ],
     "resuelve": "Juez de tutela",
@@ -94,6 +112,25 @@
     "aprobada": false,
     "evitar_con_riesgo": false
   },
+  "servicios_publicos": {
+    "nombre": "Servicios públicos",
+    "descripcion": "Cobro, corte o falla de agua, luz, gas, aseo, teléfono o internet por parte de la empresa, sin que sea por culpa del arrendador",
+    "ejemplos": [
+      "Me cortaron la luz y yo ya pagué",
+      "El recibo del agua llegó carísimo"
+    ],
+    "resuelve": "La empresa y, en apelación, la Superintendencia de Servicios Públicos",
+    "primer_paso": "Reclama a la empresa. Si no estás de acuerdo con la respuesta, presenta los recursos dentro de los 5 días hábiles. La apelación la resuelve la Superintendencia de Servicios Públicos. Si es por teléfono o internet, acude a la Superintendencia de Industria y Comercio.",
+    "ayuda": "Superintendencia de Servicios Públicos: llama gratis al 01 8000 910305.",
+    "enlace": {
+      "nombre": "Superintendencia de Servicios Públicos",
+      "url": "https://superservicios.gov.co/Preguntas-frecuentes"
+    },
+    "norma": "",
+    "fuente": "Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
   "garantia": {
     "nombre": "Garantía de un producto",
     "descripcion": "Exigir reparación o remedio por un producto defectuoso en garantía",
@@ -102,14 +139,14 @@
       "El celular volvió a fallar después del arreglo"
     ],
     "resuelve": "Superintendencia de Industria y Comercio o juez civil",
-    "primer_paso": "Reclama la garantía durante su vigencia y pide constancia del diagnóstico y la reparación.",
-    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "primer_paso": "Primero reclama a la tienda o a la marca. Tienen 15 días hábiles para responder. Si no te resuelven, acude a la Superintendencia de Industria y Comercio.",
+    "ayuda": "Superintendencia de Industria y Comercio: llama gratis al 01 8000 910165.",
     "enlace": {
       "nombre": "Superintendencia de Industria y Comercio",
       "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes"
     },
     "norma": "Ley 1480 de 2011, arts. 7, 8, 11, 56, 58 | CGP (Ley 1564 de 2012), arts. 17, 18, 20, 24, 25, 390",
-    "fuente": "Ficha CON_GAR_001 de los abogados del equipo",
+    "fuente": "Ficha CON_GAR_001 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": true
   },
@@ -122,13 +159,13 @@
     ],
     "resuelve": "Superintendencia de Industria y Comercio o juez civil",
     "primer_paso": "Solicita que se cumpla lo contratado o se devuelva el dinero según proceda.",
-    "ayuda": "Llama gratis al 01 8000 914 814 para orientación y remisión.",
+    "ayuda": "Superintendencia de Industria y Comercio: llama gratis al 01 8000 910165.",
     "enlace": {
       "nombre": "Superintendencia de Industria y Comercio",
       "url": "https://sedeelectronica.sic.gov.co/temas/asuntos-jurisdiccionales/demandas-y-gestion-de-expedientes"
     },
     "norma": "Ley 1480 de 2011, arts. 11, 56, 58 | CGP (Ley 1564 de 2012), arts. 17, 18, 20, 24, 25, 390",
-    "fuente": "Ficha CON_GAR_002 de los abogados del equipo",
+    "fuente": "Ficha CON_GAR_002 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": true
   },
@@ -151,6 +188,25 @@
     "aprobada": false,
     "evitar_con_riesgo": false
   },
+  "centrales_de_riesgo": {
+    "nombre": "Reporte en centrales de riesgo",
+    "descripcion": "Reporte negativo equivocado o injusto en una central de riesgo, como Datacrédito",
+    "ejemplos": [
+      "Me reportaron en Datacrédito por algo que no debo",
+      "Ya pagué y sigo reportado"
+    ],
+    "resuelve": "Superintendencia de Industria y Comercio, o Superintendencia Financiera si es un banco",
+    "primer_paso": "Reclama a quien te reportó o a la central de riesgo. Tienen 15 días hábiles para responder. Si no responden, acude a la Superintendencia.",
+    "ayuda": "Superintendencia de Industria y Comercio: llama gratis al 01 8000 910165.",
+    "enlace": {
+      "nombre": "Hábeas data financiero",
+      "url": "https://www.sic.gov.co/sobre-el-habeas-data-financiero"
+    },
+    "norma": "",
+    "fuente": "Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
+    "aprobada": false,
+    "evitar_con_riesgo": false
+  },
   "visitas": {
     "nombre": "Visitas a los hijos",
     "descripcion": "Fijar o modificar tiempos de contacto con el hijo",
@@ -159,14 +215,14 @@
       "Siempre hay peleas por las vacaciones del niño"
     ],
     "resuelve": "Juzgado de Familia",
-    "primer_paso": "Pide cita gratuita para acordar horarios de visitas seguros. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
+    "primer_paso": "Pide una conciliación gratuita en el ICBF, la Comisaría o la Casa de Justicia. Es un requisito antes de ir donde un juez. Si hay violencia, amenazas o peligro, evita el contacto y prioriza protección.",
     "ayuda": "Llama gratis al ICBF al 01 8000 91 80 80 y pide tu centro zonal.",
     "enlace": {
       "nombre": "ICBF",
       "url": "https://www.icbf.gov.co/linea-141"
     },
     "norma": "CGP (Ley 1564 de 2012), arts. 17, 20, 21, 22, 28, 82, 84, 390 | Ley 1098 de 2006, arts. 23, 82, 98 | Ley 2220 de 2022, arts. 67, 69 | Ley 2213 de 2022, art. 6 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68 | Ley 2220 de 2022, arts. 8, 12, 67 y 69",
-    "fuente": "Ficha FAM_CUS_002 de los abogados del equipo",
+    "fuente": "Ficha FAM_CUS_002 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": true
   },
@@ -238,7 +294,7 @@
       "Me inventaron una inversión falsa y transferí mis ahorros",
       "Pagué a una tienda ficticia que desapareció"
     ],
-    "resuelve": "Juzgado Penal de Conocimiento",
+    "resuelve": "Juzgado Penal de Conocimiento, después de la denuncia en la Fiscalía",
     "primer_paso": "Conserva transferencias y conversaciones. Si acaba de suceder, alerta al banco. Pide orientación para denunciar el engaño. Si hay riesgo inmediato, marca 123.",
     "ayuda": "Fiscalía, línea 122 para reportar el hecho. Defensoría, 01 8000 914 814 para orientación.",
     "enlace": {
@@ -246,7 +302,7 @@
       "url": "https://www.fiscalia.gov.co/colombia/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/"
     },
     "norma": "Código Penal (Ley 599 de 2000), art. 246 | CPP (Ley 906 de 2004), arts. 35, 36, 37, 43, 71, 73, 74, 522, 534",
-    "fuente": "Ficha PEN_DEN_004 de los abogados del equipo",
+    "fuente": "Ficha PEN_DEN_004 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": false
   },
@@ -278,13 +334,13 @@
     ],
     "resuelve": "Autoridad de tránsito",
     "primer_paso": "Pide audiencia de tránsito para controvertir el comparendo de vía. Controla los cinco días hábiles desde la imposición. Usa el canal oficial del aviso a tiempo y guarda constancia. La cita de orientación no suspende el plazo.",
-    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "ayuda": "En Bogotá, la Secretaría de Movilidad da cita gratis para impugnar: (601) 364 9400, opción 2. Calle 13 No. 37-35.",
     "enlace": {
-      "nombre": "Consultorios jurídicos gratuitos",
-      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+      "nombre": "Secretaría de Movilidad de Bogotá",
+      "url": "https://www.movilidadbogota.gov.co"
     },
     "norma": "Ley 769 de 2002, arts. 134, 135, 136, 142",
-    "fuente": "Ficha POL_TRA_001 de los abogados del equipo",
+    "fuente": "Ficha POL_TRA_001 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": false
   },
@@ -297,13 +353,13 @@
     ],
     "resuelve": "Autoridad de tránsito",
     "primer_paso": "Solicita audiencia para controvertir la fotodetección. Revisa los once días hábiles desde la notificación y el soporte de entrega. Usa el canal oficial del aviso a tiempo y guarda constancia. La cita de orientación no suspende el plazo.",
-    "ayuda": "Busca el consultorio de tu zona en LegalApp y solicita valoración gratuita.",
+    "ayuda": "En Bogotá, la Secretaría de Movilidad da cita gratis para impugnar: (601) 364 9400, opción 2. Calle 13 No. 37-35.",
     "enlace": {
-      "nombre": "Consultorios jurídicos gratuitos",
-      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Consultorios-juridicos-virtuales.aspx"
+      "nombre": "Secretaría de Movilidad de Bogotá",
+      "url": "https://www.movilidadbogota.gov.co"
     },
     "norma": "Ley 1843 de 2017, art. 8 | Ley 769 de 2002, arts. 134, 136, 142",
-    "fuente": "Ficha POL_TRA_002 de los abogados del equipo",
+    "fuente": "Ficha POL_TRA_002 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": false
   }

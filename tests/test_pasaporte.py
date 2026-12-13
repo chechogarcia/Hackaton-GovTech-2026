@@ -220,9 +220,9 @@ def test_la_orientacion_se_guarda_en_el_pasaporte_abierto(base, monkeypatch):
     at = AppTest.from_file("../app.py", default_timeout=60)
     at.session_state["pasaporte"] = uno
     at.run()
-    at.button[0].click().run()
+    next(b for b in at.button if "empezar" in b.label).click().run()
     at.text_area[0].input("No paga la cuota")
-    at.button[0].click().run()
+    next(b for b in at.button if "dónde voy" in b.label).click().run()
     assert not at.exception
     assert any("en tu pasaporte" in c.value for c in at.caption)
     (guardada,) = pasaporte.historial(uno)

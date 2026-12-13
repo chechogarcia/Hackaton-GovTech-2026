@@ -10,7 +10,7 @@ import bcrypt
 from psycopg.types.json import Jsonb
 
 from core import config, croma, db
-from core.flujo import Resultado
+from core.flujo import AUTOLESION, Resultado
 
 MINUTOS_CODIGO = 10
 MAX_INTENTOS = 5
@@ -142,7 +142,8 @@ def borrar(pasaporte_id: str) -> None:
 
 
 def se_puede_guardar(r: Resultado | None) -> bool:
-    return bool(r and r.clasificacion and r.tipo != "pregunta")
+    # Que alguien hable de hacerse daño nunca queda en un historial.
+    return bool(r and r.clasificacion and r.tipo != "pregunta" and r.motivo != AUTOLESION)
 
 
 def agregar_orientacion(pasaporte_id: str, r: Resultado) -> None:

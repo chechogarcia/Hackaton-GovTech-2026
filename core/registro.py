@@ -3,7 +3,7 @@ import logging
 from threading import Thread
 
 from core import db, divipola, rutas
-from core.flujo import Resultado
+from core.flujo import AUTOLESION, Resultado
 from core.interprete import NO_SE
 
 log = logging.getLogger(__name__)
@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 def a_fila(r: Resultado, canal: str, municipio_elegido: str | None = None) -> dict | None:
     """Fila para registros_anonimos, o None si la orientación no terminó."""
     c = r.clasificacion
-    if c is None or r.tipo == "pregunta":
+    if c is None or r.tipo == "pregunta" or r.motivo == AUTOLESION:
         return None
     municipio = divipola.codigo_municipio(c.datos.get("municipio")) or municipio_elegido
     sin_categoria = r.motivo == "sin_categoria"

@@ -13,6 +13,7 @@ from core.texto import normalizar
 log = logging.getLogger(__name__)
 
 MAX_PREGUNTAS = 2
+AUTOLESION = "autolesion"  # la persona habla de hacerse daño: no se muestra ninguna ruta
 PERSONA = "persona"  # respuesta «Hablar con alguien», disponible en todas las preguntas
 NO_SABE = {"no se", "no lo se", "ni idea", rutas.DESCONOCIDO, ""}
 MENSAJES_REMISION = {
@@ -73,9 +74,11 @@ def iniciar(relato: str) -> Resultado:
         c = interprete.interpretar(relato)
     except ErrorLLM as e:
         log.warning("Intérprete no disponible: %s", e)
-        return Resultado("remision", riesgo=alerta, motivo="error_tecnico")
+        motivo = AUTOLESION if interprete.dice_autolesion(relato) else "error_tecnico"
+        return Resultado("remision", riesgo=alerta, motivo=motivo)
+    c.autolesion = c.autolesion or interprete.dice_autolesion(relato)
     proteccion = rutas.de_proteccion(c.datos) is not None
-    c.riesgo = c.riesgo or alerta or proteccion
+    c.riesgo = c.riesgo or alerta or proteccion or c.autolesion
     if proteccion or interprete.hay_alerta(relato, accidentes=False):
         c.solo_accidente = False
     return _avanzar(c, [])
@@ -107,7 +110,7 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
         return Resultado("remision", c.riesgo, c, preguntadas, motivo=motivo)
 
     def mostrar(fila: dict) -> Resultado:
-        fila = en_pesos(rutas.tras_intento(fila, c.datos))
+        fila = sin_topes(rutas.tras_intento(fila, c.datos), c.datos)
         explicacion, rechazo = _explicar(fila)
         return Resultado(
             "ruta", c.riesgo, c, preguntadas,
@@ -117,6 +120,9 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
     # La protección va primero, sin importar el conflicto que cuente la persona.
     if proteccion := rutas.de_proteccion(c.datos):
         return mostrar(proteccion)
+
+    if c.autolesion:
+        return remitir(AUTOLESION)
 
     if c.categoria == interprete.NO_SE or c.confianza == "baja":
         return remitir("sin_categoria")
@@ -149,7 +155,7 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
         opciones: dict[str, str] = {}
         for f in rutas.rutas():
             if f["categoria"] == categoria:
-                opciones.setdefault(f["subcategoria"], monto.en_pesos(f["descripcion_corta"]))
+                opciones.setdefault(f["subcategoria"], monto.sin_topes(f["descripcion_corta"]))
         opciones[rutas.NINGUNA] = "Ninguna de estas"
     elif clave == "municipio" or config.get("tipo") == "monto":
         opciones = {}
@@ -166,10 +172,11 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
     return Pregunta(clave, texto, opciones, config.get("ayuda", ""))
 
 
-def en_pesos(fila: dict) -> dict:
-    """La persona no ve salarios mínimos: los topes de la ficha se muestran en pesos."""
+def sin_topes(fila: dict, datos: dict[str, str]) -> dict:
+    """La persona no ve topes, ni en salarios ni en pesos."""
+    salarios = monto.en_salarios(datos)
     campos = ("descripcion_corta", "requisito_previo", "si_falla", "canal_alternativo", "alcance")
-    return {**fila, **{k: monto.en_pesos(fila[k]) for k in campos if fila.get(k)}}
+    return {**fila, **{k: monto.sin_topes(fila[k], salarios) for k in campos if fila.get(k)}}
 
 
 def _explicar(fila: dict) -> tuple[dict[str, str] | None, str | None]:

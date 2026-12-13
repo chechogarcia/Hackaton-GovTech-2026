@@ -7,15 +7,74 @@
   "abogado_por_monto": [
     {
       "hasta": 40,
-      "texto": "Por el valor de tu caso, puedes hacerlo tú, sin abogado. Si quieres, un consultorio jurídico te acompaña gratis."
+      "texto": "Por el valor de tu caso, puedes hacerlo sin abogado. Si quieres compañía, un consultorio jurídico te ayuda gratis."
     },
     {
       "hasta": 50,
-      "texto": "Por el valor de tu caso, necesitas abogado. Un consultorio jurídico puede llevar tu caso gratis."
+      "texto": "Por el valor de tu caso, necesitas abogado. No te preocupes: un consultorio jurídico puede llevar tu caso gratis."
     },
     {
       "hasta": null,
-      "texto": "Por el valor de tu caso, necesitas abogado. Si no puedes pagar, pide uno gratis. Eso se llama «amparo de pobreza»."
+      "texto": "Por el valor de tu caso, necesitas abogado. No te preocupes: si no puedes pagarlo, pide uno gratis. Eso se llama amparo de pobreza."
     }
-  ]
+  ],
+  "abogado_no_sabe": "Un consultorio jurídico te ayuda gratis a saber si necesitas abogado.",
+  "plazos_contrato": {
+    "fuente": "Código General del Proceso, art. 26, num. 6",
+    "opciones": [
+      {
+        "nombre": "6 meses",
+        "meses": 6
+      },
+      {
+        "nombre": "1 año",
+        "meses": 12
+      },
+      {
+        "nombre": "Más de 1 año",
+        "meses": 12,
+        "minimo": true
+      },
+      {
+        "nombre": "No tiene fecha de fin",
+        "meses": 12
+      },
+      {
+        "nombre": "No sé",
+        "meses": null
+      }
+    ]
+  },
+  "sin_topes": {
+    "nota": "La persona no ve topes, ni en salarios ni en pesos. `supera` limita la frase a casos por encima de ese valor.",
+    "frases": [
+      {
+        "dice": " de hasta 40 salarios mínimos sin título",
+        "mostrar": " sin título"
+      },
+      {
+        "dice": " por más de 40 salarios mínimos sin título",
+        "mostrar": " sin título"
+      },
+      {
+        "dice": " y no supera 40 salarios mínimos mensuales",
+        "mostrar": ""
+      },
+      {
+        "dice": "Si supera 50 salarios mínimos mensuales, utiliza",
+        "mostrar": "Por el valor de tu caso, utiliza",
+        "supera": 50,
+        "si_no": " Si supera 50 salarios mínimos mensuales, utiliza el centro de una entidad pública, no el centro universitario."
+      },
+      {
+        "dice": "Por superar 40 salarios mínimos no aplica",
+        "mostrar": "Por el valor de tu caso no aplica"
+      },
+      {
+        "dice": "Sin título y por encima de 40 salarios mínimos, evaluar declarativo. Hasta 150 conoce el municipal, por encima el circuito.",
+        "mostrar": "Sin título y por el valor del caso, evaluar declarativo. Según el valor, conoce el municipal o el circuito."
+      }
+    ]
+  },
+  "fuente_textos": "Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)"
 }

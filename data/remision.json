@@ -41,5 +41,14 @@
     "si_no": "Si te ha amenazado, golpeado o te da miedo, no busques un acuerdo ni un encuentro: pasa al paso siguiente. Si en algún momento te sientes en peligro, llama al 123.",
     "fuente": "Abogados del equipo, Puerta Abierta (escalera)"
   },
-  "emergencia_consejo": "Ponte a salvo. No esperes papeles. No negocies ni pagues bajo amenaza."
+  "emergencia_consejo": "Ponte a salvo. No esperes papeles. No negocies ni pagues bajo amenaza.",
+  "autolesion": {
+    "texto": "Lo que sientes importa. Si estás en peligro ahora, llama al 123. Si quieres hablar con alguien, llama gratis al 106, a cualquier hora.",
+    "alcance": "La línea 106 es de Bogotá. Si estás en otro municipio, llama al 123.",
+    "enlace": {
+      "nombre": "Línea 106, página oficial",
+      "url": "https://bogota.gov.co/mi-ciudad/salud/linea-106-en-bogota-apoyo-psicologico-y-escucha-las-24-horas"
+    },
+    "fuente": "Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)"
+  }
 }

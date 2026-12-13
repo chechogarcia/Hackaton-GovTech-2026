@@ -33,7 +33,7 @@ def hablar(canal, dicho):
 
 
 def test_no_escucha_antes_de_aceptar(canal):
-    assert "asesoría jurídica" in hablar(canal, RELATO)
+    assert "no somos tu abogado" in hablar(canal, RELATO)
     assert "Tu voz se convierte" in canal["textos"][0] and len(canal["audios"]) == 1
     assert mensajes.botones(hablar(canal, "Sí.")) == ("Sí", "No")
     assert not canal["descargas"] and conversacion.leer(TEL)["paso"] == "aviso"
