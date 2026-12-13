@@ -53,12 +53,12 @@ def test_desde_cero_con_ida_y_vuelta():
     at.text_input[0].input("Comisaría de Familia PRUEBA")
     enviar_formulario(at, "entidad")
     assert at.session_state.pet_paso == "pedidos"
-    boton(at, "➕ Copia del acta").click().run()
+    boton(at, "➕ Quiero saber si revisaron").click().run()
     boton(at, "Seguir").click().run()
     assert at.session_state.pet_paso == "hechos"
-    at.text_area[0].input("Firmé un acuerdo en marzo. No me dieron copia del acta.")
+    at.text_area[0].input("Pedí seguimiento en marzo. No me respondieron.")
     enviar_formulario(at, "hecho", "Agregar")
-    assert at.session_state.pet.hechos == ["Firmé un acuerdo en marzo.", "No me dieron copia del acta."]
+    assert at.session_state.pet.hechos == ["Pedí seguimiento en marzo.", "No me respondieron."]
     boton(at, "Seguir").click().run()
     llenar_datos(at)
     at.text_input[0].input("Bogotá")
@@ -67,11 +67,11 @@ def test_desde_cero_con_ida_y_vuelta():
     assert "Lo que pides" in texto(at) and "10 días hábiles" in texto(at)
 
     # La persona cambia un pedido, agrega otro y quita uno
-    at.text_area[0].input("Que me entreguen copia del acta de marzo de 2026.").run()
+    at.text_area[0].input("Que me informen qué seguimiento hicieron en marzo de 2026.").run()
     boton(at, "Me gusta así").click().run()
-    assert at.session_state.pet.pedidos[0].texto == "Que me entreguen copia del acta de marzo de 2026."
+    assert at.session_state.pet.pedidos[0].texto == "Que me informen qué seguimiento hicieron en marzo de 2026."
     boton(at, "➕ Quiero pedir también").click().run()
-    boton(at, "➕ En qué va tu trámite").click().run()
+    boton(at, "➕ Quiero saber en qué va").click().run()
     boton(at, "Seguir").click().run()
     assert len(at.session_state.pet.pedidos) == 2
     boton(at, "No quiero pedir esto").click().run()
@@ -215,3 +215,39 @@ def test_sin_la_tabla_el_pasaporte_sigue(monkeypatch):
 
     monkeypatch.setattr(db, "conexion", falla)
     assert seguimiento.listar("prueba") == []
+
+
+def test_pqr_por_entidad_y_pregunta_sin_inventar_hechos():
+    at = abrir()
+    boton(at, "Empezar").click().run()
+    at.text_input[0].input("EPS de prueba")
+    enviar_formulario(at, "entidad")
+    assert at.selectbox[0].value == "EPS"
+    boton(at, "➕ No me entregan").click().run()
+    assert at.session_state.pet.pedidos[0].tipo == "general"
+    boton(at, "Seguir").click().run()
+    assert "¿Qué te falta por recibir" in texto(at)
+    assert not at.session_state.pet.hechos
+    boton(at, "← Volver").click().run()
+    boton(at, "← Volver").click().run()
+    at.text_input[0].input("Banco de prueba")
+    enviar_formulario(at, "entidad")
+    assert at.selectbox[0].value == "Banco o billetera digital"
+    assert len(at.session_state.pet.pedidos) == 1
+    boton(at, "Quitar").click().run()
+    boton(at, "➕ Hay un movimiento").click().run()
+    assert "operación" in at.session_state.pet.pedidos[0].texto
+    assert not at.exception
+
+
+def test_pqr_se_puede_elegir_el_sector_sin_cambiar_el_destinatario():
+    at = abrir()
+    boton(at, "Empezar").click().run()
+    at.text_input[0].input("Entidad de prueba")
+    enviar_formulario(at, "entidad")
+    assert at.selectbox[0].value == "Otra entidad"
+    at.selectbox[0].select("EPS").run()
+    boton(at, "➕ No me dan cita").click().run()
+    assert at.session_state.pet.entidad == "Entidad de prueba"
+    assert at.selectbox[0].value == "EPS"
+    assert not at.exception

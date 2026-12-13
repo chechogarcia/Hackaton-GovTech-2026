@@ -67,32 +67,6 @@
     "norma": "Ley 1755 de 2015, art. 21",
     "explicacion": "Si la entidad no es la que debe responder, tiene 5 días para enviarla a la correcta y avisarte. El plazo empieza de nuevo cuando la recibe la entidad correcta."
   },
-  "sugerencias": [
-    {
-      "id": "copia_acuerdo",
-      "dato": "Copia del acta o del acuerdo anterior",
-      "pedido": "Que me entreguen copia del acta de conciliación o del acuerdo que firmé en esa entidad.",
-      "tipo": "informacion"
-    },
-    {
-      "id": "copia_decision",
-      "dato": "Copia de una decisión anterior",
-      "pedido": "Que me entreguen copia de la decisión o resolución que tomaron en mi caso.",
-      "tipo": "informacion"
-    },
-    {
-      "id": "copia_queja",
-      "dato": "Copia de la queja que ya presentaste",
-      "pedido": "Que me entreguen copia de la queja o solicitud que presenté y de su número de radicado.",
-      "tipo": "informacion"
-    },
-    {
-      "id": "estado_tramite",
-      "dato": "En qué va tu trámite",
-      "pedido": "Que me informen en qué estado está mi trámite y qué falta para resolverlo.",
-      "tipo": "informacion"
-    }
-  ],
   "plantilla": {
     "lugar_fecha": "{ciudad}, {fecha}",
     "saludo": "Señores,",

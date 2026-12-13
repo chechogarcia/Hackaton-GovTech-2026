@@ -11,7 +11,7 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 from streamlit.errors import StreamlitAPIException
 
-from core import correo, db, peticion, plazos, seguimiento, ubicacion
+from core import correo, db, peticion, plazos, pqr, seguimiento, ubicacion
 from core.peticion import Pedido, Peticion
 
 log = logging.getLogger(__name__)
@@ -33,7 +33,7 @@ def cambio() -> None:
 
 
 def empezar_de_nuevo() -> None:
-    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada"):
+    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada", "pet_grupo"):
         st.session_state.pop(clave, None)
     # El estado del envío también pertenece exclusivamente a la petición anterior.
     for clave in ("pet_enviada", "pet_enviando", "pet_entidad_sugerida"):
@@ -86,7 +86,7 @@ def usar_orientacion() -> None:
 
 def preguntar_entidad(p: Peticion) -> None:
     st.subheader("¿A qué entidad le quieres escribir?")
-    st.write("Es la entidad que tiene el papel o la información, o la que debe resolver lo que pides.")
+    st.write("Escribe el nombre de la entidad o empresa que debe atender tu PQR.")
     if st.session_state.get("pet_entidad_sugerida"):
         st.info("Te sugerimos esta entidad por lo que nos contaste. Escribe el nombre exacto de la oficina, "
                 "por ejemplo con tu localidad o municipio.")
@@ -99,12 +99,19 @@ def preguntar_entidad(p: Peticion) -> None:
                   width="stretch")
     with st.form("entidad"):
         valor = st.text_input("Nombre de la entidad", value=p.entidad, max_chars=120,
-                              placeholder="Por ejemplo: Comisaría de Familia de Bosa")
+                              placeholder="Por ejemplo, Nueva EPS, Enel o la Alcaldía de Cali")
         if st.form_submit_button("Seguir", type="primary", width="stretch"):
             if valor.strip():
-                p.entidad = valor.strip()
+                nueva = valor.strip()
+                cambio_entidad = p.entidad != nueva
+                if cambio_entidad:
+                    st.session_state.pop("pet_grupo", None)
+                p.entidad = nueva
                 cambio()
-                siguiente()
+                if cambio_entidad and p.pedidos:
+                    ir("pedidos")
+                else:
+                    siguiente()
                 st.rerun()
             st.warning("Escribe el nombre de la entidad.")
 
@@ -118,6 +125,18 @@ def agregar_pedido(p: Peticion, texto: str, tipo: str) -> None:
 
 def preguntar_pedidos(p: Peticion) -> None:
     st.subheader("¿Qué le quieres pedir?")
+    st.text(f"Para {p.entidad}")
+    grupos = sorted(pqr.GRUPOS)
+    actual = st.session_state.get("pet_grupo", pqr.detectar(p.entidad))
+    grupo = st.selectbox(
+        "Tipo de entidad o servicio", grupos, index=grupos.index(actual), key="pqr_selector",
+        help="Si las opciones no encajan, cambia el tipo. El nombre que escribiste se conserva.",
+    )
+    if grupo == pqr.OTRA:
+        st.caption("Puedes elegir arriba el servicio que necesitas, por ejemplo EPS o aseguradora.")
+    st.session_state.pet_grupo = grupo
+    if p.pedidos:
+        st.caption("Revisa que lo que elegiste corresponda a esta entidad. Puedes quitar lo que no aplique.")
     for i, x in enumerate(p.pedidos):
         c1, c2 = st.columns([5, 1])
         c1.write(f"{i + 1}. {x.texto}  \n_{TIPOS[x.tipo]['etiqueta']}_")
@@ -128,16 +147,17 @@ def preguntar_pedidos(p: Peticion) -> None:
     if len(p.pedidos) >= peticion.MAX_PEDIDOS:
         st.info(f"Puedes pedir hasta {peticion.MAX_PEDIDOS} cosas en una petición.")
     else:
-        st.markdown("**Ideas de cosas que puedes pedir**")
-        for s in peticion.datos()["sugerencias"]:
-            if s["pedido"] not in {x.texto for x in p.pedidos}:
-                st.button(f"➕ {s['dato']}", key=f"sug_{s['id']}", width="stretch",
+        st.markdown("**Elige lo que te pasó o escribe tu solicitud abajo.**")
+        elegidos = {x.texto for x in p.pedidos}
+        for s in pqr.opciones(grupo):
+            if s["pedido"] not in elegidos:
+                st.button(f"➕ {s['dato']}", key=f"sug_{grupo}_{s['dato']}", width="stretch",
                           on_click=agregar_pedido, args=(p, s["pedido"], s["tipo"]))
         with st.form("pedido", clear_on_submit=True):
             texto = st.text_area("O escríbelo con tus palabras", max_chars=500,
-                                 placeholder="Que me entreguen copia de…")
+                                 placeholder="Quiero que revisen…")
             tipo = st.radio(
-                "¿Qué es?", list(TIPOS), format_func=lambda k: f"{TIPOS[k]['etiqueta']}: {TIPOS[k]['ayuda']}",
+                "¿Qué es?", list(TIPOS), index=list(TIPOS).index("general"), format_func=lambda k: f"{TIPOS[k]['etiqueta']}: {TIPOS[k]['ayuda']}",
             )
             if st.form_submit_button("Agregar", width="stretch"):
                 agregar_pedido(p, texto, tipo)
@@ -151,6 +171,9 @@ def preguntar_pedidos(p: Peticion) -> None:
 def preguntar_hechos(p: Peticion) -> None:
     st.subheader("¿Qué pasó?")
     st.write("Cuéntalo en frases cortas, una cosa a la vez. Así quedan numeradas en tu petición.")
+    for x in p.pedidos:
+        if pregunta := pqr.PREGUNTAS.get(x.texto):
+            st.write(pregunta)
     for i, h in enumerate(p.hechos):
         with st.container(border=True):
             nuevo = st.text_area(f"{i + 1}.", value=h, key=f"hecho_{i}_{len(p.hechos)}", max_chars=500)
@@ -166,7 +189,7 @@ def preguntar_hechos(p: Peticion) -> None:
     if len(p.hechos) < peticion.MAX_HECHOS:
         with st.form("hecho", clear_on_submit=True):
             texto = st.text_area("Agregar algo que pasó", max_chars=500,
-                                 placeholder="En marzo firmé un acuerdo y no me dieron copia.")
+                                 placeholder="Cuenta cuándo pasó y qué te respondieron.")
             if st.form_submit_button("Agregar", width="stretch"):
                 p.hechos += peticion.dividir_hechos(texto) or ([texto.strip()] if texto.strip() else [])
                 p.hechos = p.hechos[: peticion.MAX_HECHOS]
@@ -418,7 +441,7 @@ def ofrecer_seguimiento(p: Peticion, fecha: date, radicado: str) -> None:
 
 
 def inicio() -> None:
-    st.write("Si te falta un papel o una información que tiene una entidad, puedes pedírsela por escrito. "
+    st.write("Puedes hacer una petición, presentar una queja o poner un reclamo (PQR). "
              "Se llama **derecho de petición**. Es gratis, no necesitas abogado y la entidad debe responderte.")
     st.write("Te hacemos unas preguntas, armamos el escrito, te lo explicamos y tú decides si lo envías.")
     if orientacion_previa():

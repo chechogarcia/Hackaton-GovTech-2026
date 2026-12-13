@@ -1,0 +1,1331 @@
+{
+  "fuentes": {
+    "eps": "https://docs.supersalud.gov.co/PortalWeb/planeacion/InformesGestion/MM-%20Informe%20de%20empalme%20Noviembre%202024%20-%20Octubre%202025.pdf#page=155",
+    "listado": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VP/DOA/listado-eps-por-regimen.pdf?ID=25349#page=1",
+    "salud": "https://docs.supersalud.gov.co/PortalWeb/planeacion/InformesGestion/MM-%20Informe%20de%20empalme%202022%20-%202024.pdf#page=32",
+    "servicios": "https://www.superservicios.gov.co/sites/default/files/inline-files/Informe-estrategia-de-rendicion-de-cuentas-2025.pdf#page=108",
+    "consumo": "https://www.superservicios.gov.co/sites/default/files/2024-08/Informe-de-PQR-l-trimestre-2024.pdf#page=11",
+    "telecom": "https://www.postdata.gov.co/sites/default/files/dataflash/DataFlash%20PQRs%202025-003.pdf#page=11",
+    "postal": "https://www.crcom.gov.co/es/noticias/comunicado-prensa/quejas-por-servicios-telecomunicaciones-cayeron-un-267-en-segundo",
+    "banco": "https://www.superfinanciera.gov.co/preguntas-frecuentes/14/14-tarjetas-debito-y-credito-fraudes-informaticos/",
+    "bancos": "https://www.superfinanciera.gov.co/publicaciones/61694/industrias-supervisadasentidades-vigiladas-por-la-superintendencia-financiera-de-colombialista-general-de-entidades-vigiladas-por-la-superintendencia-financiera-de-colombia-61694/",
+    "pension": "https://sede.colpensiones.gov.co/documentos/",
+    "dps": "https://documentacionmintranet.prosperidadsocial.gov.co/2026/ParticipacionCiudadana/4.%20Racionalizaci%C3%B3n-de-tr%C3%A1mites/Inf.-Enc.-Satisf.-y-Caract.-Tr%C3%A1mites-y-OPAS-II-2025.pdf#page=11",
+    "sisben": "https://portal-sisben.sisben.gov.co/Paginas/Portal%20Ciudadano.html",
+    "transito": "https://www.movilidadbogota.gov.co/preguntas-frecuentes/cual-es-el-procedimiento-seguir-ante-la-imposicion-de-un-comparendo",
+    "dian": "https://www.dian.gov.co/tramitesservicios/Impuestos/Paginas/default.aspx",
+    "victimas": "https://www.unidadvictimas.gov.co/frequent-questions/",
+    "registro": "https://www.registraduria.gov.co/Cedula-digital-Rectificacion.html",
+    "tienda": "https://sedeelectronica.sic.gov.co/sites/default/files/boletin-juridico/boletin/docs/21-171791.pdf#page=6",
+    "alcaldia": "https://bogota.gov.co/yo-participo/reporta",
+    "familia": "https://www.icbf.gov.co/system/files/SIM%201764788249.pdf#page=5",
+    "colegio": "https://educacionbogota.edu.co/portal_institucional/preguntas-frecuentes/matriculas",
+    "icetex": "https://web.icetex.gov.co/documents/20122/326034/manual-de-renovacion-pregrado-y-posgrado.pdf/03f1af96-40c6-a6a6-334f-11441be2be13?download=true#page=5",
+    "transporte": "https://www.supertransporte.gov.co/index.php/comunicaciones-2025/en-2025-la-supertransporte-ha-recibido-8-104-quejas-de-los-modos-terrestre-aereo-y-fluvial-siendo-las-cancelaciones-de-vuelos-reembolsos-y-afectaciones-en-encomiendas-las-principales-causas/page/4/",
+    "trabajo": "https://sistemaudiencias.mintrabajo.gov.co/form-mintrabajo/datalegal",
+    "adres": "https://portal.adres.gov.co/portal-del-ciudadano/preguntas-frecuentes",
+    "seguro": "https://www.superfinanciera.gov.co/publicaciones/10103220/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-numero-resena-de-jurisprudencia-10103220/",
+    "hacienda": "https://bogota.gov.co/mi-ciudad/hacienda/impuesto-predial-y-de-vehiculos-pago-virtual",
+    "datos": "https://sicfacilita.sic.gov.co/SICFacilita/pages/general/tyc.xhtml",
+    "ssp": "https://www.superservicios.gov.co/sites/default/files/2026-11/Concepto-330-2026.pdf#page=84",
+    "sfc": "https://www.superfinanciera.gov.co/publicaciones/20650/consumidor-financieroinformacion-generalquejas-contra-entidades-vigiladasquejas-contra-entidades-vigiladas-por-la-superintendencia-financiera-de-colombia-20650/",
+    "sic": "https://sedeelectronica.sic.gov.co/sites/default/files/preguntas-frecuentes/Delegatura_Proteccion_Consumidor_2022.pdf#page=8",
+    "caja": "https://www.ssf.gov.co/pqrsf",
+    "vuelo": "https://www.supertransporte.gov.co/index.php/comunicaciones-2024/la-cancelacion-de-vuelos-es-la-queja-mas-recurrente-ante-la-superintendencia-de-transporte/",
+    "arl": "https://www.minsalud.gov.co/Proteccion-Social/Paginas/DerechosyDeberesdelosTrabajadores.aspx",
+    "comisaria": "https://www.minjusticia.gov.co/programas-co/conexion-justicia/Documents/Consejo-expertos/Fase-5-Incumplimiento-de-la-Medida-de-Proteccion-VF-Parte-II.pdf#page=1"
+  },
+  "grupos": {
+    "EPS": {
+      "fuentes": [
+        "eps",
+        "listado",
+        "salud"
+      ],
+      "alias": [
+        "eps",
+        "e p s",
+        "epsi",
+        "nuevaeps",
+        "coosalud",
+        "mutual ser",
+        "mutualser",
+        "salud mia",
+        "saludmia",
+        "aliansalud",
+        "salud total",
+        "saludtotal",
+        "sanitas",
+        "famisanar",
+        "servicio occidental de salud",
+        "capresoca",
+        "eps familiar de colombia",
+        "asmet salud",
+        "emssanar",
+        "capital salud",
+        "savia salud",
+        "dusakawi",
+        "asociacion indigena del cauca",
+        "anas wayuu",
+        "mallamas",
+        "pijaos salud",
+        "fondo de pasivo social de ferrocarriles",
+        "compensar eps",
+        "eps sura",
+        "sura eps",
+        "eps sanitas",
+        "nueva eps",
+        "eps sos",
+        "epm salud",
+        "eps epm",
+        "comfachoco eps",
+        "comfaoriente eps",
+        "cajacopi eps",
+        "comfenalco valle eps",
+        "comfenalco valle",
+        "comfachoco",
+        "comfaoriente",
+        "cajacopi",
+        "aic epsi",
+        "eps compensar",
+        "eps comfenalco valle"
+      ],
+      "opciones": [
+        {
+          "dato": "No me dan cita",
+          "pedido": "Que me asignen la cita que pedí y me confirmen la fecha, la hora y el lugar.",
+          "tipo": "general",
+          "pregunta": "¿Qué cita necesitas y desde cuándo la estás pidiendo?"
+        },
+        {
+          "dato": "No me entregan los medicamentos",
+          "pedido": "Que gestionen la entrega completa de los medicamentos pendientes y me indiquen dónde y cuándo recogerlos.",
+          "tipo": "general",
+          "pregunta": "¿Qué te falta por recibir y desde cuándo?"
+        },
+        {
+          "dato": "No me autorizan un examen o tratamiento",
+          "pedido": "Que revisen mi orden médica, gestionen la autorización y me expliquen cualquier negativa.",
+          "tipo": "general",
+          "pregunta": "¿Qué te ordenaron y qué te respondió la EPS?"
+        },
+        {
+          "dato": "Sigo esperando una cirugía",
+          "pedido": "Que coordinen con la clínica la programación de mi cirugía y me confirmen la fecha.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pediste la cirugía y qué te dijeron?"
+        },
+        {
+          "dato": "Aparezco sin afiliación",
+          "pedido": "Que revisen mi afiliación y corrijan cualquier error en mis datos.",
+          "tipo": "general",
+          "pregunta": "¿Desde cuándo apareces sin afiliación y dónde lo viste?"
+        },
+        {
+          "dato": "No me han pagado una incapacidad",
+          "pedido": "Que revisen mi solicitud de pago de incapacidad y hagan el pago si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Qué periodo cubre y cuándo la presentaste?"
+        }
+      ]
+    },
+    "Hospital, clínica o IPS": {
+      "fuentes": [
+        "eps",
+        "salud"
+      ],
+      "alias": [
+        "hospital",
+        "clinica",
+        "ips",
+        "i p s",
+        "centro medico",
+        "subred",
+        "ese hospital",
+        "clinica sanitas",
+        "ips sura",
+        "ips sanitas",
+        "ips compensar",
+        "ips colsubsidio",
+        "ips salud total",
+        "centro medico sanitas",
+        "clinica colsanitas"
+      ],
+      "opciones": [
+        {
+          "dato": "Me cancelaron la cita",
+          "pedido": "Que me den una nueva cita y me confirmen la fecha y la hora.",
+          "tipo": "general",
+          "pregunta": "¿Qué cita cancelaron y para cuándo estaba programada?"
+        },
+        {
+          "dato": "Mi examen sigue sin fecha",
+          "pedido": "Que programen el examen pendiente y me indiquen cómo prepararme.",
+          "tipo": "general",
+          "pregunta": "¿Qué examen pediste y cuándo?"
+        },
+        {
+          "dato": "No me han dado los resultados",
+          "pedido": "Que me entreguen los resultados de mis exámenes por un medio seguro.",
+          "tipo": "informacion",
+          "pregunta": "¿Qué examen te hicieron y en qué fecha?"
+        },
+        {
+          "dato": "Me cobraron de más",
+          "pedido": "Que revisen la cuenta de mi atención y devuelvan cualquier cobro de más.",
+          "tipo": "general",
+          "pregunta": "¿Qué servicio te cobraron y por cuánto?"
+        }
+      ]
+    },
+    "Farmacia o entrega de medicamentos": {
+      "fuentes": [
+        "eps",
+        "salud"
+      ],
+      "alias": [
+        "farmacia",
+        "drogueria",
+        "audifarma",
+        "cruz verde",
+        "disfarma",
+        "gestor farmaceutico",
+        "droguerias colsubsidio",
+        "farmacia colsubsidio",
+        "droguerias cafam",
+        "farmacia cafam"
+      ],
+      "opciones": [
+        {
+          "dato": "Solo me dieron una parte",
+          "pedido": "Que me entreguen lo que falta de mi fórmula y me confirmen la fecha.",
+          "tipo": "general",
+          "pregunta": "¿Qué quedó pendiente y cuándo fuiste?"
+        },
+        {
+          "dato": "Dicen que ya me lo entregaron",
+          "pedido": "Que verifiquen el registro de entrega y corrijan el error si lo encuentran.",
+          "tipo": "general",
+          "pregunta": "¿En qué fecha aparece la entrega que no recibiste?"
+        }
+      ]
+    },
+    "Supersalud": {
+      "fuentes": [
+        "eps",
+        "salud"
+      ],
+      "alias": [
+        "supersalud",
+        "super salud",
+        "superintendencia nacional de salud",
+        "superintendencia de salud"
+      ],
+      "opciones": [
+        {
+          "dato": "Mi EPS no resuelve la demora",
+          "pedido": "Que revisen la demora de mi EPS y gestionen una respuesta sobre la atención pendiente.",
+          "tipo": "general",
+          "pregunta": "¿Qué atención necesitas, qué EPS es y desde cuándo esperas?"
+        },
+        {
+          "dato": "Me negaron un servicio",
+          "pedido": "Que revisen la negativa de la entidad de salud y me informen qué medidas tomarán.",
+          "tipo": "general",
+          "pregunta": "¿Quién te lo negó y qué razón te dio?"
+        },
+        {
+          "dato": "No me entregan el tratamiento completo",
+          "pedido": "Que revisen la falta de entrega de mi tratamiento y hagan seguimiento al caso.",
+          "tipo": "general",
+          "pregunta": "¿Qué entidad debía entregarlo y qué quedó pendiente?"
+        }
+      ]
+    },
+    "ADRES": {
+      "fuentes": [
+        "adres"
+      ],
+      "alias": [
+        "adres",
+        "administradora de los recursos del sistema general de seguridad social en salud"
+      ],
+      "opciones": [
+        {
+          "dato": "Mi afiliación aparece mal",
+          "pedido": "Que me informen qué entidad reportó mi afiliación y cómo solicitar la corrección.",
+          "tipo": "informacion",
+          "pregunta": "¿Qué dato aparece mal en la consulta?"
+        },
+        {
+          "dato": "No aparece mi traslado",
+          "pedido": "Que me indiquen si recibieron el reporte de mi traslado de EPS y en qué fecha.",
+          "tipo": "informacion",
+          "pregunta": "¿Cuándo solicitaste el cambio y qué EPS aparece?"
+        }
+      ]
+    },
+    "Agua, luz o gas": {
+      "fuentes": [
+        "servicios",
+        "consumo"
+      ],
+      "alias": [
+        "enel",
+        "codensa",
+        "epm",
+        "empresas publicas de medellin",
+        "emcali",
+        "afinia",
+        "air e",
+        "aire energia",
+        "celsia",
+        "essa",
+        "chec",
+        "ebsa",
+        "eep",
+        "electrohuila",
+        "enerca",
+        "emsa",
+        "emsa esp",
+        "cens",
+        "electrocaqueta",
+        "eaab",
+        "acueducto",
+        "alcantarillado",
+        "acualia",
+        "aguas de cartagena",
+        "triple a",
+        "amb esp",
+        "veolia",
+        "aguas de manizales",
+        "aguas de pereira",
+        "vanti",
+        "gas natural",
+        "gases del caribe",
+        "gases de occidente",
+        "alcanos",
+        "surtigas",
+        "efigas",
+        "gases del oriente",
+        "gasnacer",
+        "empresa de energia",
+        "servicios publicos",
+        "empresa de gas",
+        "empresa de acueducto",
+        "acueducto de bogota",
+        "empresas municipales de cali"
+      ],
+      "opciones": [
+        {
+          "dato": "La factura llegó muy alta",
+          "pedido": "Que revisen la lectura del medidor y el consumo facturado y corrijan cualquier cobro de más.",
+          "tipo": "general",
+          "pregunta": "¿De qué mes es la factura, cuánto llegó y cuánto pagabas antes?"
+        },
+        {
+          "dato": "Pagué y me siguen cobrando",
+          "pedido": "Que verifiquen mi pago y actualicen el saldo de la cuenta.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pagaste, cuánto y por qué medio?"
+        },
+        {
+          "dato": "Me cortaron el servicio",
+          "pedido": "Que revisen el motivo del corte y restablezcan el servicio si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo ocurrió el corte y qué explicación te dieron?"
+        },
+        {
+          "dato": "El servicio falla a cada rato",
+          "pedido": "Que revisen las fallas del servicio y me indiquen cuándo lo van a reparar.",
+          "tipo": "general",
+          "pregunta": "¿En qué sector ocurre y con qué frecuencia?"
+        },
+        {
+          "dato": "El medidor parece dañado",
+          "pedido": "Que revisen el medidor y me informen el resultado de la visita.",
+          "tipo": "general",
+          "pregunta": "¿Qué falla notaste y desde cuándo?"
+        }
+      ]
+    },
+    "Aseo y recolección de basuras": {
+      "fuentes": [
+        "servicios"
+      ],
+      "alias": [
+        "aseo",
+        "ciudad limpia",
+        "area limpia",
+        "promoambiental",
+        "urbaser",
+        "limpieza metropolitana",
+        "lime",
+        "interaseo",
+        "emvarias",
+        "veolia aseo"
+      ],
+      "opciones": [
+        {
+          "dato": "No recogen la basura",
+          "pedido": "Que recojan los residuos pendientes y me confirmen el horario de la ruta.",
+          "tipo": "general",
+          "pregunta": "¿En qué sector y qué días faltó la recolección?"
+        },
+        {
+          "dato": "Me cobran mal el aseo",
+          "pedido": "Que revisen la tarifa de aseo y ajusten la factura si hay un error.",
+          "tipo": "general",
+          "pregunta": "¿En qué mes cambió el cobro y por cuánto?"
+        }
+      ]
+    },
+    "Superservicios": {
+      "fuentes": [
+        "ssp",
+        "servicios"
+      ],
+      "alias": [
+        "superservicios",
+        "superintendencia de servicios publicos",
+        "sspd",
+        "super servicios"
+      ],
+      "opciones": [
+        {
+          "dato": "La empresa no respondió mi reclamo",
+          "pedido": "Que revisen la falta de respuesta de la empresa de servicios públicos y me indiquen cómo seguir.",
+          "tipo": "general",
+          "pregunta": "¿A qué empresa escribiste, cuándo y con qué radicado?"
+        },
+        {
+          "dato": "No sé qué pasó con mi apelación",
+          "pedido": "Que me informen si recibieron mi apelación y en qué estado se encuentra.",
+          "tipo": "informacion",
+          "pregunta": "¿Ante qué empresa presentaste el recurso y cuándo?"
+        }
+      ]
+    },
+    "Celular, internet o televisión": {
+      "fuentes": [
+        "telecom",
+        "postal"
+      ],
+      "alias": [
+        "claro",
+        "comcel",
+        "movistar",
+        "telefonica",
+        "tigo",
+        "une",
+        "tigo une",
+        "wom",
+        "etb",
+        "virgin mobile",
+        "movil exito",
+        "flash mobile",
+        "directv",
+        "hughesnet",
+        "starlink",
+        "hv multiplay",
+        "internet",
+        "telecomunicaciones",
+        "partners telecom"
+      ],
+      "opciones": [
+        {
+          "dato": "Me cobran algo que no contraté",
+          "pedido": "Que verifiquen cómo se autorizó el servicio y retiren los cobros que no autoricé.",
+          "tipo": "general",
+          "pregunta": "¿Qué aparece en la factura y desde cuándo?"
+        },
+        {
+          "dato": "El servicio falla o no funciona",
+          "pedido": "Que reparen el servicio y revisen si corresponde descontar el tiempo que estuvo sin funcionar.",
+          "tipo": "general",
+          "pregunta": "¿Qué servicio falla, en qué zona y desde cuándo?"
+        },
+        {
+          "dato": "Quiero cancelar mi plan",
+          "pedido": "Que cancelen el plan indicado y me confirmen la fecha de terminación y el saldo final.",
+          "tipo": "general",
+          "pregunta": "¿Qué plan quieres cancelar y para qué fecha?"
+        },
+        {
+          "dato": "Cancelé y siguen llegando facturas",
+          "pedido": "Que verifiquen la fecha de cancelación y corrijan los cobros posteriores que no correspondan.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo cancelaste y qué te cobraron después?"
+        },
+        {
+          "dato": "Abrieron una línea a mi nombre",
+          "pedido": "Que investiguen la apertura de la línea que no solicité y corrijan los cobros y reportes indebidos.",
+          "tipo": "general",
+          "pregunta": "¿Cómo te enteraste y cuándo avisaste al operador?"
+        }
+      ]
+    },
+    "Envíos y mensajería": {
+      "fuentes": [
+        "postal"
+      ],
+      "alias": [
+        "servientrega",
+        "interrapidisimo",
+        "inter rapidisimo",
+        "coordinadora",
+        "envia",
+        "4 72",
+        "472",
+        "deprisa",
+        "tcc",
+        "mensajeria",
+        "servicios postales nacionales"
+      ],
+      "opciones": [
+        {
+          "dato": "Mi paquete no llega",
+          "pedido": "Que localicen el envío y me confirmen la nueva fecha de entrega.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo enviaron el paquete y qué dice el seguimiento?"
+        },
+        {
+          "dato": "Aparece entregado y no lo recibí",
+          "pedido": "Que verifiquen dónde entregaron el envío y solucionen la entrega pendiente.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo apareció como entregado y qué te dijo la empresa?"
+        },
+        {
+          "dato": "Llegó dañado o incompleto",
+          "pedido": "Que revisen los daños o faltantes del envío y me indiquen cómo los van a resolver.",
+          "tipo": "general",
+          "pregunta": "¿Qué faltaba o llegó dañado y cuándo lo recibiste?"
+        }
+      ]
+    },
+    "Banco o billetera digital": {
+      "fuentes": [
+        "banco",
+        "bancos"
+      ],
+      "alias": [
+        "banco",
+        "bancolombia",
+        "nequi",
+        "daviplata",
+        "davi plata",
+        "davivienda",
+        "davibank",
+        "bbva",
+        "av villas",
+        "banco de bogota",
+        "banco agrario",
+        "banco popular",
+        "banco de occidente",
+        "banco caja social",
+        "scotiabank",
+        "colpatria",
+        "bancamia",
+        "banco falabella",
+        "nu colombia",
+        "nubank",
+        "lulo bank",
+        "rappipay",
+        "rappicard",
+        "uála",
+        "movii",
+        "dale",
+        "bancoomeva",
+        "banco finandina",
+        "itau",
+        "pichincha",
+        "banco w",
+        "gnb sudameris",
+        "banco union",
+        "banco serfinanza",
+        "banco mundo mujer"
+      ],
+      "opciones": [
+        {
+          "dato": "Hay un movimiento que no hice",
+          "pedido": "Que investiguen la operación que no reconozco y reintegren el dinero si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo apareció el movimiento y por qué valor? No escribas claves ni códigos."
+        },
+        {
+          "dato": "Mi transferencia no llegó",
+          "pedido": "Que rastreen la transferencia y resuelvan el abono o la devolución del dinero.",
+          "tipo": "general",
+          "pregunta": "¿Qué día enviaste el dinero, por cuánto y desde qué aplicación?"
+        },
+        {
+          "dato": "Me descontaron dos veces",
+          "pedido": "Que revisen los dos descuentos y devuelvan el dinero cobrado de más.",
+          "tipo": "general",
+          "pregunta": "¿Qué día y por qué valor aparecen los descuentos?"
+        },
+        {
+          "dato": "El cajero no me dio el dinero",
+          "pedido": "Que revisen el retiro fallido y reintegren el monto descontado si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Dónde estaba el cajero, a qué hora pasó y cuánto se descontó?"
+        },
+        {
+          "dato": "Me bloquearon la cuenta",
+          "pedido": "Que revisen el bloqueo de mi cuenta y me indiquen cómo recuperar el acceso.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo perdiste el acceso y qué aviso recibiste?"
+        },
+        {
+          "dato": "No entiendo el cobro de mi crédito",
+          "pedido": "Que revisen los intereses y pagos de mi crédito y corrijan cualquier error.",
+          "tipo": "general",
+          "pregunta": "¿Qué cuota o cobro cambió y en qué mes?"
+        }
+      ]
+    },
+    "Central de riesgo": {
+      "fuentes": [
+        "datos"
+      ],
+      "alias": [
+        "datacredito",
+        "data credito",
+        "experian",
+        "transunion",
+        "cifin",
+        "central de riesgo"
+      ],
+      "opciones": [
+        {
+          "dato": "Ya pagué y sigo apareciendo en mora",
+          "pedido": "Que verifiquen el pago con quien hizo el reporte y actualicen el estado de la deuda.",
+          "tipo": "general",
+          "pregunta": "¿A quién pagaste y en qué fecha?"
+        },
+        {
+          "dato": "No reconozco esa deuda",
+          "pedido": "Que verifiquen el origen del reporte y corrijan la información si no me corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Qué empresa aparece en el reporte y cuándo lo viste?"
+        }
+      ]
+    },
+    "Superfinanciera": {
+      "fuentes": [
+        "sfc",
+        "banco"
+      ],
+      "alias": [
+        "superfinanciera",
+        "superintendencia financiera",
+        "sfc"
+      ],
+      "opciones": [
+        {
+          "dato": "Mi banco no solucionó el reclamo",
+          "pedido": "Que revisen la actuación de la entidad financiera y me informen el resultado.",
+          "tipo": "general",
+          "pregunta": "¿Qué banco es, qué pasó y qué te respondió?"
+        },
+        {
+          "dato": "La aseguradora no responde",
+          "pedido": "Que revisen la atención que la aseguradora dio a mi reclamación.",
+          "tipo": "general",
+          "pregunta": "¿Qué aseguradora es y cuándo reclamaste?"
+        }
+      ]
+    },
+    "Aseguradora": {
+      "fuentes": [
+        "seguro"
+      ],
+      "alias": [
+        "aseguradora",
+        "seguros",
+        "seguros sura",
+        "sura seguros",
+        "allianz",
+        "mapfre",
+        "axa colpatria",
+        "seguros bolivar",
+        "la equidad",
+        "la previsora",
+        "seguro de vida",
+        "seguro del estado"
+      ],
+      "opciones": [
+        {
+          "dato": "Me negaron el pago del seguro",
+          "pedido": "Que revisen la negativa y expliquen qué condiciones de la póliza aplicaron.",
+          "tipo": "general",
+          "pregunta": "¿Qué ocurrió y qué motivo te dieron para negar el pago?"
+        },
+        {
+          "dato": "No me pagan lo que aprobaron",
+          "pedido": "Que revisen el pago aprobado y confirmen cuándo se hará efectivo.",
+          "tipo": "general",
+          "pregunta": "¿Qué monto aprobaron y en qué fecha?"
+        }
+      ]
+    },
+    "Colpensiones o fondo de pensiones": {
+      "fuentes": [
+        "pension"
+      ],
+      "alias": [
+        "colpensiones",
+        "porvenir",
+        "proteccion",
+        "skandia",
+        "colfondos",
+        "fondo de pensiones",
+        "administradora colombiana de pensiones",
+        "afp"
+      ],
+      "opciones": [
+        {
+          "dato": "Me faltan semanas cotizadas",
+          "pedido": "Que revisen mi historia laboral y agreguen las semanas que falten según los aportes realizados.",
+          "tipo": "general",
+          "pregunta": "¿Qué meses o años faltan y con quién trabajabas?"
+        },
+        {
+          "dato": "No recibí mi mesada",
+          "pedido": "Que revisen por qué no recibí mi mesada y gestionen el pago pendiente si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Qué mes quedó pendiente y cuándo fue el último pago?"
+        },
+        {
+          "dato": "Sigo esperando la respuesta de mi pensión",
+          "pedido": "Que me informen en qué va mi solicitud de pensión y si hace falta algún documento.",
+          "tipo": "informacion",
+          "pregunta": "¿Cuándo la presentaste y qué respuesta has recibido?"
+        }
+      ]
+    },
+    "ARL": {
+      "fuentes": [
+        "arl"
+      ],
+      "alias": [
+        "arl",
+        "arl sura",
+        "arl positiva",
+        "positiva arl",
+        "arl axa colpatria",
+        "riesgos laborales"
+      ],
+      "opciones": [
+        {
+          "dato": "No aparece mi accidente de trabajo",
+          "pedido": "Que revisen el reporte del accidente y me indiquen cómo continuar el trámite.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo ocurrió y cuándo lo reportaron?"
+        },
+        {
+          "dato": "No me han programado las terapias",
+          "pedido": "Que gestionen las terapias pendientes por el accidente o enfermedad laboral.",
+          "tipo": "general",
+          "pregunta": "¿Qué terapias están pendientes y desde cuándo?"
+        }
+      ]
+    },
+    "Caja de compensación": {
+      "fuentes": [
+        "caja"
+      ],
+      "alias": [
+        "caja de compensacion",
+        "caja colombiana de subsidio familiar",
+        "colsubsidio",
+        "cafam",
+        "comfama",
+        "comfenalco",
+        "comfandi",
+        "compensar caja",
+        "caja compensar",
+        "caja de compensacion familiar",
+        "caja de compensacion familiar de antioquia",
+        "comfacundi",
+        "comfaboy",
+        "comfamiliar"
+      ],
+      "opciones": [
+        {
+          "dato": "No llegó el subsidio familiar",
+          "pedido": "Que revisen el pago del subsidio familiar y giren lo pendiente si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Qué mes faltó y cuándo recibiste el último pago?"
+        },
+        {
+          "dato": "Mi familiar no aparece afiliado",
+          "pedido": "Que verifiquen la afiliación de mi familiar y corrijan el registro si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pediste la afiliación y qué te dijeron?"
+        }
+      ]
+    },
+    "Alcaldía o gobernación": {
+      "fuentes": [
+        "alcaldia"
+      ],
+      "alias": [
+        "alcaldia",
+        "gobernacion",
+        "municipio",
+        "alcaldia mayor",
+        "idu",
+        "unidad de mantenimiento vial"
+      ],
+      "opciones": [
+        {
+          "dato": "Hay un hueco en la vía",
+          "pedido": "Que revisen el daño en la vía y me informen cuándo podrán repararlo.",
+          "tipo": "general",
+          "pregunta": "¿En qué calle o cerca de qué lugar está el daño?"
+        },
+        {
+          "dato": "No funciona el alumbrado",
+          "pedido": "Que gestionen la reparación del alumbrado público del sector.",
+          "tipo": "general",
+          "pregunta": "¿Dónde está la lámpara y desde cuándo está apagada?"
+        },
+        {
+          "dato": "Hay basura acumulada en la calle",
+          "pedido": "Que coordinen la limpieza del lugar y revisen por qué se acumulan residuos.",
+          "tipo": "general",
+          "pregunta": "¿En qué punto se acumula y desde cuándo?"
+        }
+      ]
+    },
+    "Tránsito o movilidad": {
+      "fuentes": [
+        "transito"
+      ],
+      "alias": [
+        "transito",
+        "movilidad",
+        "secretaria de movilidad",
+        "secretaria de transito y transporte",
+        "secretaria de movilidad y transporte",
+        "secretaria distrital de movilidad",
+        "secretaria de transito",
+        "organismo de transito",
+        "simit",
+        "runt"
+      ],
+      "opciones": [
+        {
+          "dato": "Pagué una multa y aún aparece pendiente",
+          "pedido": "Que verifiquen mi pago y actualicen el registro de la multa si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pagaste y en qué sistema sigue apareciendo?"
+        },
+        {
+          "dato": "Hay un error en los datos del vehículo",
+          "pedido": "Que revisen los datos registrados del vehículo y me indiquen cómo corregirlos.",
+          "tipo": "general",
+          "pregunta": "¿Qué dato está mal y dónde aparece?"
+        },
+        {
+          "dato": "No sé de dónde salió un comparendo",
+          "pedido": "Que me informen la fecha, el lugar y la autoridad que registró el comparendo.",
+          "tipo": "informacion",
+          "pregunta": "¿En qué sistema lo viste y cuándo?"
+        }
+      ]
+    },
+    "Hacienda municipal o departamental": {
+      "fuentes": [
+        "hacienda"
+      ],
+      "alias": [
+        "secretaria de hacienda",
+        "secretaria distrital de hacienda",
+        "hacienda municipal",
+        "hacienda departamental",
+        "tesoreria municipal",
+        "impuesto predial"
+      ],
+      "opciones": [
+        {
+          "dato": "Ya pagué el impuesto y sigue pendiente",
+          "pedido": "Que revisen mi pago del impuesto y lo apliquen al periodo correcto.",
+          "tipo": "general",
+          "pregunta": "¿Qué impuesto pagaste, de qué año y en qué fecha?"
+        },
+        {
+          "dato": "El valor del impuesto parece equivocado",
+          "pedido": "Que revisen el cálculo del impuesto y corrijan cualquier error.",
+          "tipo": "general",
+          "pregunta": "¿Qué impuesto y año quieres revisar y qué cambió?"
+        }
+      ]
+    },
+    "DIAN": {
+      "fuentes": [
+        "dian"
+      ],
+      "alias": [
+        "dian",
+        "direccion de impuestos y aduanas nacionales"
+      ],
+      "opciones": [
+        {
+          "dato": "No puedo actualizar el RUT",
+          "pedido": "Que revisen el problema que impide actualizar mi RUT y me ayuden a resolverlo.",
+          "tipo": "general",
+          "pregunta": "¿Qué dato intentaste actualizar y qué mensaje salió?"
+        },
+        {
+          "dato": "No llega mi devolución",
+          "pedido": "Que me informen el estado de mi solicitud de devolución y si hay algún requisito pendiente.",
+          "tipo": "informacion",
+          "pregunta": "¿Cuándo pediste la devolución y por qué impuesto?"
+        },
+        {
+          "dato": "Mi pago no aparece",
+          "pedido": "Que verifiquen mi pago y lo apliquen a la obligación correspondiente.",
+          "tipo": "general",
+          "pregunta": "¿Qué impuesto pagaste, de qué periodo y cuándo?"
+        }
+      ]
+    },
+    "Sisbén": {
+      "fuentes": [
+        "sisben"
+      ],
+      "alias": [
+        "sisben",
+        "oficina del sisben"
+      ],
+      "opciones": [
+        {
+          "dato": "Necesito una encuesta",
+          "pedido": "Que programen la encuesta de mi hogar y me indiquen cómo coordinar la visita.",
+          "tipo": "general",
+          "pregunta": "¿En qué municipio vives y ya habías pedido la visita?"
+        },
+        {
+          "dato": "Cambió mi hogar o mi dirección",
+          "pedido": "Que revisen los cambios de mi hogar y me indiquen cómo actualizar la información.",
+          "tipo": "general",
+          "pregunta": "¿Qué cambió y desde cuándo?"
+        },
+        {
+          "dato": "Ya me encuestaron y no aparezco",
+          "pedido": "Que revisen el registro de mi encuesta y solucionen cualquier error.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo te visitaron y en qué municipio?"
+        }
+      ]
+    },
+    "Prosperidad Social": {
+      "fuentes": [
+        "dps"
+      ],
+      "alias": [
+        "prosperidad social",
+        "dps",
+        "renta ciudadana",
+        "devolucion del iva",
+        "colombia mayor",
+        "renta joven"
+      ],
+      "opciones": [
+        {
+          "dato": "No me llegó el giro",
+          "pedido": "Que verifiquen el giro pendiente y me indiquen cómo recibirlo si me corresponde.",
+          "tipo": "general",
+          "pregunta": "¿De qué programa es el giro y qué pago faltó?"
+        },
+        {
+          "dato": "Me suspendieron el beneficio",
+          "pedido": "Que revisen la suspensión y me expliquen qué puedo hacer para resolverla.",
+          "tipo": "general",
+          "pregunta": "¿De qué programa te suspendieron y qué aviso recibiste?"
+        },
+        {
+          "dato": "No sé si estoy en el programa",
+          "pedido": "Que me informen si aparezco en el programa y en qué estado figura mi registro.",
+          "tipo": "informacion",
+          "pregunta": "¿Qué programa quieres consultar y en qué municipio?"
+        }
+      ]
+    },
+    "Unidad para las Víctimas": {
+      "fuentes": [
+        "victimas"
+      ],
+      "alias": [
+        "unidad para las victimas",
+        "unidad de victimas",
+        "uariv",
+        "unidad para la atencion y reparacion integral a las victimas"
+      ],
+      "opciones": [
+        {
+          "dato": "Estoy esperando ayuda humanitaria",
+          "pedido": "Que revisen mi solicitud de ayuda humanitaria y gestionen la entrega si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo la solicitaste y qué respuesta has recibido?"
+        },
+        {
+          "dato": "No sé en qué va mi indemnización",
+          "pedido": "Que me informen el estado de mi solicitud de indemnización y qué pasos faltan.",
+          "tipo": "informacion",
+          "pregunta": "¿Cuándo hiciste la solicitud? No hace falta repetir lo que viviste."
+        }
+      ]
+    },
+    "Registraduría": {
+      "fuentes": [
+        "registro"
+      ],
+      "alias": [
+        "registraduria",
+        "registraduria nacional del estado civil",
+        "rnec"
+      ],
+      "opciones": [
+        {
+          "dato": "Mi cédula no llega",
+          "pedido": "Que me informen dónde está mi cédula y cuándo puedo reclamarla.",
+          "tipo": "informacion",
+          "pregunta": "¿En qué oficina y en qué fecha hiciste el trámite?"
+        },
+        {
+          "dato": "Mis datos están mal",
+          "pedido": "Que revisen el error y me indiquen cómo corregir los datos de mi documento.",
+          "tipo": "general",
+          "pregunta": "¿En qué documento está el error y qué campo hay que revisar?"
+        }
+      ]
+    },
+    "Colegio o Secretaría de Educación": {
+      "fuentes": [
+        "colegio"
+      ],
+      "alias": [
+        "colegio",
+        "secretaria de educacion",
+        "secretaria de educacion municipal",
+        "secretaria distrital de educacion",
+        "institucion educativa"
+      ],
+      "opciones": [
+        {
+          "dato": "No me han asignado cupo",
+          "pedido": "Que revisen mi solicitud de cupo escolar y me indiquen las opciones disponibles.",
+          "tipo": "general",
+          "pregunta": "¿Para qué grado y en qué zona necesitas el cupo?"
+        },
+        {
+          "dato": "Estoy esperando un traslado",
+          "pedido": "Que revisen mi solicitud de traslado escolar y me comuniquen el resultado.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo lo pediste y para qué grado?"
+        },
+        {
+          "dato": "Hay un error en la matrícula",
+          "pedido": "Que revisen la matrícula y corrijan los datos que estén mal.",
+          "tipo": "general",
+          "pregunta": "¿Qué dato aparece equivocado y desde cuándo?"
+        }
+      ]
+    },
+    "ICETEX": {
+      "fuentes": [
+        "icetex"
+      ],
+      "alias": [
+        "icetex"
+      ],
+      "opciones": [
+        {
+          "dato": "No llega el desembolso",
+          "pedido": "Que verifiquen el giro pendiente del crédito y me confirmen la fecha de pago.",
+          "tipo": "general",
+          "pregunta": "¿De qué semestre es el giro y a quién debía llegar?"
+        },
+        {
+          "dato": "No puedo renovar el crédito",
+          "pedido": "Que revisen el problema que impide renovar mi crédito y me indiquen cómo solucionarlo.",
+          "tipo": "general",
+          "pregunta": "¿En qué paso te quedaste y qué aviso apareció?"
+        }
+      ]
+    },
+    "Ministerio del Trabajo": {
+      "fuentes": [
+        "trabajo"
+      ],
+      "alias": [
+        "ministerio del trabajo",
+        "ministerio de trabajo",
+        "mintrabajo",
+        "inspeccion de trabajo",
+        "inspector de trabajo"
+      ],
+      "opciones": [
+        {
+          "dato": "No me pagan el sueldo",
+          "pedido": "Que revisen mi queja por falta de pago y me orienten sobre cómo reclamar el salario pendiente.",
+          "tipo": "general",
+          "pregunta": "¿Qué periodos te deben y cuándo pediste el pago?"
+        },
+        {
+          "dato": "No me pagan la liquidación",
+          "pedido": "Que me orienten sobre cómo reclamar mi liquidación y solicitar una conciliación.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo terminó el trabajo y qué quedó pendiente?"
+        }
+      ]
+    },
+    "Comisaría de Familia": {
+      "fuentes": [
+        "comisaria"
+      ],
+      "alias": [
+        "comisaria de familia",
+        "comisaria"
+      ],
+      "opciones": [
+        {
+          "dato": "No me han atendido",
+          "pedido": "Que revisen la demora en la atención de mi caso y me indiquen cómo recibir ayuda.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo buscaste ayuda y qué respuesta recibiste?"
+        },
+        {
+          "dato": "Quiero saber si revisaron mi medida de protección",
+          "pedido": "Que me informen qué seguimiento han hecho a mi medida de protección.",
+          "tipo": "informacion",
+          "pregunta": "¿Cuándo pediste el seguimiento? Cuenta solo lo que sea seguro compartir."
+        }
+      ]
+    },
+    "ICBF o Defensoría de Familia": {
+      "fuentes": [
+        "familia"
+      ],
+      "alias": [
+        "icbf",
+        "instituto colombiano de bienestar familiar",
+        "defensoria de familia"
+      ],
+      "opciones": [
+        {
+          "dato": "Necesito orientación sobre alimentos",
+          "pedido": "Que me informen cómo solicitar una cita para tratar la cuota de alimentos.",
+          "tipo": "informacion",
+          "pregunta": "¿En qué municipio necesitas la atención?"
+        },
+        {
+          "dato": "Necesito ayuda con las visitas",
+          "pedido": "Que me orienten para solicitar una cita sobre el acuerdo de visitas.",
+          "tipo": "general",
+          "pregunta": "¿Hay un acuerdo previo y qué necesitas revisar?"
+        }
+      ]
+    },
+    "Tienda o comercio electrónico": {
+      "fuentes": [
+        "tienda",
+        "sic"
+      ],
+      "alias": [
+        "tienda",
+        "almacenes exito",
+        "exito",
+        "alkosto",
+        "ktronix",
+        "mercado libre",
+        "mercadolibre",
+        "falabella",
+        "homecenter",
+        "olimpica",
+        "carulla",
+        "aliexpress",
+        "temu",
+        "shein",
+        "rappi",
+        "panamericana"
+      ],
+      "opciones": [
+        {
+          "dato": "No llegó mi compra",
+          "pedido": "Que verifiquen el pedido y confirmen una fecha de entrega o una solución si no pueden entregarlo.",
+          "tipo": "general",
+          "pregunta": "¿Qué compraste y cuándo debía llegar?"
+        },
+        {
+          "dato": "No me responden por la garantía",
+          "pedido": "Que atiendan mi solicitud de garantía y me indiquen cómo resolverán la falla.",
+          "tipo": "general",
+          "pregunta": "¿Qué falla tiene el producto y cuándo reclamaste?"
+        },
+        {
+          "dato": "No me han devuelto el dinero",
+          "pedido": "Que revisen la devolución pendiente y confirmen el valor y la fecha del reembolso.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pediste la devolución y por cuánto?"
+        }
+      ]
+    },
+    "Superintendencia de Industria y Comercio": {
+      "fuentes": [
+        "sic",
+        "datos"
+      ],
+      "alias": [
+        "sic",
+        "superindustria",
+        "superintendencia de industria y comercio"
+      ],
+      "opciones": [
+        {
+          "dato": "Quiero reportar publicidad engañosa",
+          "pedido": "Que revisen si la publicidad del comercio coincide con lo que ofrece en realidad.",
+          "tipo": "general",
+          "pregunta": "¿Dónde viste el anuncio y qué fue diferente?"
+        },
+        {
+          "dato": "No atienden mi reclamo sobre mis datos",
+          "pedido": "Que revisen el manejo de mis datos personales y la respuesta a mi reclamo.",
+          "tipo": "general",
+          "pregunta": "¿A qué empresa reclamaste, cuándo y qué te respondió?"
+        }
+      ]
+    },
+    "Aerolínea": {
+      "fuentes": [
+        "vuelo"
+      ],
+      "alias": [
+        "aerolinea",
+        "avianca",
+        "latam",
+        "jetsmart",
+        "wingo",
+        "satena",
+        "clic air",
+        "copa airlines",
+        "iberia",
+        "american airlines",
+        "air europa"
+      ],
+      "opciones": [
+        {
+          "dato": "Me cancelaron o cambiaron el vuelo",
+          "pedido": "Que revisen el cambio del vuelo y me ofrezcan opciones de viaje o de devolución según corresponda.",
+          "tipo": "general",
+          "pregunta": "¿Para cuándo era el vuelo y qué cambio te avisaron?"
+        },
+        {
+          "dato": "No me llega el reembolso",
+          "pedido": "Que revisen la devolución de mi pasaje y confirmen el monto y la fecha de pago.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo la pediste y qué te respondieron?"
+        },
+        {
+          "dato": "Mi equipaje no llegó",
+          "pedido": "Que localicen mi equipaje y coordinen la entrega.",
+          "tipo": "general",
+          "pregunta": "¿En qué vuelo viajaste y dónde reportaste la pérdida?"
+        }
+      ]
+    },
+    "Empresa de transporte": {
+      "fuentes": [
+        "transporte"
+      ],
+      "alias": [
+        "transporte",
+        "transmilenio",
+        "sitp",
+        "metro de medellin",
+        "expreso brasilia",
+        "bolivariano",
+        "copetran",
+        "flota la macarena"
+      ],
+      "opciones": [
+        {
+          "dato": "La ruta no pasó",
+          "pedido": "Que revisen el incumplimiento del horario y me informen qué harán para evitar que se repita.",
+          "tipo": "general",
+          "pregunta": "¿Qué ruta esperabas, dónde y a qué hora?"
+        },
+        {
+          "dato": "Me cobraron dos veces el pasaje",
+          "pedido": "Que revisen el doble cobro del pasaje y devuelvan el valor adicional si corresponde.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pasó, en qué ruta y cuánto te cobraron?"
+        }
+      ]
+    },
+    "Supertransporte": {
+      "fuentes": [
+        "transporte",
+        "vuelo"
+      ],
+      "alias": [
+        "supertransporte",
+        "superintendencia de transporte",
+        "superintendencia de puertos y transporte"
+      ],
+      "opciones": [
+        {
+          "dato": "La empresa no responde por el viaje",
+          "pedido": "Que revisen la atención que la empresa de transporte dio a mi reclamo y me informen el resultado.",
+          "tipo": "general",
+          "pregunta": "¿Qué empresa fue, qué ocurrió y cuándo reclamaste?"
+        },
+        {
+          "dato": "No atienden mi reclamo por el pasaje",
+          "pedido": "Que revisen la actuación de la empresa frente a mi solicitud de reembolso.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo pediste la devolución y qué te respondieron?"
+        }
+      ]
+    },
+    "Otra entidad": {
+      "fuentes": [],
+      "alias": [],
+      "opciones": [
+        {
+          "dato": "No me han respondido",
+          "pedido": "Que respondan a cada punto de la solicitud que presenté.",
+          "tipo": "general",
+          "pregunta": "¿Qué pediste, cuándo y por qué medio? Si tienes el radicado, puedes incluirlo."
+        },
+        {
+          "dato": "Me atendieron mal",
+          "pedido": "Que revisen lo ocurrido durante la atención y me informen qué medidas tomarán.",
+          "tipo": "general",
+          "pregunta": "¿Cuándo y dónde pasó? ¿Qué hizo o dijo la persona que te atendió?"
+        },
+        {
+          "dato": "Quiero saber en qué va mi trámite",
+          "pedido": "Que me informen en qué estado está mi trámite y qué falta para resolverlo.",
+          "tipo": "informacion",
+          "pregunta": "¿Qué trámite hiciste y en qué fecha?"
+        },
+        {
+          "dato": "Hay un error en mis datos",
+          "pedido": "Que revisen la información registrada y corrijan los datos equivocados.",
+          "tipo": "general",
+          "pregunta": "¿Qué dato necesitas corregir y dónde aparece el error?"
+        },
+        {
+          "dato": "Me negaron lo que pedí",
+          "pedido": "Que revisen la negativa y me expliquen los motivos de su decisión.",
+          "tipo": "general",
+          "pregunta": "¿Qué pediste y qué razón te dieron?"
+        }
+      ]
+    }
+  }
+}
