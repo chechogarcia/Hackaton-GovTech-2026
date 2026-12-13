@@ -155,7 +155,7 @@ def preguntar_pedidos(p: Peticion) -> None:
         elegidos = {x.texto for x in p.pedidos}
         for s in pqr.opciones(grupo):
             if s["pedido"] not in elegidos:
-                st.button(f"➕ {s['dato']}", key=f"sug_{grupo}_{s['dato']}", width="stretch",
+                st.button(s["dato"], icon=":material/add:", key=f"sug_{grupo}_{s['dato']}", width="stretch",
                           on_click=agregar_pedido, args=(p, s["pedido"], s["tipo"]))
         with st.form("pedido", clear_on_submit=True):
             texto = st.text_area("O escríbelo con tus palabras", max_chars=500,
@@ -287,7 +287,7 @@ def revisar(p: Peticion) -> None:
                 if not p.pedidos:
                     ir("pedidos")
                 st.rerun()
-    st.button("➕ Quiero pedir también otra cosa", on_click=ir, args=("pedidos",), width="stretch")
+    st.button("Quiero pedir también otra cosa", icon=":material/add:", on_click=ir, args=("pedidos",), width="stretch")
     st.markdown(f"**{s['por_que']}**")
     for h in p.hechos:
         st.write(f"- {h}")
@@ -300,7 +300,7 @@ def revisar(p: Peticion) -> None:
     with st.expander("Ver el escrito completo que recibirá la entidad"):
         st.text(peticion.formal(p, hoy()))
     st.divider()
-    if st.button("👍 Está bien, quiero enviarla", type="primary", width="stretch"):
+    if st.button("Está bien, quiero enviarla", type="primary", width="stretch"):
         st.session_state.pet_aprobada = peticion.huella(p, hoy())
         ir("enviar")
         st.rerun()
@@ -323,7 +323,7 @@ def enviar(p: Peticion) -> None:
         mostrar_envio(p, enviada)
         return
     st.subheader("Envía tu petición")
-    st.download_button("📄 Descargar en PDF", peticion.pdf(p, hoy()), file_name="derecho_de_peticion.pdf",
+    st.download_button("Descargar en PDF", peticion.pdf(p, hoy()), file_name="derecho_de_peticion.pdf",
                        mime="application/pdf", width="stretch")
     e = peticion.datos()["envio"]
     with st.container(border=True):
@@ -335,13 +335,13 @@ def enviar(p: Peticion) -> None:
             st.warning("Revisa el correo de la entidad.")
         if correo.disponible() and p.correo:
             st.caption(e["explica"])
-            if st.button("✉️ Enviar ahora", type="primary", width="stretch", disabled=not valido):
+            if st.button("Enviar ahora", type="primary", width="stretch", disabled=not valido):
                 enviar_por_correo(p, destino.strip())
         else:
             if not correo.disponible():
                 st.caption(e["sin_servicio"])
             if valido:
-                st.link_button("✉️ Abrir mi correo con la petición lista",
+                st.link_button("Abrir mi correo con la petición lista",
                                peticion.enlace_correo(p, hoy(), destino), width="stretch")
                 st.caption("Adjunta el PDF. Abrir el correo no es enviarlo.")
     with st.container(border=True):
@@ -421,14 +421,14 @@ def ofrecer_seguimiento(p: Peticion, fecha: date, radicado: str) -> None:
     pasaporte_id = st.session_state.get("pasaporte")
     if not pasaporte_id or not db.disponible():
         st.info("Anota la fecha. Si quieres guardarla para verla después, entra a **Mi pasaporte** y vuelve aquí.")
-        enlace("paginas/mi_pasaporte.py", "Ir a Mi pasaporte", "🪪")
+        enlace("paginas/mi_pasaporte.py", "Ir a Mi pasaporte", ":material/badge:")
         return
     if st.session_state.get("pet_guardada"):
         st.success("Guardada en Mi pasaporte. Entra ese día para ver qué puedes hacer si no te respondieron. "
                    "Si la fecha de entrega quedó mal, quítala de Mi pasaporte y empieza otra vez.")
         return
     st.caption("Solo guardamos la entidad, el radicado y las fechas. No guardamos el escrito ni tus datos.")
-    if st.button("📌 Guardar la fecha en Mi pasaporte", type="primary", width="stretch"):
+    if st.button("Guardar la fecha en Mi pasaporte", type="primary", width="stretch"):
         try:
             seguimiento.registrar(pasaporte_id, p.entidad, fecha, peticion.plazos_de(p), radicado)
         except seguimiento.NoPermitido as e:

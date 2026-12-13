@@ -218,7 +218,7 @@ def detalles(sede: dict) -> list[str]:
     if ciudad != sede["departamento"]:
         ciudad += f", {sede['departamento']}"
     return [
-        f"📍 {sede['direccion'] or 'Dirección sin publicar'} ({ciudad})",
-        f"🕒 {sede['horario'] or 'Horario sin publicar: llama antes de ir'}",
-        *([f"📞 {sede['telefono']}"] if sede["telefono"] else []),
+        f"{'Dirección: ' + sede['direccion'] if sede['direccion'] else 'Dirección sin publicar'} ({ciudad})",
+        f"Horario: {sede['horario']}" if sede["horario"] else "Horario sin publicar: llama antes de ir",
+        *([f"Teléfono: {sede['telefono']}"] if sede["telefono"] else []),
     ]

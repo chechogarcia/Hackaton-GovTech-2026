@@ -368,3 +368,18 @@ def test_kapso_sube_y_envia_el_pdf(monkeypatch):
 
 def _rutas_reales():
     return json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
+
+
+def test_los_mensajes_no_llevan_emojis_y_las_sedes_salen_completas():
+    import re
+
+    from core import flujo, rutas
+    from core.interprete import Clasificacion
+
+    emoji = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿⏩-⏿]")
+    assert not emoji.search(mensajes.aviso())
+    for fila in rutas.rutas():
+        c = Clasificacion(fila["categoria"], fila["subcategoria"], "alta", False, {"municipio": "Bogotá", "localidad": "Bosa"})
+        texto = mensajes.resultado(flujo.Resultado("ruta", False, c, fila=fila))
+        assert not emoji.search(texto), fila["id"]
+        assert "rección: " not in texto.replace("Dirección: ", ""), fila["id"]

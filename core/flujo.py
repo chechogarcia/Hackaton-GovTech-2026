@@ -27,7 +27,7 @@ MENSAJES_REMISION = {
 }
 
 
-OPCIONAL = "🔒 Esta pregunta es opcional. Si prefieres no decirlo, elige «No sé»."
+OPCIONAL = "Esta pregunta es opcional. Si prefieres no decirlo, elige «No sé»."
 TEMA_SIN_RUTA = (
     "Todavía no tenemos una ruta completa para este tema. Esto te sirve para empezar, pero "
     "confirma tu caso con una persona."

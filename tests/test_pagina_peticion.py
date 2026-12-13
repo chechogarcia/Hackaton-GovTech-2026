@@ -53,7 +53,7 @@ def test_desde_cero_con_ida_y_vuelta():
     at.text_input[0].input("Comisaría de Familia PRUEBA")
     enviar_formulario(at, "entidad")
     assert at.session_state.pet_paso == "pedidos"
-    boton(at, "➕ Quiero saber si revisaron").click().run()
+    boton(at, "Quiero saber si revisaron").click().run()
     boton(at, "Seguir").click().run()
     assert at.session_state.pet_paso == "hechos"
     at.text_area[0].input("Pedí seguimiento en marzo. No me respondieron.")
@@ -70,14 +70,14 @@ def test_desde_cero_con_ida_y_vuelta():
     at.text_area[0].input("Que me informen qué seguimiento hicieron en marzo de 2026.").run()
     boton(at, "Me gusta así").click().run()
     assert at.session_state.pet.pedidos[0].texto == "Que me informen qué seguimiento hicieron en marzo de 2026."
-    boton(at, "➕ Quiero pedir también").click().run()
-    boton(at, "➕ Quiero saber en qué va").click().run()
+    boton(at, "Quiero pedir también").click().run()
+    boton(at, "Quiero saber en qué va").click().run()
     boton(at, "Seguir").click().run()
     assert len(at.session_state.pet.pedidos) == 2
     boton(at, "No quiero pedir esto").click().run()
     assert len(at.session_state.pet.pedidos) == 1
 
-    boton(at, "👍 Está bien").click().run()
+    boton(at, "Está bien").click().run()
     assert at.session_state.pet_paso == "enviar" and at.get("download_button")
     assert "no está activo" in texto(at)  # sin SMTP configurado: correo propio o PDF
     enviar_formulario(at, "entrega", "Ya la entregué")
@@ -140,9 +140,9 @@ def test_envia_por_correo_una_sola_vez(smtp):
     at = AppTest.from_file(PAGINA, default_timeout=30)
     at.session_state.pet, at.session_state.pet_paso = lista(), "revisar"
     at.run()
-    boton(at, "👍 Está bien").click().run()
+    boton(at, "Está bien").click().run()
     at.text_input(key="pet_correo_entidad").input("pqrs@entidad.test").run()
-    boton(at, "✉️ Enviar ahora").click().run()
+    boton(at, "Enviar ahora").click().run()
     assert not at.exception
     assert len(smtp.recibidos) == 1
     recibido = smtp.recibidos[0]
@@ -168,7 +168,7 @@ def _entregar(at, p):
     at.session_state.pet_aprobada = peticion.huella(p, seguimiento.hoy())
     at.run()
     at.button(key="FormSubmitter:entrega-Ya la entregué").click().run()
-    boton(at, "📌 Guardar").click().run()
+    boton(at, "Guardar").click().run()
     assert "Guardada en Mi pasaporte" in texto(at) and "avisamos" not in texto(at)
 
 
@@ -221,7 +221,7 @@ def test_pqr_por_entidad_y_pregunta_sin_inventar_hechos():
     at.text_input[0].input("EPS de prueba")
     enviar_formulario(at, "entidad")
     assert at.selectbox[0].value == "EPS"
-    boton(at, "➕ No me entregan").click().run()
+    boton(at, "No me entregan").click().run()
     assert at.session_state.pet.pedidos[0].tipo == "general"
     boton(at, "Seguir").click().run()
     assert "¿Qué te falta por recibir" in texto(at)
@@ -233,7 +233,7 @@ def test_pqr_por_entidad_y_pregunta_sin_inventar_hechos():
     assert at.selectbox[0].value == "Banco o billetera digital"
     assert len(at.session_state.pet.pedidos) == 1
     boton(at, "Quitar").click().run()
-    boton(at, "➕ Hay un movimiento").click().run()
+    boton(at, "Hay un movimiento").click().run()
     assert "operación" in at.session_state.pet.pedidos[0].texto
     assert not at.exception
 
@@ -245,7 +245,7 @@ def test_pqr_se_puede_elegir_el_sector_sin_cambiar_el_destinatario():
     enviar_formulario(at, "entidad")
     assert at.selectbox[0].value == "Otra entidad"
     at.selectbox[0].select("EPS").run()
-    boton(at, "➕ No me dan cita").click().run()
+    boton(at, "No me dan cita").click().run()
     assert at.session_state.pet.entidad == "Entidad de prueba"
     assert at.selectbox[0].value == "EPS"
     assert not at.exception

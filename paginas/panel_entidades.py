@@ -212,7 +212,7 @@ def mostrar_panel(funcionario: dict) -> None:
         barras(
             "De qué podrían tratarse los otros temas",
             panel.por_campo(sin_categoria, "categoria_sugerida"), "Categoría posible", GRIS,
-            f"💡 Sugerencia de la inteligencia artificial, sin confirmar, para los casos de «{SIN_CATEGORIA}». "
+            f"Sugerencia de la inteligencia artificial, sin confirmar, para los casos de «{SIN_CATEGORIA}». "
             "No cambia los conteos de las otras gráficas ni la orientación que recibió la persona.",
         )
     if len({r["municipio"] for r in registros}) > 1:

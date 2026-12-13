@@ -205,7 +205,7 @@ def mostrar_procesos(pasaporte_id: str) -> None:
 
 def mostrar_peticiones(pasaporte_id: str) -> None:
     """Derechos de petición entregados: hasta cuándo tienen para responder."""
-    st.page_link("paginas/peticion.py", label="Pedir algo a una entidad", icon="✉️")
+    st.page_link("paginas/peticion.py", label="Pedir algo a una entidad", icon=":material/mail:")
     filas = seguimiento.listar(pasaporte_id)
     if not filas:
         st.caption("Cuando entregues una petición y guardes la fecha, la verás aquí.")

@@ -51,7 +51,7 @@ def ofrecer_pasaporte(r: flujo.Resultado) -> None:
     if st.session_state.get("resultado_guardado"):
         st.caption("Guardamos esta orientación en tu pasaporte.")
     elif db.disponible() and (pasaporte.es_demo() or kapso.disponible()):
-        st.page_link("paginas/mi_pasaporte.py", label="Guardar en Mi pasaporte", icon="🪪")
+        st.page_link("paginas/mi_pasaporte.py", label="Guardar en Mi pasaporte", icon=":material/badge:")
 
 
 def responder(valor: str) -> None:
@@ -64,7 +64,7 @@ def audio_de(texto: str) -> bytes:
 
 
 def ofrecer_escuchar(texto: str) -> None:
-    if not st.button("🔊 Escuchar este aviso", width="stretch"):
+    if not st.button("Escuchar este aviso", width="stretch"):
         return
     try:
         with st.spinner("Preparando el audio…"):
@@ -82,7 +82,7 @@ def mostrar_consentimiento() -> None:
         aviso = rutas.cargar("textos_legales")["aviso_uso"]
         st.write(aviso)
         ofrecer_escuchar(aviso)
-        st.page_link("paginas/tus_datos.py", label="Leer cómo cuidamos tus datos", icon="🔒")
+        st.page_link("paginas/tus_datos.py", label="Leer cómo cuidamos tus datos", icon=":material/lock:")
     estadisticas, municipio = False, None
     if db.disponible():
         st.write(rutas.cargar("textos_legales")["estadisticas"])
@@ -192,7 +192,7 @@ def salida_rapida() -> None:
     st.html(
         '<a href="https://www.google.com" target="_top" rel="noreferrer" style="display:block;'
         "text-align:center;padding:.6rem;border-radius:.5rem;background:#B3261E;color:#fff;"
-        'font-weight:600;text-decoration:none">✖ Salir rápido de esta página</a>'
+        'font-weight:600;text-decoration:none">Salir rápido de esta página</a>'
     )
 
 
@@ -238,7 +238,7 @@ def mostrar_sedes(entidad: str, municipio: str, datos: dict[str, str]) -> dict |
     sedes = ubicacion.mejores(entidad, municipio, pedir_localidad(entidad, municipio, datos))
     if not sedes:
         return None
-    st.markdown("⭐ **La opción que más te conviene**")
+    st.markdown("**La opción que más te conviene**")
     mostrar_sede(sedes[0])
     if sedes[1:]:
         with st.expander(f"Ver otras opciones ({len(sedes) - 1})"):
@@ -262,7 +262,7 @@ def pedir_municipio(r: flujo.Resultado) -> str:
 def mostrar_competente(nombre: str) -> None:
     with st.container(border=True, key="tarjeta_autoridad"):
         st.markdown("Autoridad competente")
-        st.subheader(f"⚖️ {nombre}")
+        st.subheader(nombre)
         st.caption("Es quien resuelve este asunto. Empieza por el paso que te mostramos.")
 
 
@@ -274,9 +274,9 @@ def mostrar_sede(sede: dict) -> None:
         st.write("  \n".join(ubicacion.detalles(sede)))
         st.caption(" ".join(f"{t.rstrip('.')}." for t in (sede["servicio"], sede["limites"], sede["nota"]) if t))
         como_llegar, pagina = st.columns(2) if sede.get("enlace") else (st, None)
-        como_llegar.link_button("🚌 Cómo llegar", ubicacion.llegar_a(sede), width="stretch")
+        como_llegar.link_button("Cómo llegar", ubicacion.llegar_a(sede), width="stretch")
         if pagina:
-            pagina.link_button("📋 Página oficial", sede["enlace"], width="stretch")
+            pagina.link_button("Página oficial", sede["enlace"], width="stretch")
         else:
             st.caption(f"Fuente: {sede['fuente']}")
 
@@ -321,7 +321,7 @@ def mostrar_frase(g: dict | None) -> None:
     if not g or not g["frase"]:
         return
     titulo = "Puedes escribirle algo así, si es seguro" if g["a_la_otra_persona"] else "Al pedir ayuda, puedes decir"
-    st.markdown(f"**💬 {titulo}**\n\n> «{g['frase']}»")
+    st.markdown(f"**{titulo}**\n\n> «{g['frase']}»")
 
 
 def mostrar_papeles(g: dict | None, de_la_ficha: list[str]) -> None:
@@ -377,7 +377,7 @@ def revisar_papeles(r: flujo.Resultado) -> None:
                 if p["quien"]:
                     st.write(f"**{t['quien']}:** {p['quien']}")
                 st.write(p["como"])
-                if p["pedido"] and st.button(f"✉️ {t['pedir']}", key=f"pedir_papel_{i}", width="stretch"):
+                if p["pedido"] and st.button(f"{t['pedir']}", key=f"pedir_papel_{i}", width="stretch"):
                     pedir_papel(p)
         st.info(t["no_esperes"])
         if not d["aprobada"]:
@@ -386,7 +386,7 @@ def revisar_papeles(r: flujo.Resultado) -> None:
 
 def mostrar_entender(g: dict | None) -> None:
     if g and g["entender"]:
-        with st.expander("💡 Entender mejor"):
+        with st.expander("Entender mejor"):
             st.write(g["entender"])
 
 
@@ -404,10 +404,10 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         mostrar_competente(competente)
     with st.container(border=True, key="tarjeta_paso"):
         st.markdown("Primero intenta" if acuerdo else "Empieza por" if competente else "Puedes acudir a")
-        st.subheader(f"{'🤝' if acuerdo else '🚪'} {fila['autoridad']}")
+        st.subheader(fila['autoridad'])
         if acuerdo:
             st.markdown("Si no funciona, acude a")
-            st.subheader(f"🚪 {fila['acudir_a']}")
+            st.subheader(fila['acudir_a'])
     if encuentro := rutas.encuentro(fila):
         aviso = st.warning if r.riesgo else st.caption
         aviso(f"**{encuentro['pregunta']}** {encuentro['si_no']}")
@@ -447,10 +447,10 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         municipio = pedir_municipio(r)
         sede = mostrar_sedes(lugar, municipio, r.clasificacion.datos)
         st.link_button(
-            "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
+            "Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
         )
         if directorio := ubicacion.directorio(lugar):
-            st.link_button(f"📋 {directorio['nombre']}", directorio["url"], width="stretch")
+            st.link_button(f"{directorio['nombre']}", directorio["url"], width="stretch")
         st.caption("Confirma la dirección y el horario antes de ir.")
     if "siguiente_paso" in texto:
         st.success(f"**Tu siguiente paso:** {texto['siguiente_paso']}")
@@ -468,7 +468,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     ofrecer_documentos(r, municipio, sede, texto_abogado)
     if not r.riesgo:
         st.markdown("**¿Te falta un papel o una información que tiene una entidad?**")
-        st.page_link("paginas/peticion.py", label="Pídelo con un derecho de petición", icon="✉️")
+        st.page_link("paginas/peticion.py", label="Pídelo con un derecho de petición", icon=":material/mail:")
 
 
 def ofrecer_documentos(r: flujo.Resultado, municipio: str, sede: dict | None, abogado: str) -> None:
@@ -523,7 +523,7 @@ def mostrar_tema(tema: dict, guia: dict | None) -> None:
             st.caption(f"Norma: {tema['norma'].replace(' | ', '; ')}")
         if not tema["aprobada"]:
             st.caption("Información en revisión por los abogados del equipo.")
-        st.link_button(f"📋 {tema['enlace']['nombre']}", tema["enlace"]["url"], width="stretch")
+        st.link_button(f"{tema['enlace']['nombre']}", tema["enlace"]["url"], width="stretch")
     mostrar_guia(guia)
 
 
@@ -541,7 +541,7 @@ def mostrar_guia(guia: dict | None) -> None:
 def mostrar_autolesion() -> None:
     apoyo = rutas.cargar("remision")["autolesion"]
     st.error(f"**{apoyo['texto']}**\n\n{apoyo['alcance']}")
-    st.link_button(f"📋 {apoyo['enlace']['nombre']}", apoyo["enlace"]["url"], width="stretch")
+    st.link_button(f"{apoyo['enlace']['nombre']}", apoyo["enlace"]["url"], width="stretch")
 
 
 def mostrar_defensa(r: flujo.Resultado) -> None:
@@ -604,12 +604,12 @@ def mostrar_remision(r: flujo.Resultado) -> None:
             st.markdown(f"**{p['nombre']}**")
             st.write(p["contacto"])
             st.link_button(
-                "🗺️ Buscar en Google Maps",
+                "Buscar en Google Maps",
                 ubicacion.como_llegar(p["nombre"], municipio),
                 width="stretch",
             )
             if p.get("enlace"):
-                st.link_button("📋 Página oficial", p["enlace"], width="stretch")
+                st.link_button("Página oficial", p["enlace"], width="stretch")
     if not flujo.tema(r):
         mostrar_guia(guia)
 

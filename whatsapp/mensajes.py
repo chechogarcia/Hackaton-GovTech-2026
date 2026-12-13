@@ -88,16 +88,16 @@ def solo_texto() -> str:
 
 
 def aviso() -> str:
-    partes = ["🚪 *CercanIA*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
+    partes = ["*CercanIA*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
     if rutas.en_revision():
         partes.append(
-            "⚠️ Versión en construcción: nuestros abogados todavía están revisando la información. "
+            "Versión en construcción: nuestros abogados todavía están revisando la información. "
             "No la uses para un caso real."
         )
     partes += [
         rutas.cargar("textos_legales")["aviso_uso"],
-        *([f"🎙️ {rutas.cargar('textos_legales')['voz']}"] if voz.disponible() else []),
-        f"🔒 Más sobre tus datos: {WEB}/tus_datos",
+        *([f"{rutas.cargar('textos_legales')['voz']}"] if voz.disponible() else []),
+        f"Más sobre tus datos: {WEB}/tus_datos",
         "Todavía no hemos analizado tu mensaje. Si estás de acuerdo, responde *SÍ* para empezar.",
     ]
     return "\n\n".join(partes)
@@ -107,14 +107,14 @@ def emergencia() -> str:
     remision = rutas.cargar("remision")
     lineas = "\n".join(f"• *{c['telefono']}*: {c['nombre']}" for c in remision["emergencia"])
     return (
-        f"🚨 *Si tú o alguien más está en peligro, pide ayuda ahora:*\n\n{lineas}\n\n"
+        f"*Si tú o alguien más está en peligro, pide ayuda ahora:*\n\n{lineas}\n\n"
         + remision["emergencia_consejo"]
     )
 
 
 def autolesion() -> str:
     apoyo = rutas.cargar("remision")["autolesion"]
-    return f"💙 *{apoyo['texto']}*\n\n{apoyo['alcance']}\n\n{apoyo['enlace']['nombre']}:\n{apoyo['enlace']['url']}"
+    return f"*{apoyo['texto']}*\n\n{apoyo['alcance']}\n\n{apoyo['enlace']['nombre']}:\n{apoyo['enlace']['url']}"
 
 
 def ayuda_urgente(texto: str) -> str:
@@ -164,7 +164,7 @@ def _frase(g: dict | None) -> str:
     if not g or not g["frase"]:
         return ""
     titulo = "Puedes escribirle algo así, si es seguro" if g["a_la_otra_persona"] else "Al pedir ayuda, puedes decir"
-    return f"💬 *{titulo}:*\n«{g['frase']}»"
+    return f"*{titulo}:*\n«{g['frase']}»"
 
 
 def _papeles(g: dict | None, de_la_ficha: list[str]) -> str:
@@ -230,7 +230,7 @@ def sedes(entidad: str, municipio: str, datos: dict) -> str:
         return ""
     mejor, *otras = elegidas
     partes = [
-        "⭐ *La opción que más te conviene*",
+        "*La opción que más te conviene*",
         f"*{mejor['nombre']}*",
         f"{mejor['motivo']}." if mejor["motivo"] else "",
         *ubicacion.detalles(mejor),
@@ -239,7 +239,7 @@ def sedes(entidad: str, municipio: str, datos: dict) -> str:
         f"Página oficial: {mejor['enlace']}" if mejor.get("enlace") else f"Fuente: {mejor['fuente']}",
         "\n*Otras opciones*" if otras else "",
         *(
-            f"• *{s['nombre']}*: {'. '.join(x[2:] for x in ubicacion.detalles(s))}"
+            f"• *{s['nombre']}*: {'. '.join(ubicacion.detalles(s))}"
             + (f". {s['motivo']}" if s.get("km") else "")
             for s in otras
         ),
@@ -255,12 +255,12 @@ def pedir_lugar(r: Resultado) -> str:
     falta = ubicacion.falta_lugar(ubicacion.lugar(r.fila), datos.get("municipio", ""), datos)
     if falta == "localidad":
         return (
-            "📍 ¿En qué *localidad* de Bogotá estás? Escríbela y te digo cuál sede te queda más "
+            "¿En qué *localidad* de Bogotá estás? Escríbela y te digo cuál sede te queda más "
             f"cerca.\n\n{SIN_LUGAR}"
         )
     if falta == "municipio":
         return (
-            "📍 ¿En qué *municipio* estás? Si estás en Bogotá, escribe tu *localidad*. "
+            "¿En qué *municipio* estás? Si estás en Bogotá, escribe tu *localidad*. "
             f"Te digo cuál sede te conviene más.\n\n{SIN_LUGAR}"
         )
     return ""
@@ -274,18 +274,18 @@ def _ruta(r: Resultado, municipio: str) -> str:
     directorio, encuentro = ubicacion.directorio(lugar), rutas.encuentro(fila)
     competente, apoyo = rutas.competente(fila), fila.get("apoyo")
     puerta = "Si no funciona, acude a" if acuerdo else "Empieza por" if competente else "Puedes acudir a"
-    resuelve = f"⚖️ *Autoridad competente* (quien resuelve el asunto):\n{competente}" if competente else ""
+    resuelve = f"*Autoridad competente* (quien resuelve el asunto):\n{competente}" if competente else ""
     partes = [
         g["empatia"] if g else "",
         f"Entendimos: {fila['descripcion_corta']}",
-        f"🚨 *Activa también: {apoyo['autoridad']}*\n{apoyo['requisito_previo']}" if apoyo else "",
-        f"🛡️ *Primero tu seguridad*\n{fila['seguridad']}" if fila.get("seguridad") else "",
+        f"*Activa también: {apoyo['autoridad']}*\n{apoyo['requisito_previo']}" if apoyo else "",
+        f"*Primero tu seguridad*\n{fila['seguridad']}" if fila.get("seguridad") else "",
         resuelve if not r.riesgo else "",
-        f"🤝 *Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
-        f"🚪 *{puerta}:*\n{fila['acudir_a'] if acuerdo else fila['autoridad']}",
-        f"⚠️ *{encuentro['pregunta']}*\n{encuentro['si_no']}" if encuentro else "",
+        f"*Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
+        f"*{puerta}:*\n{fila['acudir_a'] if acuerdo else fila['autoridad']}",
+        f"*{encuentro['pregunta']}*\n{encuentro['si_no']}" if encuentro else "",
         resuelve if r.riesgo else "",  # con peligro, primero la acción urgente
-        "⏰ *Puede haber un plazo corto.* Pide ayuda hoy."
+        "*Puede haber un plazo corto.* Pide ayuda hoy."
         if fila.get("prioridad") == "plazo"
         else "",
         _frase(g),
@@ -302,7 +302,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         + "Confirma la dirección y el horario antes de ir."
         if lugar
         else "",
-        f"✅ *Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
+        f"*Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
         f"*Si eso no funciona*\n{fila['si_falla']}" if fila["si_falla"] else "",
         f"*¿Necesitas abogado?*\n{abogado(fila, necesita, g)}" if necesita else "",
         PIE,
@@ -314,7 +314,7 @@ def _tema(t: dict) -> list[str]:
     partes = [
         TEMA_SIN_RUTA,
         f"*Entendimos:* {t['nombre']}",
-        f"⚖️ *Quién lo resuelve:* {t['resuelve']}",
+        f"*Quién lo resuelve:* {t['resuelve']}",
         f"*Para empezar:* {t['primer_paso']}" if t["primer_paso"] else "",
         f"*Ayuda gratis:* {t['ayuda']}",
         f"*{t['enlace']['nombre']}:*\n{t['enlace']['url']}",
@@ -370,8 +370,8 @@ def documentos_pdf(r: Resultado, hechos: str) -> list[str]:
 
 def oferta(tipo: str) -> str:
     titulos = {
-        "estadisticas": "📊 *Estadísticas anónimas (opcional)*",
-        "pasaporte": "🪪 *Mi pasaporte (opcional)*",
+        "estadisticas": "*Estadísticas anónimas (opcional)*",
+        "pasaporte": "*Mi pasaporte (opcional)*",
     }
     texto = f"{titulos[tipo]}\n{rutas.cargar('textos_legales')[tipo]}\n\n{NO_ENTENDI}"
     if tipo == "estadisticas":  # va junto a la respuesta: el audio ya es largo
