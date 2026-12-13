@@ -8,6 +8,11 @@
       "consultada": "2026-12-13"
     },
     {
+      "norma": "Ley 1437 de 2011, arts. 5, 15 y 16 (CPACA)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249",
+      "consultada": "2026-12-13"
+    },
+    {
       "norma": "Ley 51 de 1983, art. 1 (festivos)",
       "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4954",
       "consultada": "2026-12-13"
@@ -90,27 +95,36 @@
   ],
   "plantilla": {
     "lugar_fecha": "{ciudad}, {fecha}",
-    "destinatario": "Señores\n{entidad}\nE. S. D.",
-    "asunto": "Asunto: Derecho de petición ({tipos})",
-    "introduccion": "{nombre}, mayor de edad, con documento de identidad n.º {cedula}, en ejercicio del derecho fundamental de petición consagrado en el artículo 23 de la Constitución Política y regulado por la Ley 1755 de 2015, presento respetuosamente la siguiente petición:",
-    "titulo_hechos": "I. HECHOS",
-    "titulo_peticiones": "II. PETICIONES",
-    "titulo_fundamentos": "III. FUNDAMENTOS DE DERECHO",
-    "fundamentos": "Artículo 23 de la Constitución Política. Ley 1755 de 2015, artículos 13, 14 y 16. De acuerdo con el artículo 14 de esa ley, {plazos}.",
-    "titulo_anexos": "IV. ANEXOS",
-    "sin_anexos": "No se aportan anexos.",
-    "titulo_notificaciones": "V. NOTIFICACIONES",
-    "notificaciones": "Recibiré la respuesta en:",
-    "cierre": "Atentamente,"
+    "saludo": "Señores,",
+    "destinatario": "{entidad}",
+    "esd": "E.          S.          D.",
+    "asunto": "ASUNTO: DERECHO DE PETICIÓN",
+    "introduccion": "{nombre}, mayor de edad, con {tipo_documento} No. {documento}, en ejercicio del derecho de petición consagrado en el artículo 23 de la Constitución Política de Colombia y con el lleno de los requisitos de los artículos 5, 15 y 16 del Código de Procedimiento Administrativo y de lo Contencioso Administrativo (Ley 1437 de 2011), los dos últimos sustituidos por el artículo 1 de la Ley 1755 de 2015, respetuosamente me dirijo a su despacho con el fin de solicitarle:",
+    "titulo_hechos": "I. HECHOS:",
+    "titulo_consideraciones": "II. CONSIDERACIONES:",
+    "consideraciones_base": "De acuerdo con el artículo 14 del Código de Procedimiento Administrativo y de lo Contencioso Administrativo, sustituido por la Ley 1755 de 2015, {plazos}.",
+    "consideraciones_ruta": "La situación descrita corresponde a: {situacion}. Fundamento normativo de referencia: {norma}.",
+    "titulo_peticion": "III. PETICIÓN:",
+    "titulo_anexos": "IV. ANEXOS:",
+    "titulo_notificaciones": "{numero}. NOTIFICACIONES",
+    "celular": "Celular: {celular}",
+    "correo": "Correo Electrónico: {correo}",
+    "direccion": "Dirección: {direccion}",
+    "cierre": "Cordialmente,",
+    "firma": "______________________________",
+    "documento_firma": "{sigla} {documento}"
   },
   "sencillo": {
-    "titulo": "Esto es lo que vas a pedir",
-    "a_quien": "Le escribes a: {entidad}.",
-    "pedidos": "Vas a pedir:",
-    "por_que": "Les cuentas esto:",
-    "plazo": "{tipo}: tienen {dias} días hábiles para responderte.",
-    "respuesta": "Te responden en: {contacto}.",
-    "gratis": "Pedir esto es gratis y no necesitas abogado."
+    "titulo": "Así quedó tu petición",
+    "empatia": "Pedir lo que necesitas es tu derecho. Revisemos juntos lo que vas a enviar.",
+    "a_quien": "Se la envías a: {entidad}.",
+    "pedidos": "Lo que pides:",
+    "por_que": "Lo que les cuentas:",
+    "por_que_ley": "Por qué deben responderte: la ley obliga a las entidades a contestar las peticiones, gratis y sin abogado.",
+    "plazo": "{tipo}: deben responderte en {dias} días hábiles (no cuentan sábados, domingos ni festivos).",
+    "respuesta": "Te responden a: {contacto}.",
+    "gratis": "Pedir esto es gratis y no necesitas abogado.",
+    "frase": "Si vas en persona, puedes decir: «Vengo a radicar un derecho de petición. ¿Me dan el número de radicado?»"
   },
   "mensajes": {
     "radicada": "Tu petición a {entidad} quedó entregada el {fecha_radicacion}. Por ley tienen {dias} días hábiles para responderte: hasta el {fecha_limite}.",
@@ -124,5 +138,45 @@
     "explicacion": "La acción de tutela sirve para que un juez ordene a la entidad responderte. La puedes presentar tú misma o tú mismo, sin abogado y gratis.",
     "ayuda": "la Personería de tu municipio, la Defensoría del Pueblo (01 8000 914 814) o un consultorio jurídico",
     "ayuda_norma": "Ley 1755 de 2015, art. 23"
+  },
+  "modelo": "MODELO PQR del equipo (PDF entregado el 13 de diciembre de 2026). Cambios frente al modelo, para revisión de Esteban: nombre completo del Código (Ley 1437 de 2011) y quitar la repetición del texto; artículos 15 y 16 sustituidos por la Ley 1755; «identificado» cambia a «con» para no suponer el género; anexos solo si la persona aporta documentos.",
+  "tipos_documento": {
+    "CC": "Cédula de Ciudadanía",
+    "CE": "Cédula de Extranjería",
+    "PPT": "Permiso por Protección Temporal",
+    "PA": "Pasaporte"
+  },
+  "ordinales": {
+    "masculino": [
+      "PRIMERO",
+      "SEGUNDO",
+      "TERCERO",
+      "CUARTO",
+      "QUINTO",
+      "SEXTO",
+      "SÉPTIMO",
+      "OCTAVO",
+      "NOVENO",
+      "DÉCIMO"
+    ],
+    "femenino": [
+      "PRIMERA",
+      "SEGUNDA",
+      "TERCERA",
+      "CUARTA",
+      "QUINTA",
+      "SEXTA",
+      "SÉPTIMA",
+      "OCTAVA",
+      "NOVENA",
+      "DÉCIMA"
+    ]
+  },
+  "envio": {
+    "explica": "Te la enviamos por correo a la entidad, con copia para ti. Tu correo queda como dirección de respuesta.",
+    "asunto_correo": "Derecho de petición - {nombre}",
+    "cuerpo_correo": "Señores {entidad}:\n\nAdjunto derecho de petición presentado por {nombre}, {sigla} {documento}, en ejercicio del artículo 23 de la Constitución Política y la Ley 1755 de 2015. El texto completo va también a continuación.\n\nPor favor confirmar el número de radicado a {correo}.\n\n{escrito}",
+    "enviada": "Enviamos tu petición a {correo_entidad} el {fecha}. Te llegó una copia a {correo}. Guarda ese correo: es tu prueba de envío.",
+    "sin_servicio": "El envío automático no está activo todavía. Usa tu propio correo o llévala impresa."
   }
 }

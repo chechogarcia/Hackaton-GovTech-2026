@@ -18,6 +18,7 @@ def volver_a_empezar() -> None:
     st.session_state.pop("resultado", None)
     st.session_state.pop("aviso_voz", None)
     st.session_state.pop("hechos_documento", None)
+    st.session_state.pop("relato_peticion", None)
 
 
 def guardar_resultado(r: flujo.Resultado) -> None:
@@ -158,6 +159,8 @@ def mostrar_formulario() -> None:
     if len(relato.split()) < 3:
         st.warning("Cuéntanos un poco más para poder orientarte.")
         return
+    # Solo en la memoria de esta sesión, para llenar los hechos si pide un derecho de petición.
+    st.session_state.relato_peticion = relato
     with st.spinner("Buscando a qué puerta tocar…"):
         guardar_resultado(flujo.iniciar(relato))
     st.rerun()
