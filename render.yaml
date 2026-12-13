@@ -18,9 +18,9 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: TWILIO_ACCOUNT_SID
+      - key: KAPSO_API_KEY
         sync: false
-      - key: TWILIO_AUTH_TOKEN
+      - key: KAPSO_PHONE_NUMBER_ID
         sync: false
-      - key: TWILIO_WHATSAPP_FROM
+      - key: KAPSO_WEBHOOK_SECRET
         sync: false

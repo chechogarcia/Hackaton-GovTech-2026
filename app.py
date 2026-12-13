@@ -5,7 +5,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, flujo, pasaporte, registro, rutas, twilio, ubicacion
+from core import db, divipola, flujo, kapso, pasaporte, registro, rutas, ubicacion
 
 log = logging.getLogger(__name__)
 
@@ -45,7 +45,7 @@ def ofrecer_pasaporte(r: flujo.Resultado) -> None:
         return
     if st.session_state.get("resultado_guardado"):
         st.caption("Guardamos esta orientación en tu pasaporte.")
-    elif db.disponible() and (pasaporte.es_demo() or twilio.disponible()):
+    elif db.disponible() and (pasaporte.es_demo() or kapso.disponible()):
         st.page_link("paginas/mi_pasaporte.py", label="Guardar en Mi pasaporte", icon="🪪")
 
 

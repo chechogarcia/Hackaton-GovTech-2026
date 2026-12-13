@@ -17,6 +17,11 @@ BORRAR = (
 )
 
 
+def botones(texto: str) -> tuple[str, ...]:
+    """Botones para las preguntas de sí o no. También se puede responder escribiendo."""
+    return ("Sí", "No") if "*SÍ*" in texto else ()
+
+
 def aviso() -> str:
     partes = ["🚪 *¿A qué puerta toco?*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
     if rutas.en_revision():

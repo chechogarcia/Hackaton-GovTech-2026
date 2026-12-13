@@ -1,14 +1,16 @@
-"""El bot con LLM y Twilio simulados. Con TEST_DATABASE_URL local usa la base de verdad."""
+"""El bot con LLM y Kapso simulados. Con TEST_DATABASE_URL local usa la base de verdad."""
+import hashlib
+import hmac
+import json
 import os
 
 import pytest
 from fastapi.testclient import TestClient
-from twilio.request_validator import RequestValidator
 
-from core import db, llm, pasaporte, registro, twilio
-from whatsapp import bot, conversacion
+from core import db, kapso, llm, pasaporte, registro
+from whatsapp import bot, conversacion, mensajes
 
-TEL, URL = "+573000000000", "https://bot.example"
+TEL = "+573000000000"
 es_local = "@127.0.0.1" in os.environ.get("TEST_DATABASE_URL", "")
 
 
@@ -104,30 +106,66 @@ def test_fallo_de_claude_permite_seguir(bot_listo, monkeypatch):
 @pytest.fixture
 def enviados(monkeypatch):
     salida = []
-    monkeypatch.setenv("TWILIO_AUTH_TOKEN", "PRUEBA")
-    monkeypatch.setenv("BOT_URL", URL)
-    monkeypatch.setattr(twilio, "enviar", lambda t, m: salida.append((t, m)))
+    monkeypatch.setenv("KAPSO_WEBHOOK_SECRET", "PRUEBA")
+    monkeypatch.setattr(kapso, "enviar", lambda t, m, b=(): salida.append((t, m)))
+    monkeypatch.setattr(conversacion, "atender", lambda t, m: [f"eco {m}"])
+    bot._vistos.clear()
     return salida
 
 
-def publicar(campos, firma=None):
-    firma = firma or RequestValidator("PRUEBA").compute_signature(f"{URL}/whatsapp", campos)
-    return TestClient(bot.app).post("/whatsapp", data=campos, headers={"X-Twilio-Signature": firma})
+def evento(texto="", id="1", direccion="inbound", **mensaje):
+    cuerpo = {"text": {"body": texto}} if texto else {}
+    return {
+        "message": {"id": id, "from": "573000000000", "type": "text", **cuerpo,
+                    "kapso": {"direction": direccion}, **mensaje},
+        "conversation": {"phone_number": "+573000000000"},
+        "phone_number_id": "9",
+    }
 
 
-def test_webhook(enviados, monkeypatch):
-    monkeypatch.setattr(conversacion, "atender", lambda t, m: [f"eco {m}"])
-    campos = {"From": f"whatsapp:{TEL}", "Body": "¿Qué tal? ñ"}
-    assert publicar(campos, "falsa").status_code == 403 and not enviados
-    r = publicar(campos)
-    assert r.status_code == 200 and "<Response/>" in r.text
+def publicar(cuerpo, firma=None, tipo="whatsapp.message.received"):
+    crudo = json.dumps(cuerpo).encode()
+    firma = firma or hmac.new(b"PRUEBA", crudo, hashlib.sha256).hexdigest()
+    return TestClient(bot.app).post("/whatsapp", content=crudo, headers={
+        "X-Webhook-Signature": firma, "X-Webhook-Event": tipo})
+
+
+def test_webhook(enviados):
+    hola = evento("¿Qué tal? ñ")
+    assert publicar(hola, "falsa").status_code == 403 and not enviados
+    assert publicar(hola).status_code == 200
     assert enviados == [(TEL, "eco ¿Qué tal? ñ")]
-    publicar({"From": f"whatsapp:{TEL}", "Body": "", "NumMedia": "1"})
+    publicar(hola)  # reintento de Kapso
+    assert len(enviados) == 1
+    publicar(evento(id="2", type="interactive", interactive={
+        "type": "button_reply", "button_reply": {"id": "opcion_1", "title": "Sí"}}))
+    assert enviados[-1] == (TEL, "eco Sí")
+    publicar(evento(id="3", type="audio"))
     assert "texto" in enviados[-1][1]
+    sin_from = evento("hola", id="4")
+    del sin_from["message"]["from"]
+    publicar(sin_from)
+    assert enviados[-1] == (TEL, "eco hola")
 
 
-def test_webhook_sin_configurar_rechaza(monkeypatch):
-    assert publicar({"From": f"whatsapp:{TEL}", "Body": "hola"}).status_code == 403
+def test_webhook_agrupado(enviados):
+    publicar({"type": "whatsapp.message.received", "batch": True,
+              "data": [evento("uno"), evento("dos", id="2")]})
+    assert [m for _, m in enviados] == ["eco uno", "eco dos"]
+
+
+def test_webhook_ignora_lo_demas(enviados):
+    publicar(evento("x"), tipo="whatsapp.message.sent")
+    publicar(evento("x", id="2", direccion="outbound"))
+    publicar(evento(id="3", type="reaction"))
+    publicar(evento("x", id="4", kapso={"direction": "inbound", "origin": "history_sync"}))
+    assert publicar({"message": None}).status_code == 200
+    assert publicar([]).status_code == 200
+    assert not enviados
+
+
+def test_webhook_sin_configurar_rechaza():
+    assert publicar(evento("hola")).status_code == 403
 
 
 def test_error_no_filtra_datos(enviados, monkeypatch, caplog):
@@ -135,27 +173,59 @@ def test_error_no_filtra_datos(enviados, monkeypatch, caplog):
         raise RuntimeError(f"{t} {m}")
 
     monkeypatch.setattr(conversacion, "atender", falla)
-    publicar({"From": f"whatsapp:{TEL}", "Body": "SECRETO"})
+    publicar(evento("SECRETO"))
     assert "problema técnico" in enviados[0][1]
     assert TEL not in caplog.text and "SECRETO" not in caplog.text
 
 
+def test_envio(monkeypatch):
+    pedidos = []
+
+    class R:
+        status_code = 200
+
+    def post(url, **k):
+        pedidos.append((url, k))
+        return R
+
+    monkeypatch.setattr(kapso.requests, "post", post)
+    with pytest.raises(kapso.ErrorEnvio):
+        kapso.enviar(TEL, "hola")
+    monkeypatch.setenv("KAPSO_API_KEY", "PRUEBA")
+    monkeypatch.setenv("KAPSO_PHONE_NUMBER_ID", "9")
+    kapso.enviar(TEL, "hola")
+    url, k = pedidos[0]
+    assert url == "https://api.kapso.ai/meta/whatsapp/v24.0/9/messages"
+    assert k["headers"] == {"X-API-Key": "PRUEBA"}
+    assert k["json"] == {"messaging_product": "whatsapp", "to": "573000000000",
+                         "type": "text", "text": {"body": "hola"}}
+    for texto in (mensajes.aviso(), mensajes.oferta("estadisticas"), mensajes.oferta("pasaporte")):
+        kapso.enviar(TEL, texto, mensajes.botones(texto))
+        interactivo = pedidos[-1][1]["json"]["interactive"]
+        assert [b["reply"]["title"] for b in interactivo["action"]["buttons"]] == ["Sí", "No"]
+    assert mensajes.botones(mensajes.OTRA) == ()
+    R.status_code = 401
+    with pytest.raises(kapso.ErrorEnvio) as e:
+        kapso.enviar(TEL, "SECRETO")
+    assert TEL not in str(e.value) and "SECRETO" not in str(e.value)
+
+
 def test_dividir_mensajes_largos():
-    texto = "\n\n".join(["a" * 900, "b" * 900, "palabra " * 400])
-    partes = twilio.dividir(texto)
-    assert all(0 < len(p) <= twilio.LIMITE for p in partes)
+    texto = "\n\n".join(["a" * 900, "b" * 900, "palabra " * 900])
+    partes = kapso.dividir(texto)
+    assert all(0 < len(p) <= kapso.LIMITE for p in partes)
     assert "".join(partes).replace("\n", "").replace(" ", "") == texto.replace("\n", "").replace(" ", "")
-    assert twilio.dividir("hola") == ["hola"]
+    assert kapso.dividir("hola") == ["hola"]
 
 
 def test_el_codigo_llega_por_whatsapp_y_no_se_ve(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
     enviados = []
-    for clave in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "DATABASE_URL"):
+    for clave in ("KAPSO_API_KEY", "KAPSO_PHONE_NUMBER_ID", "DATABASE_URL"):
         monkeypatch.setenv(clave, "PRUEBA")
     monkeypatch.setattr(pasaporte, "solicitar_codigo", lambda t: "482913")
-    monkeypatch.setattr(twilio, "enviar", lambda t, m: enviados.append((t, m)))
+    monkeypatch.setattr(kapso, "enviar", lambda t, m: enviados.append((t, m)))
     at = AppTest.from_file("../paginas/mi_pasaporte.py", default_timeout=60).run()
     at.text_input[0].input("300 000 0000")
     at.button[0].click().run()

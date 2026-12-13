@@ -7,7 +7,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import croma, db, pasaporte, rutas, twilio
+from core import croma, db, kapso, pasaporte, rutas
 
 log = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ def pedir_telefono() -> None:
         if pasaporte.es_demo():
             st.session_state.codigo_demo = codigo
         else:
-            twilio.enviar(
+            kapso.enviar(
                 telefono,
                 f"Tu código para entrar a Mi pasaporte es *{codigo}*. Vence en "
                 f"{pasaporte.MINUTOS_CODIGO} minutos. No lo compartas con nadie.",
@@ -50,7 +50,7 @@ def pedir_telefono() -> None:
     except pasaporte.NoPermitido as e:
         st.warning(str(e))
         return
-    except twilio.ErrorEnvio as e:
+    except kapso.ErrorEnvio as e:
         log.error("No se pudo enviar un código de acceso: %s", e)
         st.error("No pudimos enviarte el código. Intenta de nuevo en unos minutos.")
         return
@@ -214,7 +214,7 @@ def mostrar_borrado(pasaporte_id: str) -> None:
 def mostrar_pagina() -> None:
     if st.session_state.pop("pasaporte_borrado", False):
         st.success("Borramos tu pasaporte y todos sus datos.")
-    if not pasaporte.es_demo() and not twilio.disponible():
+    if not pasaporte.es_demo() and not kapso.disponible():
         st.info("Muy pronto podrás entrar con un código que te llegará por WhatsApp.")
         return
     if pasaporte.es_demo():
