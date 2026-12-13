@@ -84,6 +84,10 @@ Cuando hay una ruta clara, la web y el bot de WhatsApp ofrecen dos PDF ([`core/d
 
 Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. En WhatsApp, el bot pregunta antes de enviarlos, y los archivos quedan en el chat y en Kapso. No se envían a las entidades.
 
+## Papeles que faltan
+
+Debajo de «Qué llevar», la web deja marcar los papeles que la persona ya tiene. El código ([`core/papeles.py`](core/papeles.py)), sin IA, muestra los que faltan, quién los tiene y cómo conseguirlos. Si un papel lo tiene una entidad, el botón «Pedir este papel» abre el derecho de petición con el pedido ya escrito. Lo que se marca no se guarda. En los casos de peligro no aparece: no se espera a reunir documentos. **Los abogados todavía deben aprobar cómo se consigue cada papel** ([`data/papeles.json`](data/papeles.json)) y la página lo dice.
+
 ## Derecho de petición con seguimiento
 
 Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
