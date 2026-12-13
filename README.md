@@ -230,3 +230,17 @@ python scripts/hoja_a_json.py data/tabla_rutas.csv
 ## Equipo
 
 Tres abogados y un desarrollador. Todo el código se escribió durante el evento.
+
+## Derecho de petición con seguimiento
+
+Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
+
+1. **Preguntas, una por pantalla:** entidad, qué pide (con ideas sugeridas), por qué, nombre, documento, dónde recibir la respuesta y ciudad. Son los requisitos del art. 16 de la Ley 1755 de 2015.
+2. **Escrito formal** con la plantilla de [`data/peticion.json`](data/peticion.json). Lo arma el código, sin IA ([`core/peticion.py`](core/peticion.py)).
+3. **Versión en lenguaje claro** para que la persona revise cada pedido: lo deja, lo cambia, lo quita o agrega otro. Al aprobar se guarda una huella del escrito: si algo cambia, el visto bueno deja de valer.
+4. **Entrega:** PDF para imprimir o adjuntar y un enlace que abre el correo de la persona con el escrito listo. La entrega automática a las entidades **no está integrada**: abrir el correo no prueba el envío.
+5. **Plazo:** con la fecha de entrega, [`core/plazos.py`](core/plazos.py) calcula días hábiles con los festivos de la Ley 51 de 1983. Son 10 días para copias o información, 15 para lo general y 30 para consultas (Ley 1755, art. 14). Por ejemplo, 15 días hábiles desde el 13 de diciembre de 2026 vencen el martes 5 de enero de 2027.
+6. **Seguimiento:** con Mi pasaporte abierto, la pestaña **Mis peticiones** muestra cuántos días faltan y permite marcar «Ya me respondieron» o registrar una prórroga (máximo el doble del plazo). Solo se guardan la entidad, el tipo, el radicado y las fechas. El escrito, el nombre y el documento no se guardan.
+7. **Avisos por WhatsApp:** `.github/workflows/avisos.yml` llama cada día a las 8:00 a. m. a `POST /avisos` del servicio de Render. Avisa el día del vencimiento y, si se vence sin respuesta, explica la tutela y remite a la Personería, la Defensoría o un consultorio jurídico. Requiere `AVISOS_SECRET` en Render y en los secretos de GitHub. No se envían avisos a pasaportes de demostración.
+
+Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato está pendiente de aprobación de los abogados (`"aprobada": false`).

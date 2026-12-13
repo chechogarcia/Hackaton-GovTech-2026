@@ -26,3 +26,5 @@ services:
         sync: false
       - key: KAPSO_WEBHOOK_SECRET
         sync: false
+      - key: AVISOS_SECRET
+        sync: false

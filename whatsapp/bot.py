@@ -126,3 +126,23 @@ def procesar(telefono: str, texto: str, id_audio: str = "") -> None:
             return
         if id_audio and voz.disponible():  # a quien habla se le responde también con voz
             responder_con_voz(telefono, respuestas)
+
+
+@app.post("/avisos")
+def avisos(peticion: Request) -> Response:
+    """Avisos diarios de los derechos de petición (vence hoy / ya se venció).
+
+    Lo llama una vez al día el flujo .github/workflows/avisos.yml con la clave AVISOS_SECRET.
+    """
+    from core import seguimiento  # solo aquí: el webhook no depende de este módulo
+
+    clave = config.obtener("AVISOS_SECRET")
+    recibida = peticion.headers.get("Authorization", "").removeprefix("Bearer ")
+    if not clave or not hmac.compare_digest(clave, recibida):
+        return Response(status_code=403)
+    try:
+        conteo = seguimiento.enviar_avisos()
+    except Exception as e:  # noqa: BLE001
+        log.error("No se pudieron enviar los avisos (%s)", type(e).__name__)
+        return Response(status_code=500)
+    return Response(content=json.dumps(conteo), media_type="application/json")

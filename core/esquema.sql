@@ -96,3 +96,23 @@ create table if not exists conversaciones (
     expira timestamptz not null
 );
 alter table conversaciones enable row level security;
+
+-- Seguimiento de derechos de petición. Sin el escrito, sin nombre ni documento:
+-- solo a quién se pidió, cuándo se entregó y hasta cuándo tienen para responder.
+-- Una fila por plazo (copias 10 días, general 15, consulta 30).
+create table if not exists peticiones (
+    id uuid primary key default gen_random_uuid(),
+    pasaporte_id uuid not null references pasaportes on delete cascade,
+    entidad text not null,
+    tipo text not null,
+    radicado text not null default '',
+    fecha_radicacion date not null,
+    fecha_limite date not null,
+    estado text not null default 'esperando' check (estado in ('esperando', 'respondida')),
+    aviso_hoy boolean not null default false,
+    aviso_vencida boolean not null default false,
+    creado timestamptz not null default now()
+);
+create index if not exists peticiones_pasaporte on peticiones (pasaporte_id);
+create index if not exists peticiones_pendientes on peticiones (fecha_limite) where estado = 'esperando';
+alter table peticiones enable row level security;
