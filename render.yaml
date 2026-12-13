@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: a-que-puerta-toco-whatsapp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r whatsapp/requirements.txt
+    # Un solo proceso: el orden de los mensajes de cada persona se controla en memoria.
+    startCommand: uvicorn whatsapp.bot:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
+      - key: CLAUDE_MODEL_RAPIDO
+        value: claude-haiku-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false

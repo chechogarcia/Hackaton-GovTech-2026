@@ -85,3 +85,12 @@ create table if not exists codigos_acceso (
     primary key (telefono, demo)
 );
 alter table codigos_acceso enable row level security;
+
+-- Estado temporal de WhatsApp: expira en 1 hora y nunca incluye el relato.
+create table if not exists conversaciones (
+    telefono text primary key,
+    paso text not null,
+    datos json not null default '{}',  -- json y no jsonb: conserva el orden de las opciones
+    expira timestamptz not null
+);
+alter table conversaciones enable row level security;

@@ -12,6 +12,12 @@ from core.llm import ErrorLLM
 log = logging.getLogger(__name__)
 
 MAX_PREGUNTAS = 2
+MENSAJES_REMISION = {
+    "sin_categoria": "Tu caso no encaja con claridad en los que sabemos orientar.",
+    "datos_insuficientes": "Nos falta información para decirte con seguridad a dónde ir.",
+    "varias_rutas": "Hay más de una autoridad posible para tu caso.",
+    "error_tecnico": "Tuvimos un problema técnico y no pudimos analizar tu caso.",
+}
 
 
 @dataclass
@@ -90,10 +96,11 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
         opciones = {}
     else:
         etiquetas = config.get("opciones", {})
-        opciones = {
-            v: etiquetas.get(v, v.replace("_", " ").capitalize())
-            for v in rutas.valores_de_condiciones()[clave]
-        }
+        valores = rutas.valores_de_condiciones()[clave]
+        # Primero en el orden de preguntas.json («Sí» antes que «No»).
+        opciones = {v: t for v, t in etiquetas.items() if v in valores}
+        for v in valores:
+            opciones.setdefault(v, v.replace("_", " ").capitalize())
         opciones[rutas.DESCONOCIDO] = "No sé"
     return Pregunta(clave, texto, opciones)
 

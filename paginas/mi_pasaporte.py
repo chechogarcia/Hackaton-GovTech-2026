@@ -7,7 +7,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import croma, db, pasaporte, rutas
+from core import croma, db, pasaporte, rutas, twilio
 
 log = logging.getLogger(__name__)
 
@@ -38,16 +38,34 @@ def pedir_telefono() -> None:
         st.warning("Revisa el número. Debe ser un celular de 10 dígitos.")
         return
     try:
-        st.session_state.codigo_demo = pasaporte.solicitar_codigo(telefono)
+        codigo = pasaporte.solicitar_codigo(telefono)
+        if pasaporte.es_demo():
+            st.session_state.codigo_demo = codigo
+        else:
+            twilio.enviar(
+                telefono,
+                f"Tu código para entrar a Mi pasaporte es *{codigo}*. Vence en "
+                f"{pasaporte.MINUTOS_CODIGO} minutos. No lo compartas con nadie.",
+            )
     except pasaporte.NoPermitido as e:
         st.warning(str(e))
+        return
+    except twilio.ErrorEnvio as e:
+        log.error("No se pudo enviar un código de acceso: %s", e)
+        st.error("No pudimos enviarte el código. Intenta de nuevo en unos minutos.")
         return
     st.session_state.telefono = telefono
     st.rerun()
 
 
 def pedir_codigo(telefono: str) -> None:
-    st.info(f"**Modo demostración.** Tu código es **{st.session_state.codigo_demo}**")
+    if pasaporte.es_demo():
+        st.info(f"**Modo demostración.** Tu código es **{st.session_state.codigo_demo}**")
+    else:
+        st.info(
+            "Te enviamos un código por WhatsApp. Si no te llega, escríbele primero a nuestro "
+            "WhatsApp y pide otro código en un minuto."
+        )
     with st.form("codigo_form"):
         codigo = st.text_input("Escribe el código de 6 números", max_chars=10)
         enviado = st.form_submit_button("Entrar", type="primary", width="stretch")
@@ -196,13 +214,14 @@ def mostrar_borrado(pasaporte_id: str) -> None:
 def mostrar_pagina() -> None:
     if st.session_state.pop("pasaporte_borrado", False):
         st.success("Borramos tu pasaporte y todos sus datos.")
-    if not pasaporte.es_demo():
+    if not pasaporte.es_demo() and not twilio.disponible():
         st.info("Muy pronto podrás entrar con un código que te llegará por WhatsApp.")
         return
-    st.warning(
-        "**Modo demostración.** El código aparece en pantalla, así que cualquiera podría entrar. "
-        "Usa un número inventado."
-    )
+    if pasaporte.es_demo():
+        st.warning(
+            "**Modo demostración.** El código aparece en pantalla, así que cualquiera podría "
+            "entrar. Usa un número inventado."
+        )
     pasaporte_id = sesion()
     if pasaporte_id:
         orientaciones, procesos = st.tabs(["Mis orientaciones", "Mis procesos"])

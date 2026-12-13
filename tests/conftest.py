@@ -15,7 +15,8 @@ DATOS = Path(__file__).resolve().parent / "datos"
 def sin_secretos_reales(monkeypatch):
     """Las pruebas nunca usan la clave de Claude ni la base de datos reales."""
     monkeypatch.setattr(config, "_secretos_locales", dict)
-    for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL", "CROMA_API_KEY", "DEMO_MODE"):
+    for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL", "CROMA_API_KEY", "DEMO_MODE",
+                  "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM", "BOT_URL"):
         monkeypatch.delenv(clave, raising=False)
 
 

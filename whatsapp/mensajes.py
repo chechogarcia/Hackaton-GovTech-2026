@@ -1,0 +1,98 @@
+"""Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
+from core import rutas, ubicacion
+from core.flujo import MENSAJES_REMISION, Pregunta, Resultado
+
+PIE = "_Esto es orientación, no asesoría jurídica._"
+PEDIR_RELATO = (
+    "Cuéntame en un solo mensaje qué te pasó, con tus palabras, como se lo dirías a un amigo."
+)
+OTRA = "Escribe *NUEVO* para contar otro problema."
+NO_ENTENDI = "Responde *SÍ* o *NO*."
+SOLO_TEXTO = "Por ahora solo puedo leer mensajes de texto. Escríbeme, por favor."
+ERROR = "Tuvimos un problema técnico. Intenta de nuevo en unos minutos."
+ADIOS = "Está bien, no analizaremos ningún mensaje. Si cambias de idea, escríbenos de nuevo."
+BORRAR = (
+    "¿Quieres borrar tu pasaporte? Se eliminan tu número, tu historial y tus radicados, y no se "
+    "puede deshacer. " + NO_ENTENDI
+)
+
+
+def aviso() -> str:
+    partes = ["🚪 *¿A qué puerta toco?*", "Cuéntanos tu problema y te decimos a qué autoridad puedes acudir."]
+    if rutas.en_revision():
+        partes.append(
+            "⚠️ Versión en construcción: nuestros abogados todavía están revisando la información. "
+            "No la uses para un caso real."
+        )
+    partes += [
+        rutas.cargar("textos_legales")["aviso_uso"],
+        "Todavía no hemos analizado tu mensaje. Si estás de acuerdo, responde *SÍ* para empezar.",
+    ]
+    return "\n\n".join(partes)
+
+
+def emergencia() -> str:
+    contactos = rutas.cargar("remision")["emergencia"]
+    lineas = "\n".join(f"• *{c['telefono']}*: {c['nombre']}" for c in contactos)
+    return f"🚨 *Si tú o alguien más está en peligro, pide ayuda ahora:*\n\n{lineas}"
+
+
+def pregunta(p: Pregunta) -> str:
+    if not p.opciones:
+        return p.texto
+    opciones = "\n".join(f"*{i}.* {e}" for i, e in enumerate(p.opciones.values(), 1))
+    return f"{p.texto}\n\n{opciones}\n\nResponde con el número."
+
+
+def resultado(r: Resultado) -> str:
+    municipio = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
+    return _ruta(r, municipio) if r.tipo == "ruta" else _remision(r, municipio)
+
+
+def _ruta(r: Resultado, municipio: str) -> str:
+    fila, texto = r.fila, r.explicacion or {}
+    antes = texto.get("antes") or (
+        "No tienes que hacer ningún trámite previo."
+        if fila["requisito_previo"] == "ninguno"
+        else fila["requisito_previo"]
+    )
+    partes = [
+        f"Entendimos: {fila['descripcion_corta']}",
+        f"🚪 *Puedes acudir a:*\n{fila['autoridad']}",
+        f"*¿Por qué?*\n{texto['por_que']}" if "por_que" in texto else "",
+        f"*Norma:* {fila['norma']}",
+        f"*Antes de ir*\n{antes}",
+        "*Qué llevar*\n" + "\n".join(f"• {d}" for d in fila["llevar"]) if fila["llevar"] else "",
+        f"*Sin salir de casa*\n{fila['canal_alternativo']}"
+        if fila["canal_alternativo"] != "ninguno"
+        else "",
+        f"*Cómo llegar*\n{ubicacion.como_llegar(fila['autoridad'], municipio)}\n"
+        "Confirma la dirección y el horario antes de ir.",
+        f"✅ *Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
+        f"*Si eso no funciona*\n{fila['si_falla']}" if fila["si_falla"] else "",
+        PIE,
+    ]
+    return "\n\n".join(p for p in partes if p)
+
+
+def _remision(r: Resultado, municipio: str) -> str:
+    personas = [
+        f"*{p['nombre']}*\n{p['contacto']}\n{ubicacion.como_llegar(p['nombre'], municipio)}"
+        for p in rutas.cargar("remision")["personas"]
+    ]
+    return "\n\n".join(
+        [
+            "*Es mejor que hables con una persona*",
+            f"{MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:",
+            *personas,
+            PIE,
+        ]
+    )
+
+
+def oferta(tipo: str) -> str:
+    titulos = {
+        "estadisticas": "📊 *Estadísticas anónimas (opcional)*",
+        "pasaporte": "🪪 *Mi pasaporte (opcional)*",
+    }
+    return f"{titulos[tipo]}\n{rutas.cargar('textos_legales')[tipo]}\n\n{NO_ENTENDI}"

@@ -5,17 +5,11 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, flujo, pasaporte, registro, rutas, ubicacion
+from core import db, divipola, flujo, pasaporte, registro, rutas, twilio, ubicacion
 
 log = logging.getLogger(__name__)
 
 MAX_CARACTERES = 2000
-MENSAJES_REMISION = {
-    "sin_categoria": "Tu caso no encaja con claridad en los que sabemos orientar.",
-    "datos_insuficientes": "Nos falta información para decirte con seguridad a dónde ir.",
-    "varias_rutas": "Hay más de una autoridad posible para tu caso.",
-    "error_tecnico": "Tuvimos un problema técnico y no pudimos analizar tu caso.",
-}
 
 st.set_page_config(page_title="¿A qué puerta toco?", page_icon="🚪", layout="centered")
 
@@ -51,7 +45,7 @@ def ofrecer_pasaporte(r: flujo.Resultado) -> None:
         return
     if st.session_state.get("resultado_guardado"):
         st.caption("Guardamos esta orientación en tu pasaporte.")
-    elif db.disponible() and pasaporte.es_demo():
+    elif db.disponible() and (pasaporte.es_demo() or twilio.disponible()):
         st.page_link("paginas/mi_pasaporte.py", label="Guardar en Mi pasaporte", icon="🪪")
 
 
@@ -185,7 +179,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
 
 def mostrar_remision(r: flujo.Resultado) -> None:
     st.subheader("Es mejor que hables con una persona")
-    st.write(f"{MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:")
+    st.write(f"{flujo.MENSAJES_REMISION[r.motivo]} Preferimos no adivinar. Aquí te pueden ayudar:")
     municipio = pedir_municipio(r)
     for p in rutas.cargar("remision")["personas"]:
         with st.container(border=True):

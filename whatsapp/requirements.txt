@@ -1,0 +1,9 @@
+# Servicio de WhatsApp en Render. No instala Streamlit.
+anthropic>=2,<3
+psycopg[binary,pool]>=3.2,<4
+bcrypt>=4.2,<6
+requests>=2.32,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.9,<1
+twilio>=9,<10

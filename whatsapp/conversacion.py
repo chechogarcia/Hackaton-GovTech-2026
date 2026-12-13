@@ -1,0 +1,195 @@
+"""Conversación de WhatsApp: mismo flujo de core/, un mensaje a la vez.
+
+El estado dura 1 hora y guarda la clasificación, nunca el relato. Las preguntas opcionales
+(estadísticas y pasaporte) van después de la respuesta, para no demorarla.
+"""
+from dataclasses import asdict
+
+from psycopg.types.json import Json
+
+from core import db, flujo, pasaporte, registro, rutas
+from core.flujo import Pregunta, Resultado
+from core.interprete import Clasificacion, hay_alerta
+from core.texto import normalizar
+from whatsapp import mensajes
+
+MAX_CARACTERES = 2000
+SI = {"si", "acepto", "si acepto"}
+NO = {"no", "no acepto", "no gracias"}
+
+
+# --- Estado ------------------------------------------------------------------------------
+
+
+def leer(telefono: str) -> dict | None:
+    with db.conexion() as c:
+        return c.execute(
+            "select paso, datos from conversaciones where telefono = %s and expira > now()",
+            (telefono,),
+        ).fetchone()
+
+
+def guardar(telefono: str, paso: str, datos: dict | None = None) -> None:
+    with db.conexion() as c:
+        c.execute("delete from conversaciones where expira <= now()")
+        c.execute(
+            """insert into conversaciones (telefono, paso, datos, expira)
+               values (%s, %s, %s, now() + interval '1 hour')
+               on conflict (telefono) do update set paso = excluded.paso,
+                   datos = excluded.datos, expira = excluded.expira""",
+            (telefono, paso, Json(datos or {})),
+        )
+
+
+def olvidar(telefono: str) -> None:
+    with db.conexion() as c:
+        c.execute("delete from conversaciones where telefono = %s", (telefono,))
+
+
+def _a_datos(r: Resultado) -> dict:
+    d = asdict(r)
+    d["fila"] = r.fila["id"] if r.fila else None
+    d["explicacion"] = None
+    return d
+
+
+def _a_resultado(d: dict) -> Resultado:
+    return Resultado(
+        **{
+            **d,
+            "clasificacion": Clasificacion(**d["clasificacion"]) if d["clasificacion"] else None,
+            "pregunta": Pregunta(**d["pregunta"]) if d["pregunta"] else None,
+            "fila": next((f for f in rutas.rutas() if f["id"] == d["fila"]), None),
+        }
+    )
+
+
+# --- Conversación ------------------------------------------------------------------------
+
+
+def _repetir(texto: str, respuesta: str) -> list[str]:
+    """La persona no respondió lo esperado: si contó un peligro, los contactos van primero."""
+    return [*([mensajes.emergencia()] if hay_alerta(texto) else []), respuesta]
+
+
+def atender(telefono: str, texto: str) -> list[str]:
+    """Procesa un mensaje y devuelve las respuestas, en orden."""
+    texto = texto.strip()
+    orden = " ".join("".join(c if c.isalnum() else " " for c in normalizar(texto)).split())
+    estado = leer(telefono)
+
+    if estado is None:
+        guardar(telefono, "aviso")
+        # Las frases de alerta se buscan por código: se puede ayudar antes del consentimiento.
+        return _repetir(texto, mensajes.aviso())
+    paso, datos = estado["paso"], estado["datos"]
+
+    if paso == "aviso":
+        if orden in SI:
+            guardar(telefono, "relato")
+            return [mensajes.PEDIR_RELATO]
+        if orden in NO:
+            olvidar(telefono)
+            return [mensajes.ADIOS]
+        return _repetir(
+            texto, "Para empezar necesito que aceptes el aviso. " + mensajes.NO_ENTENDI
+        )
+
+    if orden in ("nuevo", "empezar", "volver a empezar"):
+        guardar(telefono, "relato")
+        return [mensajes.PEDIR_RELATO]
+    if orden == "borrar mi pasaporte" and pasaporte.buscar(telefono):
+        guardar(telefono, "borrar")
+        return [mensajes.BORRAR]
+    return _PASOS[paso](telefono, texto, orden, datos)
+
+
+def _relato(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    if len(texto.split()) < 3:
+        return ["Cuéntame un poco más para poder orientarte."]
+    return _mostrar(telefono, flujo.iniciar(texto[:MAX_CARACTERES]), primera=True)
+
+
+def _pregunta(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    anterior = _a_resultado(datos)
+    opciones = anterior.pregunta.opciones
+    valor = texto[:60]
+    if opciones:
+        valores = list(opciones)
+        etiquetas = {normalizar(e): v for v, e in opciones.items()}
+        if orden.isdecimal() and 1 <= int(orden) <= len(valores):
+            valor = valores[int(orden) - 1]
+        elif orden in etiquetas:
+            valor = etiquetas[orden]
+        else:
+            return _repetir(texto, f"Responde con un número del 1 al {len(valores)}.")
+    return _mostrar(telefono, flujo.responder(anterior, valor))
+
+
+def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:
+    alerta = [mensajes.emergencia()] if r.riesgo and primera else []
+    if r.tipo == "pregunta":
+        guardar(telefono, "pregunta", _a_datos(r))
+        return [*alerta, mensajes.pregunta(r.pregunta)]
+    respuestas = [*alerta, mensajes.resultado(r)]
+    if registro.a_fila(r, "whatsapp") is None:  # error técnico: no hay nada que guardar
+        guardar(telefono, "relato")
+        return [*respuestas, mensajes.OTRA]
+    guardar(telefono, "estadisticas", _a_datos(r))
+    return [*respuestas, mensajes.oferta("estadisticas")]
+
+
+def _estadisticas(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    if orden not in SI | NO:
+        return _repetir(texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}")
+    r = _a_resultado(datos)
+    if orden in SI:
+        registro.guardar(r, "whatsapp")
+    existente = pasaporte.buscar(telefono)
+    if existente:
+        pasaporte.agregar_orientacion(existente, r)
+        guardar(telefono, "fin")
+        return [f"Guardamos esta orientación en tu pasaporte. {mensajes.OTRA}"]
+    guardar(telefono, "pasaporte", datos)
+    return [mensajes.oferta("pasaporte")]
+
+
+def _pasaporte(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    if orden not in SI | NO:
+        return _repetir(texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}")
+    guardar(telefono, "fin")
+    if orden in NO:
+        return [f"Listo, no guardamos nada más. {mensajes.OTRA}"]
+    pasaporte.agregar_orientacion(pasaporte.crear(telefono), _a_resultado(datos))
+    return [
+        "Creamos tu pasaporte y guardamos esta orientación. Entra a *Mi pasaporte* en nuestra "
+        "página con este mismo número.\n\nPara eliminarlo, escribe *BORRAR MI PASAPORTE*. "
+        + mensajes.OTRA
+    ]
+
+
+def _borrar(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    if orden not in SI | NO:
+        return [mensajes.NO_ENTENDI]
+    if orden in NO:
+        guardar(telefono, "fin")
+        return [f"No borramos nada. {mensajes.OTRA}"]
+    existente = pasaporte.buscar(telefono)
+    if existente:
+        pasaporte.borrar(existente)
+    olvidar(telefono)
+    return ["Borramos tu pasaporte y todos sus datos."]
+
+
+def _fin(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    return _repetir(texto, mensajes.OTRA)
+
+
+_PASOS = {
+    "relato": _relato,
+    "pregunta": _pregunta,
+    "estadisticas": _estadisticas,
+    "pasaporte": _pasaporte,
+    "borrar": _borrar,
+    "fin": _fin,
+}
