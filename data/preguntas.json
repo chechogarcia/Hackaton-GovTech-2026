@@ -6,28 +6,34 @@
     "pregunta": "¿En qué municipio pasó?"
   },
   "cuota_fijada": {
-    "pregunta": "¿Ya hay un acta, un acuerdo firmado o una decisión de un juez que diga cuánto es la cuota?",
+    "descripcion": "¿Ya hay un acta, un acuerdo firmado o una decisión de un juez que diga cuánto es la cuota?",
+    "pregunta": "¿Ya firmaron un papel o una autoridad dijo cuánto debe pagar?",
+    "ayuda": "Puede ser un acta del ICBF, de una comisaría, de un centro de conciliación o una decisión de un juez.",
     "opciones": {
       "si": "Sí",
       "no": "No"
     }
   },
   "hasta_40_salarios": {
-    "pregunta": "¿Lo que te deben es igual o menor a 40 salarios mínimos?",
-    "opciones": {
-      "si": "Sí",
-      "no": "No"
-    }
+    "descripcion": "¿Lo que te deben es igual o menor a 40 salarios mínimos?",
+    "pregunta": "¿Cuánto dinero es?",
+    "ayuda": "Escríbelo como quieras. Por ejemplo: 3 millones, 800 mil o 2.500.000.",
+    "tipo": "monto",
+    "repetir": "No entendí el valor. ¿Cuánto dinero es? Escríbelo en números. Por ejemplo: 3000000."
   },
   "ultimas_48_horas": {
-    "pregunta": "¿La ocupación empezó en las últimas 48 horas?",
+    "descripcion": "¿La ocupación empezó en las últimas 48 horas?",
+    "pregunta": "¿Entraron hace 2 días o menos?",
+    "ayuda": "Cuenta desde que entraron al lugar.",
     "opciones": {
       "si": "Sí",
       "no": "No"
     }
   },
   "riesgo_actual": {
-    "pregunta": "¿Está pasando ahora o hay amenazas o peligro inmediato?",
+    "descripcion": "¿Está pasando ahora o hay amenazas o peligro inmediato?",
+    "pregunta": "¿Estás en peligro ahora?",
+    "ayuda": "Por ejemplo: te están amenazando o golpeando, o te están sacando de tu casa.",
     "opciones": {
       "si": "Sí",
       "no": "No"

@@ -5,24 +5,28 @@ El relato solo existe durante `iniciar`: no se guarda en el estado ni en logs.
 import logging
 from dataclasses import dataclass, field
 
-from core import interprete, redactor, rutas, validador, verificador
+from core import interprete, monto, redactor, rutas, validador, verificador
 from core.interprete import Clasificacion
 from core.llm import ErrorLLM
+from core.texto import normalizar
 
 log = logging.getLogger(__name__)
 
 MAX_PREGUNTAS = 2
+PERSONA = "persona"  # respuesta «Hablar con alguien», disponible en todas las preguntas
+NO_SABE = {"no se", "no lo se", "ni idea", rutas.DESCONOCIDO, ""}
 MENSAJES_REMISION = {
     "sin_categoria": "Tu caso no encaja con claridad en los que sabemos orientar.",
     "datos_insuficientes": "Nos falta información para decirte con seguridad a dónde ir.",
     "varias_rutas": "Hay más de una autoridad posible para tu caso.",
     "riesgo": "Por lo que cuentas puede haber peligro. No busques a la otra persona por tu cuenta.",
+    PERSONA: "Está bien.",
     "error_tecnico": "Tuvimos un problema técnico y no pudimos analizar tu caso.",
 }
 
 
 def mensaje_remision(motivo: str) -> str:
-    adivinar = "" if motivo == "riesgo" else " Preferimos no adivinar."
+    adivinar = "" if motivo in ("riesgo", PERSONA) else " Preferimos no adivinar."
     return f"{MENSAJES_REMISION[motivo]}{adivinar} Aquí te pueden ayudar:"
 
 
@@ -31,6 +35,7 @@ class Pregunta:
     clave: str
     texto: str
     opciones: dict[str, str]  # valor -> etiqueta; vacío si la respuesta es libre
+    ayuda: str = ""
 
 
 @dataclass
@@ -61,8 +66,19 @@ def iniciar(relato: str) -> Resultado:
 def responder(anterior: Resultado, valor: str) -> Resultado:
     """Continúa el flujo con la respuesta a la pregunta de `anterior`."""
     c, clave = anterior.clasificacion, anterior.pregunta.clave
+    respuesta = normalizar(valor).strip(" .!")
+    if respuesta in (PERSONA, "hablar con alguien"):
+        return Resultado("remision", c.riesgo, c, anterior.preguntadas, motivo=PERSONA)
+    config = rutas.cargar("preguntas").get(clave, {})
     if clave == "subcategoria":
         c.subcategoria = valor
+    elif config.get("tipo") == "monto" and respuesta not in NO_SABE:
+        if monto.leer(valor) is None and clave not in anterior.preguntadas:
+            otra = Pregunta(clave, config["repetir"], {})  # no se entendió: una oportunidad más
+            return Resultado("pregunta", c.riesgo, c, [*anterior.preguntadas, clave], pregunta=otra)
+        c.datos = monto.completar({**c.datos, "monto": valor.strip()})
+    elif not anterior.pregunta.opciones and respuesta in NO_SABE:
+        c.datos[clave] = rutas.DESCONOCIDO
     else:
         c.datos[clave] = valor.strip() or rutas.DESCONOCIDO
     return _avanzar(c, [*anterior.preguntadas, clave])
@@ -73,7 +89,7 @@ def _avanzar(c: Clasificacion, preguntadas: list[str]) -> Resultado:
         return Resultado("remision", c.riesgo, c, preguntadas, motivo=motivo)
 
     def mostrar(fila: dict) -> Resultado:
-        fila = rutas.tras_intento(fila, c.datos)
+        fila = en_pesos(rutas.tras_intento(fila, c.datos))
         explicacion, rechazo = _explicar(fila)
         return Resultado(
             "ruta", c.riesgo, c, preguntadas,
@@ -113,9 +129,9 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
         opciones: dict[str, str] = {}
         for f in rutas.rutas():
             if f["categoria"] == categoria:
-                opciones.setdefault(f["subcategoria"], f["descripcion_corta"])
+                opciones.setdefault(f["subcategoria"], monto.en_pesos(f["descripcion_corta"]))
         opciones[rutas.NINGUNA] = "Ninguna de estas"
-    elif clave == "municipio":
+    elif clave == "municipio" or config.get("tipo") == "monto":
         opciones = {}
     else:
         etiquetas = config.get("opciones", {})
@@ -125,7 +141,15 @@ def _pregunta(clave: str, categoria: str) -> Pregunta:
         for v in valores:
             opciones.setdefault(v, v.replace("_", " ").capitalize())
         opciones[rutas.DESCONOCIDO] = "No sé"
-    return Pregunta(clave, texto, opciones)
+    if opciones:
+        opciones[PERSONA] = "Hablar con alguien"
+    return Pregunta(clave, texto, opciones, config.get("ayuda", ""))
+
+
+def en_pesos(fila: dict) -> dict:
+    """La persona no ve salarios mínimos: los topes de la ficha se muestran en pesos."""
+    campos = ("descripcion_corta", "requisito_previo", "si_falla", "canal_alternativo", "alcance")
+    return {**fila, **{k: monto.en_pesos(fila[k]) for k in campos if fila.get(k)}}
 
 
 def _explicar(fila: dict) -> tuple[dict[str, str] | None, str | None]:

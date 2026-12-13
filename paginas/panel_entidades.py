@@ -21,6 +21,7 @@ MOTIVOS = {
     "datos_insuficientes": "Faltaron datos",
     "varias_rutas": "Varias autoridades posibles",
     "riesgo": "Señales de peligro",
+    "persona": "Pidió hablar con una persona",
 }
 
 

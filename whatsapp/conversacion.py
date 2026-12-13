@@ -124,7 +124,8 @@ def _pregunta(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
             valor = etiquetas[orden]
         else:
             return _repetir(texto, f"Responde con un número del 1 al {len(valores)}.")
-    return _mostrar(telefono, flujo.responder(anterior, valor))
+    alerta = [mensajes.emergencia()] if not opciones and hay_alerta(texto) else []
+    return [*alerta, *_mostrar(telefono, flujo.responder(anterior, valor))]
 
 
 def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:

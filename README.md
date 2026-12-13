@@ -65,6 +65,8 @@ flowchart TD
 
 Ningún componente de IA busca en internet. Si una explicación se rechaza, la persona ve la información de la tabla, sin el texto de la IA.
 
+**El dinero se calcula con código:** la persona dice cuánto es («3 millones») y [`core/monto.py`](core/monto.py) lo compara con los topes de la tabla, usando el salario mínimo de [`data/valores.json`](data/valores.json). La persona nunca tiene que pensar en salarios mínimos.
+
 **Doble control de riesgo:** el intérprete y una lista de expresiones de alerta trabajan por separado, y basta con que uno detecte peligro. En esos casos la app descarta las rutas que empiezan por un acuerdo con la otra persona. Además, cuando propone hablar con la otra persona, advierte que no lo haga si no es seguro.
 
 ## Resultados de la evaluación
@@ -73,14 +75,16 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 | Medida | Resultado |
 | --- | --- |
-| Categoría correcta | 62 de 63 |
-| Ruta correcta | 62 de 63 |
+| Categoría correcta | 63 de 63 |
+| Ruta correcta | Entre 62 y 63 de 63 |
 | Riesgos detectados | 14 de 14 |
 | Tiempo promedio por caso | 5 segundos |
 
-**Cómo leer estas cifras:** el equipo escribió estos casos mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
+**Relatos que la app no conocía:** los abogados escribieron aparte 30 relatos ([`data/casos_abogados.csv`](data/casos_abogados.csv)). La primera vez que la app los vio, acertó la ruta en 28 de 30 según el script. Después corregimos una falsa alarma de peligro («no me ha amenazado») y hoy acierta 29 de 30. El que falta no llega a una respuesta equivocada: la app hace una pregunta antes de remitir a una persona.
 
-El caso que falla es *"desde que el de al lado empezó a construir se me está rajando la pared de la sala"*: lo clasifica como convivencia y no como daños.
+**Cómo leer estas cifras:** el equipo escribió los 63 casos de la primera tabla mientras desarrollaba la app y usó algunos para ajustarla. Sirven para comprobar que los cambios no dañan lo que ya funcionaba, pero **no miden el acierto con relatos nuevos**. Cuando la app pregunta algo, el caso cuenta como acierto si alguna de las respuestas posibles lleva a la ruta esperada.
+
+El modelo no siempre responde igual. El caso que falló en una de las dos corridas es una amenaza que menciona a la hija de la persona: la app mostró los contactos de emergencia, pero luego dio la ruta de protección de menores en vez de remitir a una persona.
 
 ## Privacidad
 

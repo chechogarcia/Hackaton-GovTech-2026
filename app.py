@@ -5,7 +5,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, flujo, kapso, pasaporte, registro, rutas, ubicacion
+from core import db, divipola, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion
 
 log = logging.getLogger(__name__)
 
@@ -97,14 +97,19 @@ def mostrar_formulario() -> None:
 
 
 def mostrar_emergencia() -> None:
-    contactos = rutas.cargar("remision")["emergencia"]
-    lineas = "\n".join(f"- **{c['telefono']}**: {c['nombre']}" for c in contactos)
-    st.error(f"**Si tú o alguien más está en peligro, pide ayuda ahora:**\n\n{lineas}")
+    remision = rutas.cargar("remision")
+    lineas = "\n".join(f"- **{c['telefono']}**: {c['nombre']}" for c in remision["emergencia"])
+    st.error(
+        f"**Si tú o alguien más está en peligro, pide ayuda ahora:**\n\n{lineas}\n\n"
+        f"{remision['emergencia_consejo']}"
+    )
 
 
 def mostrar_pregunta(r: flujo.Resultado) -> None:
     p = r.pregunta
     st.subheader(p.texto)
+    if p.ayuda:
+        st.caption(p.ayuda)
     if p.opciones:
         for valor, etiqueta in p.opciones.items():
             st.button(
@@ -120,6 +125,8 @@ def mostrar_pregunta(r: flujo.Resultado) -> None:
         if st.form_submit_button("Continuar", type="primary", width="stretch"):
             responder(valor)
             st.rerun()
+    for etiqueta, valor in (("No sé", rutas.DESCONOCIDO), ("Hablar con alguien", flujo.PERSONA)):
+        st.button(etiqueta, key=valor, on_click=responder, args=(valor,), width="stretch")
 
 
 def pedir_municipio(r: flujo.Resultado) -> str:
@@ -155,12 +162,29 @@ def mostrar_sede(sede: dict) -> None:
         pagina.link_button("📋 Página oficial", sede["fuente"], width="stretch")
 
 
+def mostrar_abogado(r: flujo.Resultado) -> None:
+    datos = r.clasificacion.datos
+    st.markdown("**¿Necesitas abogado?**")
+    if r.fila.get("abogado_por_monto") and monto.en_salarios(datos) is None:
+        valor = st.text_input(
+            "¿Cuánto dinero es? Dinos el valor y te decimos si necesitas abogado.",
+            placeholder="Por ejemplo: 3 millones, 800 mil o 2.500.000",
+            max_chars=60,
+        )
+        datos = {**datos, "monto": valor}
+        if valor and monto.leer(valor) is None:
+            st.caption("No entendí el valor. Escríbelo en números. Por ejemplo: 3000000.")
+    st.write(monto.abogado(r.fila, datos))
+
+
 def mostrar_ruta(r: flujo.Resultado) -> None:
     fila, texto = r.fila, r.explicacion or {}
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
     acuerdo, competente = rutas.primero_acuerdo(fila), rutas.competente(fila)
     if fila.get("apoyo"):
         st.error(f"**Activa también: {fila['apoyo']['autoridad']}.** {fila['apoyo']['requisito_previo']}")
+    if fila.get("seguridad"):
+        st.error(f"**Primero tu seguridad.** {fila['seguridad']}")
     if competente and not r.riesgo:
         mostrar_competente(competente)
     with st.container(border=True):
@@ -202,7 +226,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if lugar:
         st.markdown(f"**Cómo llegar:** {lugar}")
         municipio = pedir_municipio(r)
-        for sede in ubicacion.sedes(fila, municipio):
+        for sede in ubicacion.sedes(fila, municipio, r.clasificacion.datos):
             mostrar_sede(sede)
         st.link_button(
             "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
@@ -216,8 +240,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.markdown("**Si eso no funciona**")
         st.write(fila["si_falla"])
     if fila.get("abogado"):
-        st.markdown("**¿Necesitas abogado?**")
-        st.write(fila["abogado"])
+        mostrar_abogado(r)
     if fila.get("metodos") and not r.riesgo:
         with st.expander("Formas de resolverlo sin ir a juicio"):
             for metodo in fila["metodos"]:

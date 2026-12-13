@@ -1,9 +1,8 @@
 """Enlaces "Cómo llegar" de Google Maps, sin API key ni GPS. Sirven en web y en WhatsApp."""
 from urllib.parse import quote
 
-from core import rutas
+from core import divipola, monto, rutas
 from core.rutas import DESCONOCIDO
-from core.texto import normalizar
 
 
 def como_llegar(lugar: str, municipio: str = "", direccion: str = "") -> str:
@@ -27,10 +26,14 @@ def directorio(lugar: str) -> dict | None:
     return rutas.cargar("directorios").get(lugar)
 
 
-def sedes(fila: dict, municipio: str) -> list[dict]:
-    """Sedes con dirección confirmada para esta ruta en el municipio de la persona."""
+def sedes(fila: dict, municipio: str, datos: dict[str, str] | None = None) -> list[dict]:
+    """Sedes con dirección confirmada para esta ruta, en el municipio y por el monto del caso."""
     todas = rutas.cargar("sedes")
-    buscado = normalizar(municipio).split(",")[0].replace("d.c.", "").replace(" dc", "").strip()
+    codigo, salarios = divipola.codigo_municipio(municipio), monto.en_salarios(datos or {})
     return [
-        todas[s] for s in fila.get("sedes", []) if normalizar(todas[s]["municipio"]) == buscado
+        {**s, "limites": monto.en_pesos(s["limites"])}
+        for s in (todas[i] for i in fila.get("sedes", []))
+        if codigo
+        and codigo == divipola.codigo_municipio(s["municipio"])
+        and (salarios or 0) <= s.get("tope_salarios", float("inf"))
     ]

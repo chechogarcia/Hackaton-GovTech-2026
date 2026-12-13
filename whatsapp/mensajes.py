@@ -1,5 +1,5 @@
 """Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
-from core import rutas, ubicacion
+from core import monto, rutas, ubicacion
 from core.flujo import Pregunta, Resultado, mensaje_remision
 
 PIE = "_Esto es orientación, no asesoría jurídica._"
@@ -37,16 +37,20 @@ def aviso() -> str:
 
 
 def emergencia() -> str:
-    contactos = rutas.cargar("remision")["emergencia"]
-    lineas = "\n".join(f"• *{c['telefono']}*: {c['nombre']}" for c in contactos)
-    return f"🚨 *Si tú o alguien más está en peligro, pide ayuda ahora:*\n\n{lineas}"
+    remision = rutas.cargar("remision")
+    lineas = "\n".join(f"• *{c['telefono']}*: {c['nombre']}" for c in remision["emergencia"])
+    return (
+        f"🚨 *Si tú o alguien más está en peligro, pide ayuda ahora:*\n\n{lineas}\n\n"
+        + remision["emergencia_consejo"]
+    )
 
 
 def pregunta(p: Pregunta) -> str:
+    texto = f"{p.texto}\n{p.ayuda}" if p.ayuda else p.texto
     if not p.opciones:
-        return p.texto
+        return f"{texto}\n\nTambién puedes responder *NO SÉ* o *HABLAR CON ALGUIEN*."
     opciones = "\n".join(f"*{i}.* {e}" for i, e in enumerate(p.opciones.values(), 1))
-    return f"{p.texto}\n\n{opciones}\n\nResponde con el número."
+    return f"{texto}\n\n{opciones}\n\nResponde con el número."
 
 
 def resultado(r: Resultado) -> str:
@@ -55,7 +59,8 @@ def resultado(r: Resultado) -> str:
 
 
 def _ruta(r: Resultado, municipio: str) -> str:
-    fila, texto = r.fila, r.explicacion or {}
+    fila, texto, datos = r.fila, r.explicacion or {}, r.clasificacion.datos
+    abogado = monto.abogado(fila, datos)
     antes = texto.get("antes") or (
         "No tienes que hacer ningún trámite previo."
         if fila["requisito_previo"] == "ninguno"
@@ -67,7 +72,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         f"📍 *{s['nombre']}*\n{s['direccion']}\n🕒 {s['horario']}\n📞 {s['telefono']}\n"
         + ubicacion.como_llegar(s["nombre"], s["municipio"], s["direccion"])
         + f"\nPágina oficial: {s['fuente']}"
-        for s in ubicacion.sedes(fila, municipio)
+        for s in ubicacion.sedes(fila, municipio, datos)
     )
     competente, apoyo = rutas.competente(fila), fila.get("apoyo")
     puerta = "Si no funciona, acude a" if acuerdo else "Empieza por" if competente else "Puedes acudir a"
@@ -75,6 +80,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
     partes = [
         f"Entendimos: {fila['descripcion_corta']}",
         f"🚨 *Activa también: {apoyo['autoridad']}*\n{apoyo['requisito_previo']}" if apoyo else "",
+        f"🛡️ *Primero tu seguridad*\n{fila['seguridad']}" if fila.get("seguridad") else "",
         resuelve if not r.riesgo else "",
         f"🤝 *Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
         f"🚪 *{puerta}:*\n{fila['acudir_a'] if acuerdo else fila['autoridad']}",
@@ -98,7 +104,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         else "",
         f"✅ *Tu siguiente paso:* {texto['siguiente_paso']}" if "siguiente_paso" in texto else "",
         f"*Si eso no funciona*\n{fila['si_falla']}" if fila["si_falla"] else "",
-        f"*¿Necesitas abogado?*\n{fila['abogado']}" if fila.get("abogado") else "",
+        f"*¿Necesitas abogado?*\n{abogado}" if abogado else "",
         PIE,
     ]
     return "\n\n".join(p for p in partes if p)

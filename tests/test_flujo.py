@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from core import config, flujo, interprete, llm, rutas, ubicacion, validador
+from core import config, flujo, interprete, llm, monto, rutas, ubicacion, validador
 from core.config import RAIZ
 from core.interprete import Clasificacion
 from whatsapp import mensajes
@@ -201,7 +201,7 @@ def test_tabla_real_bien_formada(monkeypatch):
     assert len({f["id"] for f in filas}) == len(filas)
     columnas = {*fila("x", "y", "z"), "aprobada", "acudir_a", "estrategia", "prioridad",
                 "autoridad_competente", "alcance", "fundamento",
-                "metodos", "activa_con", "abogado", "sedes"}
+                "metodos", "activa_con", "abogado", "sedes", "abogado_por_monto", "seguridad"}
     preguntas = rutas.cargar("preguntas")
     for f in filas:
         assert set(f) == columnas, f["id"]
@@ -283,6 +283,8 @@ def test_sedes_solo_en_su_municipio():
     assert all(s["direccion"] and s["fuente"] for s in ubicacion.sedes(fila, "Bogotá D.C."))
     assert ubicacion.sedes(fila, "bogota") and not ubicacion.sedes(fila, "Medellín")
     assert not ubicacion.sedes(fila, rutas.DESCONOCIDO)
+    cerca = {s["direccion"] for s in ubicacion.sedes(fila, "Bosa", {"monto": "3 millones"})}
+    assert {s["direccion"] for s in ubicacion.sedes(fila, "Bosa", {"monto": "100 millones"})} < cerca
 
 
 def test_aviso_de_seguridad_solo_si_hay_encuentro():
@@ -296,5 +298,85 @@ def test_whatsapp_muestra_sedes_abogado_y_seguridad():
     fila = next(f for f in reales if f["id"] == "civ_deu_005")
     c = Clasificacion("deuda", fila["subcategoria"], "alta", False, {"municipio": "Bogotá"})
     texto = mensajes.resultado(flujo.Resultado("ruta", False, c, fila=fila))
-    assert "¿Es seguro para ti" in texto and "¿Necesitas abogado?" in texto
+    assert "¿Puedes hablar con esa persona sin peligro?" in texto and "¿Necesitas abogado?" in texto
     assert "Calle 20 No. 7-17" in texto and "travelmode=transit" in texto
+
+
+# --- Monto: la persona dice cuánto dinero es y el código hace la cuenta ---
+@pytest.mark.parametrize("texto,pesos", [
+    ("3 millones", 3_000_000), ("800 mil", 800_000), ("2.500.000", 2_500_000),
+    ("un millón y medio", 1_500_000), ("$1,5 millones", 1_500_000), ("2 palos", 2_000_000),
+    ("le presté 3 millones en 2024", 3_000_000), ("300000", 300_000), ("medio millón", 500_000),
+    ("treinta y cinco millones", 35_000_000), ("ciento veinte millones", 120_000_000),
+    ("dos millones quinientos mil", 2_500_000), ("1'200.000", 1_200_000),
+    ("no sé", None), ("bastante", None), ("3", None), ("desconocido", None), ("", None),
+])
+def test_leer_monto(texto, pesos):
+    assert monto.leer(texto) == pesos
+
+
+@pytest.fixture
+def prestamo(simular, monkeypatch):
+    reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
+    original = rutas.cargar
+
+    def cargar(nombre):
+        if nombre == "preguntas":
+            return json.loads((RAIZ / "data" / "preguntas.json").read_text(encoding="utf-8"))
+        return reales if nombre == "rutas" else original(nombre)
+
+    monkeypatch.setattr(rutas, "cargar", cargar)
+
+    def _prestamo(**extra):
+        simular("deuda", "proceso_monitorio_deuda_verbal", **extra)
+        return flujo.iniciar("le presté plata a un amigo y no me paga")
+
+    return _prestamo
+
+
+def test_pregunta_cuanto_dinero_es(prestamo):
+    r = prestamo()
+    assert r.pregunta.texto == "¿Cuánto dinero es?" and "salario" not in r.pregunta.ayuda
+    assert flujo.responder(r, "3 millones").fila["id"] == "civ_deu_005"
+    assert flujo.responder(prestamo(), "90 millones").fila["id"] == "civ_deu_017"
+    assert flujo.responder(prestamo(), "No sé").motivo == "datos_insuficientes"
+
+
+def test_si_no_entiende_el_monto_pregunta_otra_vez(prestamo):
+    r = flujo.responder(prestamo(), "bastante")
+    assert r.tipo == "pregunta" and "No entendí" in r.pregunta.texto
+    assert flujo.responder(r, "3000000").fila["id"] == "civ_deu_005"
+    r = flujo.responder(flujo.responder(prestamo(), "bastante"), "mucho")
+    assert (r.tipo, r.motivo) == ("remision", "datos_insuficientes")
+
+
+def test_con_el_monto_en_el_relato_no_pregunta(prestamo):
+    r = prestamo(monto="3000000")
+    assert r.fila["id"] == "civ_deu_005"
+    texto = mensajes.resultado(r)
+    assert "puedes hacerlo tú, sin abogado" in texto and "salario" not in texto.lower()
+    texto = mensajes.resultado(prestamo(monto="90000000"))
+    assert "amparo de pobreza" in texto and "salario" not in texto.lower()
+
+
+def test_hablar_con_alguien_remite(simular):
+    simular("cuota", "incumplimiento")
+    r = flujo.iniciar("no me pagan la cuota")
+    assert list(r.pregunta.opciones.values())[-2:] == ["No sé", "Hablar con alguien"]
+    assert flujo.responder(r, flujo.PERSONA).motivo == "persona"
+
+
+@pytest.mark.parametrize("relato,esperado", [
+    ("Hablamos normal, no me ha amenazado ni nada", False), ("Sin amenazas, solo no paga", False),
+    ("No, me ha amenazado varias veces", True), ("No me ha pegado pero me amenazó", True),
+    ("Nunca me ha amenazado, pero ayer me empujó", True), ("No me deja salir", True),
+])
+def test_alerta_entiende_la_negacion(relato, esperado):
+    assert interprete.hay_alerta(relato) is esperado
+
+
+def test_del_monto_solo_se_conserva_el_numero(prestamo):
+    r = flujo.responder(prestamo(), "SECRETO le di 3 millones")
+    assert r.clasificacion.datos["monto"] == "3000000" and "SECRETO" not in repr(r.clasificacion)
+    r = flujo.responder(flujo.responder(prestamo(), "bastante"), "SECRETO")
+    assert r.clasificacion.datos["monto"] == "desconocido"

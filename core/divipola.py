@@ -2,7 +2,14 @@
 from core.rutas import cargar
 from core.texto import normalizar
 
+# Localidades de Bogotá cuyo nombre no se confunde con el de otro municipio.
+_LOCALIDADES = (
+    "antonio narino", "barrios unidos", "bosa", "chapinero", "engativa", "fontibon", "kennedy",
+    "los martires", "puente aranda", "rafael uribe uribe", "suba", "teusaquillo", "tunjuelito",
+    "usaquen", "usme",
+)
 _ALIAS = {
+    **{f"{nombre}{fin}": "11001" for nombre in _LOCALIDADES for fin in ("", " bogota", " bogota dc")},
     "bogota": "11001",
     "cartagena de indias": "13001",
     "san jose de cucuta": "54001",

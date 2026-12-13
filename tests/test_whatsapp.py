@@ -58,7 +58,7 @@ def test_recorrido_completo(bot_listo):
     r = decir("SECRETO el papá no paga la cuota")
     assert "*1.*" in r and "Responde con el número" in r
     assert "SECRETO" not in repr(conversacion.leer(TEL))
-    assert "del 1 al 3" in decir("9")
+    assert "del 1 al 4" in decir("9")
     r = decir("2" if list(conversacion.leer(TEL)["datos"]["pregunta"]["opciones"])[1] == "si" else "1")
     assert "PRUEBA Autoridad C" in r and "Motivo." in r and "Cali" in r
     assert "SECRETO" not in repr(conversacion.leer(TEL))

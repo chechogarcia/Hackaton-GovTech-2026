@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from core import llm, rutas
+from core import llm, monto, rutas
 from core.texto import normalizar
 
 NO_SE = "no_se"
@@ -33,6 +33,9 @@ Reglas:
   {contexto}.
   Decide por lo que cuenta el relato. Un cobro, un incumplimiento o una discusión sin
   violencia ni peligro no son riesgo.
+- monto: el total de dinero que la persona quiere cobrar o le están cobrando, en pesos y con
+  cifras (por ejemplo, "3000000"). Usa "desconocido" si no lo dice o si solo da una parte, como el
+  valor de un mes sin decir cuántos. No hagas cuentas ni supongas.
 - municipio: el que mencione la persona; si no lo dice, "desconocido".
 - datos: usa "desconocido" si el relato no lo dice ni se deduce con claridad. No supongas. Los
   datos que solo admiten "si" o "no" van en "si" únicamente cuando el relato lo cuenta."""
@@ -76,17 +79,23 @@ def _objeto(propiedades: dict) -> dict:
     }
 
 
+def _descripcion(pregunta: dict, clave: str) -> str:
+    """Definición precisa para el LLM; la persona ve `pregunta`, que es más sencilla."""
+    return pregunta.get("descripcion") or pregunta.get("pregunta", clave)
+
+
 def _esquema() -> dict:
     preguntas = rutas.cargar("preguntas")
     condiciones = {
         clave: {
             **_enum([*valores, rutas.DESCONOCIDO]),
-            "description": preguntas.get(clave, {}).get("pregunta", clave),
+            "description": _descripcion(preguntas.get(clave, {}), clave),
         }
         for clave, valores in rutas.valores_de_condiciones().items()
+        if preguntas.get(clave, {}).get("tipo") != "monto"  # esas las calcula core/monto.py
     }
     for clave in rutas.senales():
-        pregunta = preguntas.get(clave, {}).get("pregunta", clave)
+        pregunta = _descripcion(preguntas.get(clave, {}), clave)
         condiciones[clave] = {**_enum(["si", "no"]), "description": pregunta}
     return _objeto(
         {
@@ -95,6 +104,7 @@ def _esquema() -> dict:
             "confianza": _enum(["alta", "media", "baja"]),
             "riesgo": {"type": "boolean"},
             "municipio": {"type": "string"},
+            "monto": {"type": "string"},
             "datos": _objeto(condiciones),
         }
     )
@@ -120,13 +130,46 @@ def interpretar(relato: str) -> Clasificacion:
         subcategoria=subcategoria,
         confianza=r["confianza"],
         riesgo=r["riesgo"],
-        datos={**r["datos"], "municipio": municipio},
+        datos=monto.completar(
+            {**r["datos"], "municipio": municipio, "monto": r.get("monto", rutas.DESCONOCIDO)}
+        ),
     )
 
 
 def hay_alerta(relato: str) -> bool:
     """Segundo control de riesgo, sin LLM: busca las frases de data/alertas.json."""
-    return bool(_alertas().search(_solo_palabras(relato)))
+    texto = _solo_palabras(relato)
+    cortes = _cortes(relato)
+    inicio = 0
+    while m := _alertas().search(texto, inicio):
+        if not _negada(texto[: m.start()].split(), cortes):
+            return True
+        inicio = m.start() + 1
+    return False
+
+
+_NEGACION = re.compile(
+    r"(?:\b(?:no|ni|nunca|jamas|tampoco) (?:(?:me|nos|le|les|se) )?(?:ha|han|habia|habian|hay|hubo)"
+    r"|\bsin)$"
+)
+
+
+def _cortes(relato: str) -> set[int]:
+    """Posiciones de las palabras que van justo después de un signo de puntuación."""
+    cortes, palabras = set(), 0
+    for parte in re.findall(r"\w+|[^\w\s]", normalizar(relato)):
+        if parte[0].isalnum():
+            palabras += len(_solo_palabras(parte).split())
+        else:
+            cortes.add(palabras)
+    return cortes
+
+
+def _negada(antes: list[str], cortes: set[int]) -> bool:
+    """«no me ha amenazado» o «sin amenazas» no son peligro; «no, me ha amenazado» sí."""
+    fin = len(antes)
+    inicio = max([0, fin - 4, *(c for c in cortes if c <= fin)])
+    return bool(_NEGACION.search(" ".join(antes[inicio:])))
 
 
 @lru_cache

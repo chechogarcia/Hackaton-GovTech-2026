@@ -29,11 +29,17 @@
       "nombre": "ICBF, cuando hay niños, niñas o adolescentes",
       "telefono": "141",
       "fuente": "https://www.icbf.gov.co/linea-141"
+    },
+    {
+      "nombre": "Fiscalía, para denunciar gratis cuando estés a salvo",
+      "telefono": "122",
+      "fuente": "Abogados del equipo, Puerta Abierta (motor)"
     }
   ],
   "encuentro": {
-    "pregunta": "¿Es seguro para ti hablar o reunirte con esa persona?",
-    "si_no": "Si la respuesta es no o no sabes, no busques un acuerdo ni un encuentro: pasa al paso siguiente. Si hay peligro inmediato, llama al 123.",
+    "pregunta": "¿Puedes hablar con esa persona sin peligro?",
+    "si_no": "Si te ha amenazado, golpeado o te da miedo, no busques un acuerdo ni un encuentro: pasa al paso siguiente. Si en algún momento te sientes en peligro, llama al 123.",
     "fuente": "Abogados del equipo, Puerta Abierta (escalera)"
-  }
+  },
+  "emergencia_consejo": "Ponte a salvo. No esperes papeles. No negocies ni pagues bajo amenaza."
 }

@@ -27,7 +27,8 @@
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -36,7 +37,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_002",
@@ -65,14 +67,16 @@
     "alcance": "Entrega provisional si el arrendador se niega a recibir. El preaviso lo envía el arrendatario.",
     "fundamento": "Ley 820, arts. 24, 25 y 32 a 33",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "autogestion",
     "prioridad": "ordinaria",
     "metodos": [],
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_003",
@@ -103,7 +107,8 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -112,7 +117,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_004",
@@ -142,7 +148,8 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -151,7 +158,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_005",
@@ -181,7 +189,8 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -190,7 +199,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_006",
@@ -220,7 +230,8 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -229,7 +240,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_007",
@@ -260,7 +272,8 @@
     "alcance": "Incumplimiento contractual. Para vivienda compartida bajo vigilancia, verificar también la competencia local.",
     "fundamento": "Ley 820, arts. 8 y 33. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
@@ -270,7 +283,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_008",
@@ -300,7 +314,8 @@
     "alcance": "Control del reajuste en vivienda urbana. El cobro de dineros discutidos puede requerir vía civil.",
     "fundamento": "Ley 820, arts. 20, 32 y 33.a.5",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -310,7 +325,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_009",
@@ -340,7 +356,8 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -349,7 +366,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_arr_010",
@@ -379,7 +397,8 @@
     "alcance": "Control del depósito prohibido en vivienda urbana. Distinguir garantías de servicios públicos.",
     "fundamento": "Ley 820, arts. 15, 16 y 33.a.3",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -389,7 +408,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_ten_001",
@@ -419,7 +439,8 @@
     "alcance": "Restitución si no hay entrega voluntaria. El aviso por sí solo no permite sacar al ocupante.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 26.6, 28.7 y 384",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -428,7 +449,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_ten_002",
@@ -458,7 +480,8 @@
     "alcance": "Diferencias por renovación comercial. Verificar ocupación de dos años con el mismo establecimiento y excepciones.",
     "fundamento": "Código de Comercio, arts. 518 a 524. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
@@ -468,7 +491,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_deu_001",
@@ -498,7 +522,8 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -507,7 +532,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_deu_002",
@@ -537,14 +563,16 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "orientacion",
     "prioridad": "plazo",
     "metodos": [],
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_deu_003",
@@ -575,7 +603,8 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -584,7 +613,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_deu_005",
@@ -618,7 +648,8 @@
     "alcance": "Monitorio para deuda contractual en dinero determinada, exigible y de mínima cuantía. Puede conocer el despacho de pequeñas causas donde exista.",
     "fundamento": "Código General del Proceso, arts. 17, 25 y 419 a 421",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -630,7 +661,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_deu_006",
@@ -664,12 +696,14 @@
     "alcance": "Negociación ante centro habilitado o notaría. Los acreedores deciden el acuerdo. Las controversias judiciales corresponden al juez civil según el art. 534.",
     "fundamento": "Código General del Proceso, arts. 533 a 539. Ley 2445 de 2025",
     "acudir_a": "Centro público autorizado para insolvencia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "Pregunta en el centro de conciliación si necesitas abogado. Antes de ir, un consultorio jurídico puede orientarte gratis.",
+    "seguridad": "",
     "estrategia": "negociacion_insolvencia",
     "prioridad": "ordinaria",
     "metodos": [],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_deu_008",
@@ -700,7 +734,8 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -709,7 +744,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_pro_005",
@@ -740,7 +776,8 @@
     "alcance": "Diferencias internas por ley o reglamento. El comité no impone sanciones.",
     "fundamento": "Ley 675, art. 58. Código General del Proceso, art. 17.4",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -752,7 +789,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_pro_006",
@@ -782,7 +820,8 @@
     "alcance": "Cobro judicial según cuantía si hay obligación clara, expresa y exigible respaldada por título suficiente.",
     "fundamento": "Código General del Proceso, arts. 17, 18, 20, 25 y 422",
     "acudir_a": "Consultorio jurídico universitario",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -791,7 +830,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_pro_007",
@@ -823,6 +863,7 @@
     "fundamento": "Código General del Proceso, arts. 20.8 y 382",
     "acudir_a": "Consultorio jurídico universitario",
     "abogado": "",
+    "seguridad": "",
     "estrategia": "plazo",
     "prioridad": "plazo",
     "metodos": [
@@ -831,7 +872,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_res_002",
@@ -862,7 +904,8 @@
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
@@ -872,7 +915,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "fam_ali_001",
@@ -905,14 +949,16 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_002",
@@ -943,7 +989,8 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
@@ -952,7 +999,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_003",
@@ -983,14 +1031,16 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_004",
@@ -1021,14 +1071,16 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
       "conciliacion_en_derecho"
     ],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_005",
@@ -1058,7 +1110,8 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1067,7 +1120,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_006",
@@ -1101,12 +1155,14 @@
     "alcance": "Decisión judicial o ejecución de alimentos. El defensor de familia puede conciliar y fijar cuota provisional cuando proceda. Revisar competencia subsidiaria.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397. Ley 1098, arts. 82, 111 y 129",
     "acudir_a": "Centro zonal del ICBF",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "cobro_existente",
     "prioridad": "ordinaria",
     "metodos": [],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_008",
@@ -1137,7 +1193,8 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1146,7 +1203,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_ali_009",
@@ -1177,7 +1235,8 @@
     "alcance": "Decisión judicial en alimentos. Verificar competencia subsidiaria si no existe juez de familia o promiscuo de familia.",
     "fundamento": "Código General del Proceso, arts. 17.6, 21.7 y 397",
     "acudir_a": "Centro público de conciliación en derecho de familia",
-    "abogado": "Pide representación gratis al consultorio jurídico: atiende asuntos de familia de única instancia y trámites ante comisarías y defensorías de familia. Si tu caso no le corresponde y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "En muchos casos de familia te ayuda un consultorio jurídico. Son estudiantes de derecho que ayudan gratis. Si no pueden tomar tu caso y no puedes pagar, pide un abogado gratis. Eso se llama «amparo de pobreza».",
+    "seguridad": "",
     "estrategia": "conciliacion_familia",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1186,7 +1245,8 @@
     "activa_con": "",
     "sedes": [
       "D08"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_con_003",
@@ -1215,12 +1275,14 @@
     "alcance": "Protección por violencia en la familia, incluida violencia de pareja con niños expuestos. La línea 141 es un canal de apoyo.",
     "fundamento": "Ley 2126, art. 5, parágrafos 1 y 2",
     "acudir_a": "Comisaría de Familia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si estás en peligro, llama al 123. Si hay niños en la casa, llama también al 141. No busques acuerdos ni encuentros con quien te hace daño.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "violencia_familiar",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "fam_con_004",
@@ -1248,12 +1310,14 @@
     "alcance": "Amenaza a menores fuera de violencia familiar o violencia sexual infantil, salvo el supuesto mixto del numeral 4. Verificar competencia subsidiaria.",
     "fundamento": "Ley 2126, art. 5. Ley 1098, arts. 96 a 100",
     "acudir_a": "",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si un niño o una niña está en peligro, llama al 123 o al 141. El 141 atiende todo el día. No enfrentes a quien le hace daño.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "menor_en_riesgo",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "pol_con_001",
@@ -1286,14 +1350,16 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si te amenazan, llama al 123. No pelees ni intentes recuperar el lugar por tu cuenta.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "pol_con_002",
@@ -1325,12 +1391,14 @@
     "alcance": "Intervención preventiva frente a ocupación por vías de hecho dentro de las primeras 48 horas. Después, valorar amparo en la Inspección.",
     "fundamento": "Ley 1801, art. 81",
     "acudir_a": "",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "No te acerques a las personas que entraron. No intentes sacarlas tú. Llama al 123 para que vaya la Policía.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "pol_con_003",
@@ -1361,14 +1429,16 @@
     "alcance": "Protección del ejercicio de una servidumbre existente. Para constituirla o discutir el derecho, vía civil.",
     "fundamento": "Ley 1801, arts. 78, 79 y 206",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si te amenazan, llama al 123. No pelees ni quites tú las obras o cerramientos.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "pol_con_004",
@@ -1399,7 +1469,8 @@
     "alcance": "Policía Nacional para intervención inmediata. Inspección para la medida de su competencia o controversia sobre comparendo.",
     "fundamento": "Ley 1801, arts. 33, 206 y 209. Ley 2450 de 2025",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1410,7 +1481,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_deu_017",
@@ -1429,7 +1501,7 @@
     "requisito_previo": "Solicita conciliación en derecho para que se reconozca la deuda y se acuerden pagos con fechas. Si ya hay un documento que acredita lo debido, pide revisar primero si permite cobrar directamente. Si supera 50 salarios mínimos mensuales, utiliza el centro de una entidad pública, no el centro universitario.",
     "norma": "Código General del Proceso, arts. 25, 26, 368, 419 y 422. Ley 2220 de 2022, arts. 8, 11, 67 y 68 | Ley 2220 de 2022, arts. 8, 11, 50, 58, 64, 67 y 68",
     "texto_norma": "Artículo 368. Asuntos sometidos al trámite del proceso verbal. Se sujetará al trámite establecido en este Capítulo todo asunto contencioso que no esté sometido a un trámite especial.",
-    "si_falla": "Pide constancia y orientación del consultorio sobre cómo demostrar el préstamo. Por superar 40 salarios mínimos no aplica el monitorio. Solicita valoración de defensa pública o de amparo de pobreza para conseguir abogado. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
+    "si_falla": "Pide constancia y orientación del consultorio sobre cómo demostrar el préstamo. Por superar 40 salarios mínimos no aplica el monitorio. Por el monto necesitas abogado: si no puedes pagar, solicita amparo de pobreza para que te designen uno sin costo. Si acuerdan concesiones mutuas, pide revisión del contrato de transacción antes de firmarlo.",
     "llevar": [
       "comprobante de entrega",
       "mensajes completos",
@@ -1444,7 +1516,8 @@
     "alcance": "Sin título y por encima de 40 salarios mínimos, evaluar declarativo. Hasta 150 conoce el municipal, por encima el circuito. No procede monitorio.",
     "fundamento": "Código General del Proceso, arts. 18, 20, 25, 368, 419 y 422",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "conciliacion_derecho",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1455,7 +1528,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "pol_con_006",
@@ -1487,7 +1561,8 @@
     "alcance": "Conductas de convivencia con animales. Policía para atención inicial. Inspección para la medida de su competencia. Daños económicos en ruta civil.",
     "fundamento": "Ley 1801, arts. 124, 206 y 209",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1498,7 +1573,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_res_011",
@@ -1529,7 +1605,8 @@
     "alcance": "Indemnización entre particulares. Separar el riesgo inmediato de la reclamación económica.",
     "fundamento": "Código Civil, arts. 2341 y 2353 según el hecho. Código General del Proceso, arts. 17, 18 y 20",
     "acudir_a": "Centro de conciliación en derecho de una entidad pública",
-    "abogado": "Si reclamas 40 salarios mínimos o menos, puedes actuar sin abogado. Hasta 50 salarios mínimos, el consultorio jurídico puede representarte gratis. Si es más y no puedes pagar, pide amparo de pobreza para que te designen abogado sin costo.",
+    "abogado": "Depende del valor de tu caso. Un consultorio jurídico te orienta gratis.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1541,7 +1618,8 @@
     "sedes": [
       "D07",
       "D08"
-    ]
+    ],
+    "abogado_por_monto": true
   },
   {
     "id": "civ_res_012",
@@ -1572,7 +1650,8 @@
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1582,7 +1661,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_res_013",
@@ -1614,7 +1694,8 @@
     "alcance": "Inspección para perturbación y reparación material en su competencia. Para indemnización integral entre particulares corresponde juez civil. Verificar si la red es común.",
     "fundamento": "Ley 1801, arts. 77.2 y 206. Código Civil, art. 2341",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "",
     "estrategia": "acuerdo_voluntario",
     "prioridad": "ordinaria",
     "metodos": [
@@ -1625,7 +1706,8 @@
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_011",
@@ -1655,12 +1737,14 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si te están sacando a la fuerza, aléjate y llama al 123. Nadie puede sacarte sin una orden de una autoridad. No pelees.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "",
-    "sedes": []
+    "sedes": [],
+    "abogado_por_monto": false
   },
   {
     "id": "civ_arr_012",
@@ -1693,13 +1777,15 @@
     "alcance": "Amparo de posesión o tenencia por vías de hecho. La Policía atiende la emergencia. No cubre diligencias oficiales ni decide propiedad.",
     "fundamento": "Ley 1801, arts. 77, 79, 80 y 206",
     "acudir_a": "Casa de Justicia",
-    "abogado": "Esta autoridad te atiende sin abogado. Si quieres acompañamiento gratis, acude a la Casa de Justicia o a un consultorio jurídico.",
+    "abogado": "No necesitas abogado. Si quieres que alguien te acompañe gratis, ve a la Casa de Justicia o a un consultorio jurídico.",
+    "seguridad": "Si te amenazan otra vez, llama al 123. No fuerces la puerta ni pelees.",
     "estrategia": "proteccion",
     "prioridad": "proteccion",
     "metodos": [],
     "activa_con": "",
     "sedes": [
       "D04"
-    ]
+    ],
+    "abogado_por_monto": false
   }
 ]

@@ -1,0 +1,21 @@
+{
+  "salario_minimo": {
+    "pesos": 1750905,
+    "anio": 2026,
+    "fuente": "Abogados del equipo: Decreto 0159 de 2026 (transitorio)"
+  },
+  "abogado_por_monto": [
+    {
+      "hasta": 40,
+      "texto": "Por el valor de tu caso, puedes hacerlo tú, sin abogado. Si quieres, un consultorio jurídico te acompaña gratis."
+    },
+    {
+      "hasta": 50,
+      "texto": "Por el valor de tu caso, necesitas abogado. Un consultorio jurídico puede llevar tu caso gratis."
+    },
+    {
+      "hasta": null,
+      "texto": "Por el valor de tu caso, necesitas abogado. Si no puedes pagar, pide uno gratis. Eso se llama «amparo de pobreza»."
+    }
+  ]
+}

@@ -33,6 +33,7 @@
     "materias": "Conciliación y asuntos de competencia de consultorios",
     "limites": "Hasta 50 salarios mínimos; atención por estudiantes supervisados",
     "fuente": "https://derecho.bogota.unal.edu.co/centro-conciliacion/",
-    "verificado": "2026-12-12"
+    "verificado": "2026-12-12",
+    "tope_salarios": 50
   }
 }

@@ -35,6 +35,7 @@ Reglas:
 - Si la ficha no dice algo, no lo menciones.
 - La persona no sabe que existe la ficha: no la nombres. Di las cosas directamente.
 - Nombra la norma sin explicar qué dice cada artículo, salvo lo que esté en texto_norma.
+- No hables de salarios mínimos.
 - No copies el texto de la norma: la persona ya lo ve aparte. Di con palabras sencillas qué
   significa para su caso.
 - Háblale de "tú", con frases cortas y palabras de todos los días. Si un término jurídico
