@@ -1,4 +1,5 @@
 """Mi pasaporte: la persona consulta su historial y sus procesos con un código, sin contraseña."""
+import json
 import logging
 import time
 from datetime import timedelta, timezone
@@ -201,6 +202,19 @@ def mostrar_procesos(pasaporte_id: str) -> None:
         mostrar_proceso(pasaporte_id, fila)
 
 
+def ofrecer_descarga(pasaporte_id: str) -> None:
+    """Todo lo que guardamos de la persona, en un archivo."""
+    procesos = [
+        {k: f[k] for k in ("radicado", "alias", "ultima_consulta", "cache_json")}
+        for f in pasaporte.radicados(pasaporte_id)
+    ]
+    datos = {"orientaciones": pasaporte.historial(pasaporte_id), "procesos": procesos}
+    st.download_button(
+        "Descargar mis datos", json.dumps(datos, ensure_ascii=False, indent=2, default=str),
+        file_name="mis_datos_cercania.json", mime="application/json", width="stretch",
+    )
+
+
 def mostrar_borrado(pasaporte_id: str) -> None:
     with st.expander("Borrar mi pasaporte"):
         st.write("Se eliminan tu número, tu historial y tus radicados. No se puede deshacer.")
@@ -230,6 +244,7 @@ def mostrar_pagina() -> None:
             mostrar_historial(pasaporte_id)
         with procesos:
             mostrar_procesos(pasaporte_id)
+        ofrecer_descarga(pasaporte_id)
         st.button("Salir", on_click=salir, width="stretch")
         mostrar_borrado(pasaporte_id)
     elif st.session_state.get("telefono_verificado"):

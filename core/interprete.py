@@ -66,6 +66,7 @@ class Clasificacion:
     solo_accidente: bool = False  # hay riesgo, pero no por culpa de la otra persona
     autolesion: bool = False
     categoria_posible: str = ""  # sugerencia para estadísticas: nunca decide la ruta
+    sin_ia: bool = False  # la persona eligió de una lista: ninguna llamada al LLM
     tema: str = ""  # clave de data/temas.json cuando la tabla no cubre el problema
 
 

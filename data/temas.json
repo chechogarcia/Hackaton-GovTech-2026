@@ -362,5 +362,24 @@
     "fuente": "Ficha POL_TRA_002 de los abogados del equipo. Respuestas de los abogados, aprobadas por Esteban (13 de diciembre de 2026)",
     "aprobada": false,
     "evitar_con_riesgo": false
+  },
+  "familiar_detenido": {
+    "nombre": "Un familiar detenido",
+    "descripcion": "Detuvieron o capturaron a un familiar y necesita un abogado que lo defienda",
+    "ejemplos": [
+      "Detuvieron a mi hermano y no tenemos para un abogado",
+      "La policía se llevó a mi hijo y no sabemos dónde está"
+    ],
+    "resuelve": "Defensoría del Pueblo, que puede asignar un abogado gratis para la defensa penal",
+    "primer_paso": "Llama ahora y di que es urgente. Si pronto verá a un juez, di a qué hora. Si ya tiene abogado, llámalo ahora.",
+    "ayuda": "Defensoría del Pueblo: llama gratis al 01 8000 914 814.",
+    "enlace": {
+      "nombre": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gov.co/orientacion-al-ciudadano"
+    },
+    "norma": "",
+    "fuente": "Caso 28 (PEN_TRA_001) del paquete de 30 casos de los abogados del equipo, 13 de diciembre de 2026",
+    "aprobada": false,
+    "evitar_con_riesgo": false
   }
 }

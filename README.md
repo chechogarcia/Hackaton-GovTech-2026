@@ -101,13 +101,15 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 ## Privacidad
 
 - **Nuestro sistema no guarda el relato**, ni en la base de datos ni en los registros técnicos.
-- El relato se procesa con Claude, un servicio externo de inteligencia artificial.
+- El relato se procesa con Claude, un servicio externo de inteligencia artificial en Estados Unidos. Antes quitamos los teléfonos, cédulas, correos, direcciones y placas que logramos detectar (`core/privacidad.py`). El filtro no es perfecto: puede dejar pasar un nombre y no quita datos sensibles, como la violencia o la salud.
+- **Quien no quiera usar inteligencia artificial** puede elegir su problema de una lista en la web. Esa ruta no llama a ningún modelo.
+- La página «Tus datos» explica qué usamos, quién lo recibe y cómo borrarlo. **Falta definir la entidad responsable de los datos** (`data/responsable.json`); mientras tanto, la página lo dice. Lo hecho y lo pendiente está en [docs/proteccion_datos](docs/proteccion_datos/README.md).
 - Si la persona usa el micrófono o manda una nota de voz, Groq convierte el audio en texto. En WhatsApp, la nota no se descarga hasta que la persona acepta el aviso de uso. Nosotros no guardamos el audio. Groq tampoco lo conserva por defecto, pero puede guardarlo hasta 30 días para investigar fallas o abusos; eso se desactiva en los controles de datos de la cuenta.
 - **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
-- El pasaporte se puede borrar por completo, desde la web o desde WhatsApp.
-- El panel solo muestra datos agregados. Los grupos con menos de 5 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
+- El pasaporte se puede descargar desde la web y borrar por completo, desde la web o desde WhatsApp.
+- El panel solo muestra datos agregados. Los grupos con menos de 10 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
 - Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.
 
 ## Qué es real y qué es simulado

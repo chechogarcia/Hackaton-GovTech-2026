@@ -1,0 +1,948 @@
+{
+  "ruta:fam_ali_001": {
+    "caso": 1,
+    "empatia": "Sacar adelante a tu hijo o hija cuesta. Puedes pedir ayuda.",
+    "frase": "Quiero acordar cuánto vamos a poner cada mes para mi hijo o hija.",
+    "a_la_otra_persona": false,
+    "entender": "Los dos padres deben aportar. Allí pueden acordar cuánto pagará cada uno y qué día. Ese pago se llama cuota. Pidan que quede por escrito.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "Una lista de gastos del mes",
+        "para_que": "Gastos de comida, colegio, transporte y salud."
+      },
+      {
+        "documento": "Recibos o fotos de las facturas",
+        "para_que": "Ayudan a mostrar cuánto gastas."
+      },
+      {
+        "documento": "Dirección, teléfono o trabajo de la otra persona",
+        "para_que": "Sirven para invitarla a la cita."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes escribir la lista a mano. Si te falta algo, igual pide orientación.",
+    "si_no_sabe": "Si no sabes dónde vive la otra persona, dilo al pedir la cita.",
+    "abogado": "Para la cita no necesitas abogado. Si necesitas ir ante un juez, pregunta si te hace falta."
+  },
+  "ruta:fam_ali_006": {
+    "caso": 2,
+    "empatia": "Qué difícil contar con esa plata y que no llegue.",
+    "frase": "Ya tengo la cuota por escrito. ¿Cómo cobro los meses que faltan?",
+    "a_la_otra_persona": false,
+    "entender": "Pueden revisar el papel que guardaste. Un juez podría ordenar que descuenten el pago del sueldo de quien debe.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El acuerdo firmado o la decisión que fijó la cuota",
+        "para_que": "Muestra cuánto debían pagar."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "Una lista por mes",
+        "para_que": "Anota cuánto faltó cada mes."
+      },
+      {
+        "documento": "Recibos de lo que sí pagaron",
+        "para_que": "Ayudan a sacar bien las cuentas."
+      },
+      {
+        "documento": "Nombre de la empresa donde trabaja quien debe, si lo sabes",
+        "para_que": "Puede servir para pedir el descuento."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Empieza por el primer mes que faltó. Si te falta algo, igual pide orientación.",
+    "si_no_sabe": "¿Perdiste el papel? Pide una copia donde lo firmaron. Si fue en Bienestar Familiar, llama al 01 8000 91 80 80.",
+    "abogado": "Puede que necesites abogado. Pide que revisen si pueden ayudarte sin cobrarte."
+  },
+  "ruta:fam_ali_003": {
+    "caso": 3,
+    "empatia": "A veces los gastos suben y la plata ya no alcanza.",
+    "frase": "Necesito que revisemos la cuota. Ahora gasto más en mi hijo o hija.",
+    "a_la_otra_persona": false,
+    "entender": "Lleva dos listas. En una anota lo que gastabas antes. En la otra, lo que gastas ahora. Si acuerdan subir la cuota, pídanlo por escrito.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El papel donde quedó la cuota",
+        "para_que": "Muestra cuánto se debe pagar."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "Recibos de antes y de ahora",
+        "para_que": "Ayudan a comparar los gastos."
+      },
+      {
+        "documento": "Una lista de los gastos nuevos",
+        "para_que": "Anota qué cambió y cuánto cuesta."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si te cuesta hacer las cuentas, pide ayuda con tus recibos en la cita.",
+    "abogado": "Si vas ante un juez, pregunta si necesitas abogado."
+  },
+  "ruta:fam_ali_004": {
+    "caso": 4,
+    "empatia": "",
+    "frase": "Ahora gano menos. ¿Me ayudan a pedir que baje la cuota?",
+    "a_la_otra_persona": false,
+    "entender": "La cuota sigue igual hasta que haya un nuevo acuerdo o un juez la cambie. Si pagas solo una parte, el resto queda pendiente. Guarda cada recibo.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El papel donde quedó la cuota",
+        "para_que": "Muestra cuánto se debe pagar."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "La carta de despido o el papel del último pago",
+        "para_que": "Muestra cuándo terminó tu trabajo."
+      },
+      {
+        "documento": "Algo que muestre cuánto ganas ahora",
+        "para_que": "Ayuda a explicar qué cambió."
+      },
+      {
+        "documento": "Recibos de la cuota",
+        "para_que": "Muestran lo que ya pagaste."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes cuánto puedes pagar, lleva el papel de la cuota. Pide ayuda para hacer las cuentas.",
+    "abogado": "Si vas ante un juez, pregunta si necesitas abogado."
+  },
+  "ruta:fam_ali_002": {
+    "caso": 5,
+    "empatia": "Si estudias y no te alcanza para vivir, puedes pedir apoyo a tus padres.",
+    "frase": "Sigo estudiando y no me alcanza. ¿Cómo puedo pedir ayuda a mis padres?",
+    "a_la_otra_persona": false,
+    "entender": "Cumplir 18 años no siempre acaba con la ayuda. Tú puedes pedirla. Si quieres, ve con alguien de confianza.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Tu registro civil de nacimiento",
+        "para_que": "Muestra quiénes son tus padres."
+      },
+      {
+        "documento": "Un certificado de estudio de este semestre",
+        "para_que": "Lo puedes pedir donde estudias."
+      },
+      {
+        "documento": "El recibo de la matrícula",
+        "para_que": "Muestra cuánto cuesta estudiar."
+      },
+      {
+        "documento": "Tus gastos de un mes",
+        "para_que": "Incluye comida, transporte y vivienda."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes si puedes pedirla, empieza por mostrar tu certificado de estudio.",
+    "abogado": "Si debes ir ante un juez, pregunta si necesitas abogado."
+  },
+  "ruta:fam_ali_008": {
+    "caso": 6,
+    "empatia": "",
+    "frase": "Queremos saber cómo repartir los gastos entre los hijos.",
+    "a_la_otra_persona": false,
+    "entender": "Pueden ir a una reunión gratis. Allí pueden hablar de lo que necesita y cuánto puede aportar cada hijo.",
+    "documentos": [
+      {
+        "documento": "La cédula de tu mamá o tu papá",
+        "para_que": "Sirve para saber quién pide la ayuda."
+      },
+      {
+        "documento": "Registros civiles de nacimiento de los hijos",
+        "para_que": "Muestran quiénes son sus hijos."
+      },
+      {
+        "documento": "Fórmulas médicas y recibos de salud",
+        "para_que": "Muestran los gastos de salud."
+      },
+      {
+        "documento": "Una lista de gastos del mes",
+        "para_que": "Incluye comida, vivienda y salud."
+      },
+      {
+        "documento": "Dónde viven o trabajan los hijos, si lo saben",
+        "para_que": "Ayuda a contactarlos."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no saben cuánto pedir, empiecen por sumar los gastos de un mes.",
+    "abogado": "Si necesitan ir ante un juez, pregunten si hace falta abogado."
+  },
+  "ruta:fam_con_003": {
+    "caso": 7,
+    "empatia": "Lo que pasó no es tu culpa.",
+    "frase": "Necesito protección para mí y para mis hijos.",
+    "a_la_otra_persona": false,
+    "entender": "La Comisaría de Familia puede ordenar que esa persona se aleje. Cuando estés a salvo, pregunta cómo pedir la cuota sin verla.",
+    "documentos": [
+      {
+        "documento": "Tu cédula y los registros de nacimiento de tus hijos",
+        "para_que": "Solo si ya los tienes a mano."
+      },
+      {
+        "documento": "Mensajes, fotos o audios que ya tengas",
+        "para_que": "No te pongas en riesgo para buscarlos."
+      }
+    ],
+    "papeles_opcionales": true,
+    "como_llevarlos": "Puedes pedir protección sin papeles. Lleva esto solo si es seguro.",
+    "si_no_sabe": "Si es seguro, empieza por decir dónde estás.",
+    "abogado": "No necesitas abogado para pedir protección. No tienes que esperar una cita."
+  },
+  "remision:cuota_alimentos": {
+    "caso": 8,
+    "empatia": "Está bien no recordarlo.",
+    "frase": "No sé si ya hay una cuota. ¿Me ayudan a averiguarlo?",
+    "a_la_otra_persona": false,
+    "entender": "Si hay un papel con la cuota, pregunta si sirve para cobrar. Si nunca la fijaron, pregunta cómo pedirla por primera vez.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "Cualquier papel que tengas sobre la cuota",
+        "para_que": "No importa si no sabes cómo se llama."
+      },
+      {
+        "documento": "Recibos de los pagos que llegaron",
+        "para_que": "Ayudan a entender qué se ha pagado."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no encuentras ningún papel, igual puedes pedir orientación.",
+    "abogado": "Pregunta primero qué papel tienes. Allí te pueden orientar sobre si necesitas abogado."
+  },
+  "ruta:civ_arr_005": {
+    "caso": 9,
+    "empatia": "Es duro contar con el arriendo y que no llegue.",
+    "frase": "¿En qué fecha me entregas la casa? ¿Cómo podemos organizar los pagos?",
+    "a_la_otra_persona": true,
+    "entender": "No cambies la chapa ni saques sus cosas.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato de arriendo",
+        "para_que": "Muestra qué acordaron."
+      },
+      {
+        "documento": "Recibos de los pagos que llegaron",
+        "para_que": "Muestran cuánto recibiste."
+      },
+      {
+        "documento": "Una lista de los meses sin pago",
+        "para_que": "Ayuda a saber cuánto falta."
+      },
+      {
+        "documento": "Mensajes con quien vive en la casa",
+        "para_que": "Muestran lo que hablaron."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes cuánto falta, empieza por ordenar los recibos por mes.",
+    "abogado": "Si vas ante un juez, puede que necesites abogado. Pide que revisen el contrato."
+  },
+  "ruta:civ_arr_007": {
+    "caso": 10,
+    "empatia": "",
+    "frase": "Necesito que arreglen el daño. ¿Qué puedo hacer hoy?",
+    "a_la_otra_persona": false,
+    "entender": "Si es seguro, pide ambas cosas por escrito al dueño. Guarda una copia. Puedes pedir ayuda gratis para acordar cuándo harán el arreglo.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato de arriendo",
+        "para_que": "Muestra qué acordaron."
+      },
+      {
+        "documento": "Recibos del arriendo y del agua",
+        "para_que": "Muestran tus pagos."
+      },
+      {
+        "documento": "Fotos o videos del daño y del corte",
+        "para_que": "Anota cuándo pasó cada cosa."
+      },
+      {
+        "documento": "Copia del mensaje o la carta al dueño",
+        "para_que": "Muestra cuándo pediste el arreglo."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes cuándo empezó el daño, muestra las fotos que tengas.",
+    "abogado": "Para pedir la reunión no necesitas abogado. Si el problema sigue, pregunta si lo necesitas."
+  },
+  "ruta:civ_arr_001": {
+    "caso": 11,
+    "empatia": "",
+    "frase": "Quiero entregar la casa antes. ¿Cuándo y cómo debo avisar? ¿Me toca pagar algo?",
+    "a_la_otra_persona": false,
+    "entender": "Si es seguro, propón una fecha al dueño. Dejen por escrito cuándo entregas las llaves y qué pagos faltan. Cuida la fecha para avisar, aunque sigan hablando.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato de arriendo",
+        "para_que": "Muestra qué acordaron."
+      },
+      {
+        "documento": "Los recibos del arriendo",
+        "para_que": "Muestran qué pagaste."
+      },
+      {
+        "documento": "El aviso y la prueba del envío, si ya lo mandaste",
+        "para_que": "Muestran cuándo y cómo avisaste."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si tienes dudas, revisa el contrato con alguien antes de mandar el aviso.",
+    "abogado": "Puedes pedir esta ayuda sin abogado. La orientación es gratis."
+  },
+  "ruta:civ_arr_009": {
+    "caso": 12,
+    "empatia": "Entiendo que quieras recuperar tu plata.",
+    "frase": "¿Me ayudan a saber qué debe pagar la otra persona que firmó?",
+    "a_la_otra_persona": false,
+    "entender": "La firma por sí sola no dice qué pagos le corresponden. Si le toca pagar y es seguro, envíale las cuentas y propón fechas.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato con las firmas",
+        "para_que": "Muestra qué aceptó cada persona."
+      },
+      {
+        "documento": "El papel o mensaje de entrega de la casa",
+        "para_que": "Muestra cuándo la devolvieron."
+      },
+      {
+        "documento": "Arriendos y servicios pendientes",
+        "para_que": "Anota cada valor por separado."
+      },
+      {
+        "documento": "Facturas sin pagar",
+        "para_que": "Muestran qué servicios faltan."
+      },
+      {
+        "documento": "Copia de lo que enviaste para cobrar",
+        "para_que": "Muestra lo que pediste."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no entiendes algo del contrato, señala esa parte y pide que te la expliquen.",
+    "abogado": "Si vas ante un juez, puede que necesites abogado."
+  },
+  "ruta:civ_arr_011": {
+    "caso": 13,
+    "empatia": "Lo primero es que tú y tu familia estén a salvo.",
+    "frase": "Me están sacando de la casa por la fuerza. Necesito ayuda ahora.",
+    "a_la_otra_persona": false,
+    "entender": "Cuando estés a salvo, pide ayuda en la Inspección de Policía. Pregunta qué puedes hacer para volver a entrar o recuperar tus cosas.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato o los recibos del arriendo",
+        "para_que": "Ayudan a mostrar que vivías allí."
+      },
+      {
+        "documento": "Una lista o fotos de tus cosas",
+        "para_que": "Usa solo lo que ya tengas."
+      }
+    ],
+    "papeles_opcionales": true,
+    "como_llevarlos": "Puedes pedir ayuda sin papeles. Lleva solo lo que tengas a mano.",
+    "si_no_sabe": "Si no sabes qué decir, di dónde estás. No esperes a tener papeles.",
+    "abogado": "Puedes pedir ayuda sin abogado."
+  },
+  "ruta:civ_arr_012": {
+    "caso": 14,
+    "empatia": "",
+    "frase": "Vivo aquí y no puedo entrar. ¿Qué puedo hacer para entrar y recuperar mis cosas?",
+    "a_la_otra_persona": false,
+    "entender": "Si debes arriendo, ese pago se revisa aparte. La Inspección puede revisar lo que pasó y ordenar que te dejen entrar.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato o los recibos del arriendo",
+        "para_que": "Ayudan a mostrar que vives allí."
+      },
+      {
+        "documento": "Una lista de lo que quedó adentro",
+        "para_que": "Anota lo que recuerdes."
+      },
+      {
+        "documento": "Fotos de la puerta y mensajes del dueño",
+        "para_que": "Usa solo lo que ya tengas."
+      }
+    ],
+    "papeles_opcionales": true,
+    "como_llevarlos": "Puedes pedir ayuda sin papeles. Lleva solo lo que tengas a mano.",
+    "si_no_sabe": "Si tus papeles quedaron adentro, dilo. No te arriesgues a buscarlos.",
+    "abogado": "Puedes pedir ayuda sin abogado."
+  },
+  "ruta:civ_deu_005": {
+    "caso": 15,
+    "empatia": "Cansa tener que cobrar una y otra vez.",
+    "frase": "¿Podemos dejar por escrito cuánto me vas a pagar y qué días?",
+    "a_la_otra_persona": true,
+    "entender": "Aunque no hayan firmado, los mensajes y el comprobante pueden servir.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El comprobante de la transferencia o del retiro",
+        "para_que": "Ayuda a revisar la fecha y el valor."
+      },
+      {
+        "documento": "Mensajes sobre el préstamo",
+        "para_que": "Muestran qué hablaron sobre el pago."
+      },
+      {
+        "documento": "Una lista de lo que ya te devolvieron",
+        "para_que": "Ayuda a saber cuánto falta."
+      },
+      {
+        "documento": "Dónde vive la otra persona, si lo sabes",
+        "para_que": "Ayuda a contactarla."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes cuánto falta, lleva lo que tengas. Pide ayuda para sacar las cuentas.",
+    "abogado": "Por el valor de este préstamo, puedes cobrar ante un juez sin abogado."
+  },
+  "ruta:civ_deu_017": {
+    "caso": 16,
+    "empatia": "Entiendo que te preocupe recuperar esa plata.",
+    "frase": "Yo presté esa plata. ¿Qué puedo mostrar para explicar que debían devolvérmela?",
+    "a_la_otra_persona": false,
+    "entender": "Lo importante es saber qué acordaron. Busca los mensajes donde te dijeron que te iban a devolver la plata. Pregunta si ofrecen una reunión gratis para acordar el pago.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Los recibos de cada envío de plata",
+        "para_que": "Muestran las fechas y los valores."
+      },
+      {
+        "documento": "Mensajes y audios sobre el dinero",
+        "para_que": "Ayudan a aclarar qué acordaron."
+      },
+      {
+        "documento": "Una lista de los pagos recibidos",
+        "para_que": "Muestra cuánto te devolvieron."
+      },
+      {
+        "documento": "Dónde vive la otra persona, si lo sabes",
+        "para_que": "Ayuda a contactarla."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no tienes la cuenta completa, empieza por el primer envío de plata.",
+    "abogado": "Para llevar este caso ante un juez necesitas abogado. Si no puedes pagar, pregunta cómo pedirle al juez que te asigne uno gratis."
+  },
+  "ruta:civ_deu_001": {
+    "caso": 17,
+    "empatia": "",
+    "frase": "Ya pasó la fecha de pago. ¿Todavía puedo cobrar con este papel?",
+    "a_la_otra_persona": false,
+    "entender": "Hay un plazo para cobrar. Pide que revisen primero cuánto tiempo tienes. Si es seguro, puedes proponer por escrito una fecha de pago.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El pagaré original y una copia",
+        "para_que": "El original permite revisar lo que firmaron."
+      },
+      {
+        "documento": "Los pagos que has recibido",
+        "para_que": "Ayudan a calcular cuánto falta."
+      },
+      {
+        "documento": "Mensajes donde te prometen pagar",
+        "para_que": "Ayudan a revisar las fechas."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Cuida el original. Si te falta algún papel, igual pide ayuda pronto.",
+    "si_no_sabe": "Si no entiendes las fechas, muestra el pagaré. Pide que te señalen cuál debes tener en cuenta.",
+    "abogado": "Puede que necesites abogado. Pregunta si hace falta para cobrar en tu caso."
+  },
+  "ruta:civ_deu_002": {
+    "caso": 18,
+    "empatia": "",
+    "frase": "El banco no me pagó este cheque. ¿Cuánto tiempo tengo para cobrarlo?",
+    "a_la_otra_persona": false,
+    "entender": "Hay poco tiempo para cobrar. Pide que revisen las fechas y el motivo que dio el banco. Si todavía no tienes esa respuesta, igual consulta.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El cheque original y una copia",
+        "para_que": "Permiten revisar la fecha y el valor."
+      },
+      {
+        "documento": "La respuesta del banco",
+        "para_que": "Explica por qué no pagó."
+      },
+      {
+        "documento": "La factura o el papel del negocio",
+        "para_que": "Ayuda a explicar por qué recibiste el cheque."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Cuida el original. Si te falta algún papel, igual pide ayuda pronto.",
+    "si_no_sabe": "Si no entiendes la respuesta del banco, llévala tal como te la dieron.",
+    "abogado": "Pregunta si necesitas abogado para cobrar. La primera orientación es gratis."
+  },
+  "ruta:civ_deu_006": {
+    "caso": 19,
+    "empatia": "Cuando todo se junta, cuesta saber por dónde empezar.",
+    "frase": "No me alcanza para pagar todo. ¿Podemos revisar mis cuentas?",
+    "a_la_otra_persona": false,
+    "entender": "Tal vez puedas hacer un solo plan con todos los que te cobran. Pregunta dónde pueden ayudarte a hacerlo.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Una lista de las deudas",
+        "para_que": "Anota a quién le debes, cuánto y desde cuándo."
+      },
+      {
+        "documento": "Cuentas del banco y cartas de cobro",
+        "para_que": "Ayudan a revisar los valores."
+      },
+      {
+        "documento": "Lo que recibes cada mes",
+        "para_que": "Puedes mostrar tus recibos de pago."
+      },
+      {
+        "documento": "Una lista de gastos del mes",
+        "para_que": "Ayuda a ver cuánto necesitas para vivir."
+      },
+      {
+        "documento": "Una lista de lo que tienes",
+        "para_que": "Incluye ahorros, casa o moto, si los tienes."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si te falta un valor, deja ese espacio en blanco. Lleva la lista como esté.",
+    "abogado": "Puede que necesites abogado para hacer el plan. Pregunta antes de empezar."
+  },
+  "riesgo:deuda": {
+    "caso": 20,
+    "empatia": "Nadie tiene derecho a amenazarte por una deuda.",
+    "frase": "Me están amenazando para cobrarme plata. Necesito ayuda.",
+    "a_la_otra_persona": false,
+    "entender": "Cuando estés a salvo, puedes denunciar las amenazas. Eso significa contarle a la Fiscalía lo que pasó para que investigue. La deuda se revisa después.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Mensajes, audios y números de quienes te contactaron",
+        "para_que": "Guarda solo lo que ya tengas, si es seguro."
+      },
+      {
+        "documento": "Una lista de lo que pagaste",
+        "para_que": "Puedes hacerla después, cuando estés a salvo."
+      }
+    ],
+    "papeles_opcionales": true,
+    "como_llevarlos": "Puedes pedir ayuda sin papeles. Lleva solo lo que tengas a mano.",
+    "si_no_sabe": "Si no sabes qué decir, indica dónde estás, si es seguro. No esperes a reunir pruebas.",
+    "abogado": "No necesitas abogado para pedir ayuda ni para denunciar."
+  },
+  "ruta:pol_con_004": {
+    "caso": 21,
+    "empatia": "Qué duro no poder descansar.",
+    "frase": "¿Nos ayudan a acordar una hora para bajar el ruido?",
+    "a_la_otra_persona": false,
+    "entender": "Allí pueden ayudarles a acordar cuándo bajar el volumen. Si no es seguro hablar, no te acerques. Si hay peligro ahora, llama al 123.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Una lista de los días y las horas del ruido",
+        "para_que": "Anota cuánto dura cada vez."
+      },
+      {
+        "documento": "Audios o videos del ruido, si los tienes",
+        "para_que": "Ayudan a mostrar lo que se escucha."
+      },
+      {
+        "documento": "La dirección de donde viene el ruido",
+        "para_que": "Ayuda a ubicar el lugar."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no recuerdas todas las fechas, empieza por la última noche.",
+    "abogado": "Para pedir esta ayuda no necesitas abogado."
+  },
+  "ruta:pol_con_006": {
+    "caso": 22,
+    "empatia": "",
+    "frase": "¿Podemos usar la correa y recoger lo que ensucie la mascota?",
+    "a_la_otra_persona": true,
+    "entender": "Por ejemplo, pueden hablar de usar correa o recoger los desechos. Si el problema sigue, escribe a la administración del conjunto. Guarda una copia.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Fotos o videos con fecha, si los tienes",
+        "para_que": "Ayudan a mostrar lo que pasó."
+      },
+      {
+        "documento": "Los días en que ocurrió",
+        "para_que": "Ayudan a saber si se repite."
+      },
+      {
+        "documento": "Las reglas del conjunto, si las tienes",
+        "para_que": "Permiten revisar qué acordaron los vecinos."
+      },
+      {
+        "documento": "Copia del mensaje a la administración",
+        "para_que": "Muestra qué ayuda pediste."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no conoces las reglas del conjunto, igual puedes pedir ayuda.",
+    "abogado": "Puedes pedir ayuda sin abogado."
+  },
+  "ruta:civ_res_012": {
+    "caso": 23,
+    "empatia": "Qué angustia ver que el agua está dañando tu casa.",
+    "frase": "¿Podemos revisar de dónde sale el agua y quién puede arreglarlo?",
+    "a_la_otra_persona": true,
+    "entender": "Puede venir de otro apartamento o de un tubo del edificio. Primero hay que encontrar la causa. Toma fotos con fecha y guarda tus mensajes.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El contrato de arriendo o la escritura de la vivienda",
+        "para_que": "Ayuda a explicar por qué pides el arreglo."
+      },
+      {
+        "documento": "Fotos del daño con fecha",
+        "para_que": "Muestran cómo ha cambiado."
+      },
+      {
+        "documento": "Copias de lo que escribiste",
+        "para_que": "Muestran a quién avisaste."
+      },
+      {
+        "documento": "Cuentas o precios del arreglo",
+        "para_que": "Ayudan a saber cuánto cuesta."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "No tienes que saber de tuberías. Empieza por mostrar dónde aparece el agua.",
+    "abogado": "En este caso puedes pedir ayuda sin abogado."
+  },
+  "ruta:civ_res_013": {
+    "caso": 24,
+    "empatia": "Entiendo que te preocupe tu casa.",
+    "frase": "Desde que empezó la obra noté este daño. ¿Podemos revisar qué pasó?",
+    "a_la_otra_persona": true,
+    "entender": "Las fotos ayudan a comparar cómo estaba tu casa. Si la obra causó el daño, puedes pedir que lo reparen. Deja por escrito lo que acuerden.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Fotos de antes y de ahora",
+        "para_que": "Si puedes, anota las fechas."
+      },
+      {
+        "documento": "Precios del arreglo",
+        "para_que": "Ayudan a saber cuánto costaría reparar el daño."
+      },
+      {
+        "documento": "Mensajes o cartas que enviaste",
+        "para_que": "Muestran qué pediste."
+      },
+      {
+        "documento": "Dirección de la obra y nombre de quien construye, si lo sabes",
+        "para_que": "Ayudan a saber a quién contactar."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no tienes fotos de antes, lleva las que tengas de ahora.",
+    "abogado": "Para este caso puedes pedir ayuda sin abogado."
+  },
+  "ruta:pol_con_002": {
+    "caso": 25,
+    "empatia": "Tu seguridad es lo primero.",
+    "frase": "Acaban de entrar a mi lote. Necesito ayuda de la Policía.",
+    "a_la_otra_persona": false,
+    "entender": "Di dónde queda el lote y cuándo entraron, si lo sabes. Conviene avisar de inmediato. Cuando estés a salvo, pide protección para el lote en la Inspección de Policía.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "La escritura o los recibos del impuesto del lote",
+        "para_que": "Ayudan a explicar tu relación con el lote."
+      },
+      {
+        "documento": "Fotos del lote de antes y de ahora",
+        "para_que": "Solo las que ya tengas."
+      },
+      {
+        "documento": "Nombres de vecinos que vieron lo ocurrido",
+        "para_que": "Pueden ayudar a aclarar qué pasó."
+      }
+    ],
+    "papeles_opcionales": true,
+    "como_llevarlos": "Puedes pedir ayuda sin papeles. Lleva solo lo que tengas a mano.",
+    "si_no_sabe": "Si no sabes la hora exacta, di cuándo te enteraste. No vuelvas a buscar pruebas.",
+    "abogado": "Para pedir esta ayuda no necesitas abogado."
+  },
+  "tema:salarios": {
+    "caso": 26,
+    "empatia": "Es duro trabajar y seguir esperando el pago.",
+    "frase": "Me faltan estos pagos. ¿Pueden revisar la cuenta y decirme cuándo me van a pagar?",
+    "a_la_otra_persona": true,
+    "entender": "Aunque no hayas firmado un contrato, puedes pedir ayuda. Guarda los mensajes con tus turnos y las tareas que te daban.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Recibos de pago, si tienes",
+        "para_que": "Muestran cuánto te pagaban."
+      },
+      {
+        "documento": "Mensajes con tu jefe y fotos de tus turnos",
+        "para_que": "Ayudan a mostrar cuándo trabajabas."
+      },
+      {
+        "documento": "Días trabajados y pagos pendientes",
+        "para_que": "Anota también si te deben la prima."
+      },
+      {
+        "documento": "Copia de tu reclamo",
+        "para_que": "Muestra cuándo pediste el pago."
+      },
+      {
+        "documento": "Nombre y dirección de la empresa",
+        "para_que": "Ayudan a ubicarla."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Puedes mostrar los mensajes o las fotos en tu celular. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no sabes cuánto te deben, empieza por anotar los días que trabajaste.",
+    "abogado": "Puedes pedir orientación gratis. Si necesitas ir ante un juez, pregunta si hace falta abogado."
+  },
+  "tema:salud_eps": {
+    "caso": 27,
+    "empatia": "",
+    "frase": "Necesito que me atiendan pronto. ¿Me ayudan a pedirle a un juez que proteja mi salud?",
+    "a_la_otra_persona": false,
+    "entender": "Pide ayuda gratis para escribir una tutela en la Personería. Es un escrito para pedirle a un juez que proteja tu salud. Explica por qué es urgente.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "La fórmula médica",
+        "para_que": "Indica qué medicamento necesitas."
+      },
+      {
+        "documento": "La orden del médico o tu historia clínica",
+        "para_que": "Ayuda a explicar por qué lo necesitas."
+      },
+      {
+        "documento": "El nombre de tu entidad de salud y su respuesta",
+        "para_que": "Si no respondió, lleva el número de tu solicitud."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "No esperes a reunir papeles para buscar atención médica.",
+    "si_no_sabe": "Si no tienes respuesta por escrito, di cuándo pediste el medicamento. No retrases la atención médica por buscar papeles.",
+    "abogado": "Puedes presentar la tutela sin abogado."
+  },
+  "tema:familiar_detenido": {
+    "caso": 28,
+    "empatia": "Sé que esto preocupa mucho.",
+    "frase": "Detuvieron a un familiar. No tenemos cómo pagar un abogado. Necesitamos ayuda ya.",
+    "a_la_otra_persona": false,
+    "entender": "Si pronto verá a un juez, di a qué hora. Si ya tiene abogado, llámalo ahora.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "Nombre y número de cédula de tu familiar, si los sabes",
+        "para_que": "Ayudan a identificarlo."
+      },
+      {
+        "documento": "Lugar, fecha y hora de la detención",
+        "para_que": "Ayudan a ubicarlo."
+      },
+      {
+        "documento": "Número del caso, si te lo dieron",
+        "para_que": "Facilita encontrar la información."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Llama ya, aunque te falten datos. Ten a mano lo que sepas.",
+    "si_no_sabe": "Está bien si no sabes todos los datos. Empieza por lo que sabes.",
+    "abogado": "Tu familiar necesita abogado. Si no puede pagarlo, pide a la Defensoría que le asigne uno gratis."
+  },
+  "tema:garantia": {
+    "caso": 29,
+    "empatia": "",
+    "frase": "Ya lo arreglaron y volvió a fallar. Quiero pedir el cambio o que me devuelvan la plata.",
+    "a_la_otra_persona": true,
+    "entender": "Puedes reclamar por escrito, por teléfono o en persona. Pide un papel o número que muestre cuándo reclamaste. Tienen 15 días hábiles para responder. Pide que te digan qué día se cumple ese plazo.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "La factura o el recibo de compra",
+        "para_que": "Muestra cuándo lo compraste."
+      },
+      {
+        "documento": "El papel de la garantía",
+        "para_que": "Indica cuánto tiempo te cubre."
+      },
+      {
+        "documento": "Los papeles de cada arreglo",
+        "para_que": "Muestran qué repararon y cuándo."
+      },
+      {
+        "documento": "Fotos o videos de la falla",
+        "para_que": "Ayudan a mostrar que sigue el problema."
+      },
+      {
+        "documento": "Copia o número de tu reclamo y la respuesta, si llegó",
+        "para_que": "Muestran qué pediste y cuándo."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Lleva lo que tengas. Si falta algo, igual pide ayuda.",
+    "si_no_sabe": "Si no encuentras la factura, pregunta qué otro papel sirve para mostrar la compra.",
+    "abogado": "Puedes reclamar en la tienda sin abogado. Si necesitas seguir, pregunta si hace falta uno."
+  },
+  "tema:custodia": {
+    "caso": 30,
+    "empatia": "",
+    "frase": "Quiero saber con quién vivirá mi hijo o hija y cómo vamos a cuidarlo.",
+    "a_la_otra_persona": false,
+    "entender": "En la cita pueden acordar con quién vivirá tu hijo o hija. También pueden decidir cuándo verá a su papá o a su mamá.",
+    "documentos": [
+      {
+        "documento": "Tu cédula",
+        "para_que": "Sirve para identificarte."
+      },
+      {
+        "documento": "El registro civil de nacimiento de tu hijo o hija",
+        "para_que": "Muestra quiénes son sus padres."
+      },
+      {
+        "documento": "Papeles del colegio y del médico",
+        "para_que": "Ayudan a explicar qué cuidados necesita."
+      },
+      {
+        "documento": "Una lista con los horarios de la semana",
+        "para_que": "Anota quién cuida a tu hijo o hija cada día."
+      }
+    ],
+    "papeles_opcionales": false,
+    "como_llevarlos": "Si hay peligro, pide ayuda sin esperar los papeles. Para la cita, lleva lo que tengas.",
+    "si_no_sabe": "Si dudas de la seguridad de tu hijo o hija, llama primero al 141.",
+    "abogado": "Si necesitas ir ante un juez, pregunta si hace falta abogado."
+  }
+}

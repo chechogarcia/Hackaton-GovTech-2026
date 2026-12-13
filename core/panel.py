@@ -1,11 +1,11 @@
-"""Datos del panel para entidades. Nada que salga de aquí describe a menos de 5 casos."""
+"""Datos del panel para entidades. Nada que salga de aquí describe a menos de 10 casos."""
 from collections import Counter
 from datetime import date, timedelta
 
 from core import db
 from core.auth_funcionarios import NACIONAL
 
-MINIMO = 5
+MINIMO = 10  # umbral pedido por los abogados del equipo
 OTROS = "Otros (agrupados)"
 
 
@@ -21,10 +21,10 @@ def consultar(region: str) -> list[dict]:
 
 
 def proteger(conteos: dict[str, int], otros: str = OTROS) -> dict[str, int]:
-    """Junta los grupos de menos de 5 en uno solo.
+    """Junta los grupos de menos de 10 en uno solo.
 
-    Si juntos tampoco llegan a 5, absorben el grupo visible más pequeño; así tampoco se
-    puede deducir el dato restando del total. Devuelve {} si no hay 5 casos en total.
+    Si juntos tampoco llegan a 10, absorben el grupo visible más pequeño; así tampoco se
+    puede deducir el dato restando del total. Devuelve {} si no hay 10 casos en total.
     """
     visibles = dict(sorted(conteos.items(), key=lambda x: (-x[1], x[0])))
     ocultos = [k for k, n in visibles.items() if n < MINIMO]
@@ -45,7 +45,7 @@ def por_campo(registros: list[dict], campo: str, vacio: str = "Sin dato") -> dic
 def por_dos_campos(
     registros: list[dict], mayor: str, menor: str, vacio: str = "Sin dato"
 ) -> list[tuple[str, str, int]]:
-    """Filas (mayor, menor, casos); lo que no llega a 5 sube al nivel mayor."""
+    """Filas (mayor, menor, casos); lo que no llega a 10 sube al nivel mayor."""
     salida = []
     for grupo, total in por_campo(registros, mayor, vacio).items():
         if grupo == OTROS:
@@ -57,7 +57,7 @@ def por_dos_campos(
 
 
 def tendencia(registros: list[dict]) -> tuple[str, dict[date, int]]:
-    """Casos por semana, o por mes si alguna semana no llega a 5. Vacío si tampoco alcanza."""
+    """Casos por semana, o por mes si alguna semana no llega a 10. Vacío si tampoco alcanza."""
     for periodo, inicio, siguiente in (
         ("semana", lambda d: d - timedelta(days=d.weekday()), lambda d: d + timedelta(days=7)),
         ("mes", lambda d: d.replace(day=1), lambda d: (d + timedelta(days=32)).replace(day=1)),

@@ -136,7 +136,7 @@ def mostrar_tendencia(registros: list[dict]) -> None:
 
 
 def filtrar(funcionario: dict, registros: list[dict]) -> list[dict]:
-    """Solo ofrece lugares con 5 casos o más."""
+    """Solo ofrece lugares con 10 casos o más."""
     nombres = divipola.departamentos()
     columnas = st.columns(2)
     if funcionario["region"] == auth.NACIONAL:

@@ -111,7 +111,7 @@ Reglas de privacidad (obligatorias):
 - **Nunca se guarda el relato**, ni en la base de datos ni en logs.
 - **El registro anónimo no tiene ningún vínculo con el pasaporte**: no guarda teléfono, id de usuario ni nada que permita unirlos.
 - El pasaporte tiene un botón **"Borrar mi pasaporte"** que elimina todos sus datos.
-- En el panel nunca se muestra un grupo con **menos de 5 casos**; si una combinación no llega a 5, se agrega al nivel superior (categoría o departamento).
+- En el panel nunca se muestra un grupo con **menos de 10 casos**; si una combinación no llega a 10, se agrega al nivel superior (categoría o departamento).
 - El panel muestra solo datos anónimos agregados. **Los funcionarios nunca ven pasaportes.**
 - Con voz: botón para escuchar el aviso de uso (gTTS).
 
@@ -223,6 +223,10 @@ Reglas de coincidencia:
 - Las claves de `condiciones` se derivan de la tabla; el intérprete extrae exactamente esas claves (`"desconocido"` si no se sabe).
 - Condición necesaria en `"desconocido"` → pregunta de aclaración.
 - Ninguna fila o varias filas con rutas distintas → remitir a una persona.
+
+**Guías:** `data/guias.json` acompaña a 23 rutas, 5 temas y 2 remisiones con una frase para pedir ayuda, para qué sirve cada papel y una explicación corta. Sale del paquete de 30 casos de los abogados (pendiente de aprobación). Nunca cambia la autoridad: si la guía y la tabla firmada difieren, manda la tabla.
+
+**Sin IA:** `flujo.sin_ia()` deja elegir el problema de una lista (`data/botones.json`) sin llamar al LLM. `core/privacidad.py` quita identificadores del relato antes de enviarlo. `data/politica_datos.md` debe describir solo lo que la app hace de verdad.
 
 Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
 

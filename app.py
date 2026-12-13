@@ -79,6 +79,7 @@ def mostrar_consentimiento() -> None:
         aviso = rutas.cargar("textos_legales")["aviso_uso"]
         st.write(aviso)
         ofrecer_escuchar(aviso)
+        st.page_link("paginas/tus_datos.py", label="Leer cómo cuidamos tus datos", icon="🔒")
     estadisticas, municipio = False, None
     if db.disponible():
         st.write(rutas.cargar("textos_legales")["estadisticas"])
@@ -92,8 +93,12 @@ def mostrar_consentimiento() -> None:
                 format_func=lambda m: f"{nombres[m]} ({divipola.departamentos()[m[:2]]})",
                 placeholder="Elige tu municipio",
             )
-    if st.button("Acepto y quiero empezar", type="primary", width="stretch"):
-        st.session_state.acepto_aviso = True
+    acepta = st.button("Acepto y quiero empezar", type="primary", width="stretch")
+    sin_ia = st.button("Elegir de una lista, sin inteligencia artificial", width="stretch")
+    if acepta or sin_ia:
+        st.session_state.acepto_aviso = acepta  # sin aceptar no se puede escribir un relato
+        if sin_ia:
+            st.session_state.resultado = flujo.sin_ia()
         st.session_state.acepto_estadisticas = estadisticas
         st.session_state.municipio_elegido = municipio
         st.rerun()
@@ -166,11 +171,22 @@ def mostrar_emergencia() -> None:
     )
 
 
+def salida_rapida() -> None:
+    """Cambia esta pestaña por otra página. La sesión se cierra y no queda nada en pantalla."""
+    st.html(
+        '<a href="https://www.google.com" target="_top" rel="noreferrer" style="display:block;'
+        "text-align:center;padding:.6rem;border-radius:.5rem;background:#B3261E;color:#fff;"
+        'font-weight:600;text-decoration:none">✖ Salir rápido de esta página</a>'
+    )
+
+
 def mostrar_pregunta(r: flujo.Resultado) -> None:
     p = r.pregunta
     st.subheader(p.texto)
     if p.ayuda:
         st.caption(p.ayuda)
+    if rutas.DESCONOCIDO in p.opciones:
+        st.caption(flujo.OPCIONAL)
     if p.opciones:
         for valor, etiqueta in p.opciones.items():
             st.button(
@@ -277,11 +293,42 @@ def mostrar_abogado(r: flujo.Resultado) -> None:
         datos = {**datos, "monto": valor}
         if valor and monto.leer(valor) is None:
             st.caption("No entendí el valor. Escríbelo en números. Por ejemplo: 3000000.")
-    st.write(monto.abogado(r.fila, datos))
+    st.write(flujo.abogado(r.fila, monto.abogado(r.fila, datos), flujo.guia(r)))
+
+
+def mostrar_frase(g: dict | None) -> None:
+    if not g or not g["frase"]:
+        return
+    titulo = "Puedes escribirle algo así, si es seguro" if g["a_la_otra_persona"] else "Al pedir ayuda, puedes decir"
+    st.markdown(f"**💬 {titulo}**\n\n> «{g['frase']}»")
+
+
+def mostrar_papeles(g: dict | None, de_la_ficha: list[str]) -> None:
+    """Primero la lista en lenguaje claro; los papeles de la ficha firmada nunca se pierden."""
+    if not g:
+        if de_la_ficha:
+            st.markdown("**Qué llevar**\n\n" + "\n".join(f"- {d}" for d in de_la_ficha))
+        return
+    st.markdown("**Qué llevar**")
+    if g["papeles_opcionales"] and de_la_ficha:
+        st.write(f"{'; '.join(d.rstrip('.') for d in de_la_ficha)}.")
+    st.write(g["como_llevarlos"])
+    st.markdown("\n".join(f"- **{d['documento']}.** {d['para_que']}" for d in g["documentos"]))
+    if de_la_ficha and not g["papeles_opcionales"]:
+        st.caption(f"Según tu caso, también pueden pedirte: {'; '.join(de_la_ficha)}.")
+    st.caption(g["si_no_sabe"])
+
+
+def mostrar_entender(g: dict | None) -> None:
+    if g and g["entender"]:
+        with st.expander("💡 Entender mejor"):
+            st.write(g["entender"])
 
 
 def mostrar_ruta(r: flujo.Resultado) -> None:
-    fila, texto = r.fila, r.explicacion or {}
+    fila, texto, guia = r.fila, r.explicacion or {}, flujo.guia(r)
+    if guia and guia["empatia"]:
+        st.write(guia["empatia"])
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
     acuerdo, competente = rutas.primero_acuerdo(fila), rutas.competente(fila)
     if fila.get("apoyo"):
@@ -303,6 +350,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if fila.get("prioridad") == "plazo":
         st.warning("**Puede haber un plazo corto.** Pide ayuda hoy.")
 
+    mostrar_frase(guia)
     st.markdown("**¿Por qué?**")
     if "por_que" in texto:
         st.write(texto["por_que"])
@@ -310,6 +358,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     with st.expander("Ver todas las normas y leer el texto"):
         st.caption(fila["norma"])
         st.write(fila["texto_norma"])
+    mostrar_entender(guia)
 
     st.markdown("**Qué hacer primero**" if acuerdo else "**Antes de ir**")
     if "antes" in texto:
@@ -319,8 +368,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     else:
         st.write(fila["requisito_previo"])
 
-    if fila["llevar"]:
-        st.markdown("**Qué llevar**\n\n" + "\n".join(f"- {d}" for d in fila["llevar"]))
+    mostrar_papeles(guia, fila["llevar"])
     if fila["canal_alternativo"] != "ninguno":
         st.markdown("**Sin salir de casa**")
         st.write(fila["canal_alternativo"])
@@ -351,7 +399,9 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
                 st.caption(m["fundamento"])
 
 
-def mostrar_tema(tema: dict) -> None:
+def mostrar_tema(tema: dict, guia: dict | None) -> None:
+    if guia and guia["empatia"]:
+        st.write(guia["empatia"])
     st.write(flujo.TEMA_SIN_RUTA)
     with st.container(border=True):
         st.markdown(f"**Entendimos:** {tema['nombre']}")
@@ -364,6 +414,18 @@ def mostrar_tema(tema: dict) -> None:
         if not tema["aprobada"]:
             st.caption("Información en revisión por los abogados del equipo.")
         st.link_button(f"📋 {tema['enlace']['nombre']}", tema["enlace"]["url"], width="stretch")
+    mostrar_guia(guia)
+
+
+def mostrar_guia(guia: dict | None) -> None:
+    """La guía completa, cuando no hay una ruta de la tabla."""
+    if not guia:
+        return
+    mostrar_frase(guia)
+    mostrar_entender(guia)
+    mostrar_papeles(guia, [])
+    st.markdown("**¿Necesitas abogado?**")
+    st.write(guia["abogado"])
 
 
 def mostrar_autolesion() -> None:
@@ -374,10 +436,13 @@ def mostrar_autolesion() -> None:
 
 def mostrar_remision(r: flujo.Resultado) -> None:
     st.subheader("Es mejor que hables con una persona")
+    guia = flujo.guia(r)
     if tema := flujo.tema(r):
-        mostrar_tema(tema)
+        mostrar_tema(tema, guia)
         st.markdown("**También te pueden ayudar**")
     else:
+        if guia and guia["empatia"]:
+            st.write(guia["empatia"])
         st.write(flujo.mensaje_remision(r.motivo))
     municipio = pedir_municipio(r)
     for p in rutas.cargar("remision")["personas"]:
@@ -391,6 +456,8 @@ def mostrar_remision(r: flujo.Resultado) -> None:
             )
             if p.get("enlace"):
                 st.link_button("📋 Página oficial", p["enlace"], width="stretch")
+    if not flujo.tema(r):
+        mostrar_guia(guia)
 
 
 def orientacion() -> None:
@@ -401,11 +468,11 @@ def orientacion() -> None:
             "No la uses para un caso real."
         )
 
-    if not st.session_state.get("acepto_aviso"):
+    resultado = st.session_state.get("resultado")
+    if not st.session_state.get("acepto_aviso") and resultado is None:
         mostrar_consentimiento()
         return
 
-    resultado = st.session_state.get("resultado")
     if resultado is None:
         mostrar_formulario()
     elif resultado.motivo == flujo.AUTOLESION:
@@ -416,6 +483,7 @@ def orientacion() -> None:
         if resultado.clasificacion and resultado.clasificacion.autolesion:
             mostrar_autolesion()
         if resultado.riesgo:
+            salida_rapida()
             mostrar_emergencia()
         {"pregunta": mostrar_pregunta, "ruta": mostrar_ruta, "remision": mostrar_remision}[
             resultado.tipo
@@ -430,6 +498,7 @@ st.navigation(
     [
         st.Page(orientacion, title="Orientación", icon="🚪", default=True),
         st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
+        st.Page("paginas/tus_datos.py", title="Tus datos", icon="🔒"),
         st.Page("paginas/panel_entidades.py", title="Panel para entidades", icon="📊"),
     ]
 ).run()

@@ -1,0 +1,15 @@
+{
+  "pregunta": "¿Sobre qué es tu problema?",
+  "peligro": "🚨 Estoy en peligro o hay violencia",
+  "categorias": {
+    "arriendo": "🏠 Un arriendo",
+    "deuda": "💵 Una deuda o un préstamo",
+    "cuota_alimentos": "🧒 La cuota de alimentos",
+    "convivencia": "🏘️ Un problema con un vecino",
+    "danos": "🔧 Un daño a mis cosas o a mí",
+    "familia": "🛡️ Violencia en la familia o un niño en peligro"
+  },
+  "otro": "Otro tema",
+  "pregunta_tema": "¿Se parece a alguno de estos temas?",
+  "ninguno": "Ninguno de estos"
+}

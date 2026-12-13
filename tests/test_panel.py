@@ -14,12 +14,12 @@ from core.interprete import Clasificacion
 from scripts import simular_registros
 
 
-def test_proteger_nunca_muestra_menos_de_5():
+def test_proteger_nunca_muestra_menos_de_10():
     azar = random.Random(1)
     for _ in range(2000):
-        conteos = {str(i): azar.randint(0, 12) for i in range(azar.randint(0, 6))}
+        conteos = {str(i): azar.randint(0, 25) for i in range(azar.randint(0, 6))}
         salida = panel.proteger(conteos)
-        assert all(n >= 5 for n in salida.values())
+        assert all(n >= 10 for n in salida.values())
         assert not salida or sum(salida.values()) == sum(conteos.values())
 
 
@@ -39,10 +39,10 @@ def test_tendencia_pasa_a_meses_si_hay_semanas_con_pocos():
         return [{"fecha": dia}] * n
 
     lunes = date(2026, 10, 5)
-    semanas = [f for i in range(3) for f in casos(lunes + timedelta(weeks=i), 6)]
+    semanas = [f for i in range(3) for f in casos(lunes + timedelta(weeks=i), 12)]
     assert panel.tendencia(semanas)[0] == "semana"
-    meses = casos(lunes, 6) + casos(lunes + timedelta(weeks=1), 2) + casos(date(2026, 11, 3), 7)
-    assert panel.tendencia(meses) == ("mes", {date(2026, 10, 1): 8, date(2026, 11, 1): 7})
+    meses = casos(lunes, 11) + casos(lunes + timedelta(weeks=1), 2) + casos(date(2026, 11, 3), 12)
+    assert panel.tendencia(meses) == ("mes", {date(2026, 10, 1): 13, date(2026, 11, 1): 12})
     assert panel.tendencia(casos(lunes, 3)) == ("", {})
 
 
