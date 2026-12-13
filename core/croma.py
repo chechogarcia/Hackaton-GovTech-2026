@@ -3,6 +3,7 @@
 Documentación: https://docs.usecroma.com/es/guides/colombia/rama-judicial
 Cada consulta en vivo cuesta 10 créditos; quien llama guarda la respuesta en caché.
 """
+import re
 import time
 
 import requests
@@ -11,6 +12,13 @@ from core import config
 
 URL = "https://api.croma.run/co/rama-judicial/cases-by-radicado/v1"
 MAX_ACTUACIONES = 10
+# Cédulas y NIT: con puntos (12.345.678) o precedidos por el tipo de documento.
+DOCUMENTO = re.compile(
+    r"\b\d{1,3}(?:\.\d{3}){2,3}(?:-\d)?\b"
+    r"|(?<=\bCC)[\s.:#]*\d{5,11}\b"
+    r"|(?:(?<=\bC\.C)|(?<=\bNIT)|(?<=\bCEDULA)|(?<=\bCÉDULA))[\s.:#]*\d{5,11}(?:-\d)?\b",
+    re.IGNORECASE,
+)
 
 
 class ErrorCroma(Exception):
@@ -47,6 +55,11 @@ def consultar_radicado(radicado: str, actualizar: bool = False) -> dict:
         raise ErrorCroma("Respuesta con un formato inesperado") from None
 
 
+def _limpiar(nota: str | None) -> str | None:
+    """Las notas son texto libre del despacho: oculta los documentos (puede haber nombres)."""
+    return " ".join(DOCUMENTO.sub(" [documento oculto]", nota).split()) if nota else None
+
+
 def _resumir(datos: dict) -> dict:
     casos = datos.get("cases") or []
     caso = {**(casos[0] if casos else {}), **(datos.get("primary_case") or {})}
@@ -62,7 +75,7 @@ def _resumir(datos: dict) -> dict:
         "tipo": caso.get("proceeding_type") or caso.get("proceeding_class"),
         "ultima_actuacion": caso.get("last_action_date"),
         "actuaciones": [
-            {"fecha": a.get("action_date"), "tipo": a.get("action_type"), "nota": a.get("note")}
+            {"fecha": a.get("action_date"), "tipo": a.get("action_type"), "nota": _limpiar(a.get("note"))}
             for a in actuaciones[:MAX_ACTUACIONES]
         ],
     }

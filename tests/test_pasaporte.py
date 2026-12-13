@@ -54,6 +54,21 @@ def test_croma_resume_sin_las_partes(monkeypatch):
     assert "SECRETA" not in repr(r)
 
 
+@pytest.mark.parametrize("nota", [
+    "A PERSONA CC 12.345.678. ARCHIVO", "A PERSONA C.C. 12345678 ARCHIVO", "cc12345678", "NIT: 900123456-1",
+    "CEDULA No 1.012.345.678", "cédula 1012345678",
+])
+def test_croma_oculta_documentos(nota):
+    limpia = croma._limpiar(nota)
+    assert "[documento oculto]" in limpia and "345" not in limpia and "900" not in limpia
+
+
+def test_croma_conserva_fechas_y_numeros_utiles():
+    nota = "15/11/2018. SALA 901. CUI 110016000017201803277 NI 318654 CAJA # 20451"
+    assert croma._limpiar(nota) == nota
+    assert croma._limpiar(None) is None
+
+
 def test_croma_no_encontrado_y_errores(monkeypatch):
     vacio = {"found": False, "cases": [], "primary_case": None, "actions": []}
     simular_croma(monkeypatch, Respuesta(200, vacio), Respuesta(401), Respuesta(200, None))
