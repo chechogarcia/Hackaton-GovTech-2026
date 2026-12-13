@@ -6,6 +6,7 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 
 from core import db, divipola, documentos, flujo, kapso, monto, papeles, pasaporte, registro, rutas, ubicacion, voz
+from web import puente
 
 log = logging.getLogger(__name__)
 
@@ -593,6 +594,7 @@ st.navigation(
         st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
         st.Page("paginas/peticion.py", title="Pedir a una entidad", icon="✉️"),
         st.Page("paginas/tus_datos.py", title="Tus datos", icon="🔒"),
-        st.Page("paginas/panel_entidades.py", title="Panel para entidades", icon="📊"),
+        # La web nueva (web/): el panel se rehízo desde cero. El anterior sigue en paginas/.
+        st.Page(puente.mostrar_portal, title="Panel para entidades", icon="📊", url_path="panel_entidades"),
     ]
 ).run()

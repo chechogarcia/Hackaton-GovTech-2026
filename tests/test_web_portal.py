@@ -326,3 +326,10 @@ def test_pocos_casos_no_muestra_cifras(base, estado):
     assert v["cifras"] == [] and v["bloques"] == []
     assert v["filtros"]["departamentos"] == [] and v["filtros"]["municipios"] == []
     assert divipola.departamentos()["11"] == "Bogotá D.C."
+
+
+def test_etiquetas_con_tildes():
+    from web import portal as modulo
+    assert modulo.etiqueta("danos") == "Daños"
+    assert modulo.etiqueta("restitucion_otras_causales") == "Restitución otras causales"
+    assert modulo.etiqueta("no_se") == modulo.SIN_CATEGORIA

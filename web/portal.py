@@ -55,8 +55,20 @@ TERMINADA = "portal_sesion_terminada"
 
 # --- Etiquetas (las mismas de la página anterior) ---------------------------------------
 
+# Solo para mostrar: los ids de rutas.json no llevan tildes ni eñes.
+TILDES = {
+    "conyuge": "cónyuge", "conyuges": "cónyuges", "danos": "daños", "deposito": "depósito",
+    "disminucion": "disminución", "exoneracion": "exoneración", "filtracion": "filtración",
+    "garantia": "garantía", "impugnacion": "impugnación", "ocupacion": "ocupación",
+    "perturbacion": "perturbación", "proteccion": "protección", "renovacion": "renovación",
+    "restitucion": "restitución", "terminacion": "terminación", "titulos": "títulos",
+}
+
+
 def etiqueta(valor: str) -> str:
-    return SIN_CATEGORIA if valor == NO_SE else valor.replace("_", " ").capitalize()
+    if valor == NO_SE:
+        return SIN_CATEGORIA
+    return " ".join(TILDES.get(p, p) for p in valor.split("_")).capitalize()
 
 
 def etiqueta_sugerida(valor: str | None, areas: dict | None = None) -> str:
