@@ -354,7 +354,7 @@ def revisar_papeles(r: flujo.Resultado) -> None:
         if not faltan:
             st.success(t["completo"])
             return
-        st.markdown(f"**{t['faltan']} {len(faltan)} de {len(nombres)}**")
+        st.markdown(f"**{t['falta' if len(faltan) == 1 else 'faltan']} {len(faltan)} de {len(nombres)}**")
         for i, p in enumerate(faltan):
             with st.container(border=True):
                 st.markdown(f"**{p['nombre']}**  \n_{p['etiqueta']}_")

@@ -72,6 +72,12 @@ def test_recorrido_en_la_web(todos):
     assert len(pedir) == (0 if todos else 1)
     assert ("Te faltan 4 de 5" in " ".join(m.value for m in at.markdown)) != todos
     if pedir:
+        for x in casillas[1:]:  # deja sin marcar solo el que se pide
+            if "acuerdo" not in x.label:
+                at.checkbox(key=x.key).check()
+        next(b for b in at.button if b.label == "Ver qué me falta").click().run()
+        assert "Te falta 1 de 5" in " ".join(m.value for m in at.markdown)
+        pedir = [b for b in at.button if "Pedir este papel" in b.label]
         pedir[0].click().run()
         assert not at.exception and at.session_state.pet_paso == "entidad"
         assert "Quién tiene el papel" in " ".join(i.value for i in at.info)
