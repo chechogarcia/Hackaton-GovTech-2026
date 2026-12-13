@@ -53,7 +53,7 @@ const PERIODOS = {
 
 // ---------- Estado ----------
 let raiz, lienzo, titulo, chip, sub, alcance, barraPestanas, contenido, zonaMapa, globo, avisoLateral, usuario, botonOir;
-let barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null;
+let barraMetricas, escenario, marcoMapa, fichaMapa, chipFuente, mapaEstado = null, mapaNivel = null, mapaPendiente = null;
 let ctx = null;
 let vista = null; // 'consultas' | 'zonas' | 'guia'
 let pestana = 'resumen';
@@ -134,7 +134,10 @@ function construir(contenedor) {
   lienzo = h('div', { class: 'lienzo' }, cabeza, barraPestanas, barraMetricas, contenido, zonaMapa);
   window.addEventListener('message', (e) => {
     if (!marcoMapa || e.source !== marcoMapa.contentWindow || !e.data || e.data.tipo !== 'cercania-mapa') return;
-    if (e.data.evento === 'estado') { mapaEstado = e.data.estado; pintarMapa(); }
+    if (e.data.evento === 'estado') {
+      mapaEstado = e.data.estado; pintarMapa();
+      if (mapaPendiente) { mandarMapa('pieza', mapaPendiente); mapaPendiente = null; }
+    }
     else if (e.data.evento === 'sobre') marcarFila(e.data.pieza);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vista === 'zonas') mandarMapa('atras'); });
@@ -185,6 +188,7 @@ function pintar() {
     contenido.replaceChildren(h('p', { class: 'solo-lector' }, 'Mapa de Colombia por departamento y municipio, con datos oficiales de 2025. La ficha de al lado dice las cifras del lugar elegido.'));
     contenido.removeAttribute('data-leer');
     asegurarMapa();
+    if (mapaEstado) pintarMapa();
     return;
   }
   if (vista === 'guia') {
@@ -300,7 +304,7 @@ function fichaDelMapa(m) {
   const stats = h('dl', { class: `ficha-mapa__stats${f.stats.length > 4 ? ' ficha-mapa__stats--largo' : ''}` },
     ...f.stats.map((x) => h('div', { class: x.alerta ? 'alerta' : null }, h('dt', {}, x.nombre), h('dd', { class: 'num' }, x.valor))));
 
-  const partes = [cabeza, repartoMapa(m), stats];
+  const partes = [cabeza, consultasDelDepto(m), repartoMapa(m), stats].filter(Boolean);
   if (f.nota) partes.push(h('p', { class: 'nota-t ficha-mapa__nota' }, f.nota));
   if (f.lista) {
     const lista = h('ol', { class: 'ranking' }, ...f.lista.map((x, i) => {
@@ -362,6 +366,48 @@ function marcarFila(pieza) {
     const rb = b.getBoundingClientRect(), rc = caja.getBoundingClientRect();
     if (rb.top < rc.top + 40 || rb.bottom > rc.bottom) caja.scrollTo({ top: caja.scrollTop + rb.top - rc.top - rc.height / 2 + rb.height / 2, behavior: reducido ? 'instant' : 'smooth' });
   }
+}
+
+function nombreDepto(d) {
+  const fl = d.filtros || {};
+  if (!fl.departamento) return null;
+  return fl.departamentos ? ((fl.departamentos.find((x) => x.valor === fl.departamento) || {}).nombre || null) : fl.departamento_fijo;
+}
+
+/** Del tablero al mapa: abre las zonas calientes en el departamento que se está mirando. */
+function verEnMapa(codigo) {
+  const pieza = codigo && codigo !== 'nacional' ? `dpto:${codigo}` : null;
+  irA('zonas');
+  if (!pieza) return;
+  if (mapaEstado) mandarMapa('pieza', pieza); else mapaPendiente = pieza;
+}
+
+/** Del mapa al tablero: las consultas de cercanIA en ese departamento, si el funcionario puede verlas. */
+function consultasDelDepto(m) {
+  const d = ultimo;
+  if (m.nivel === 'pais' || !m.dpto) return null;
+  const nombre = m.ruta[1].nombre;
+  if (d.pantalla !== 'panel') {
+    const b = h('button', { type: 'button', class: 'cruce-mapa__enlace' }, ico('candado'), 'Entra para ver las consultas de cercanIA aquí');
+    b.addEventListener('click', () => irA('consultas'));
+    return h('div', { class: 'cruce-mapa' }, b);
+  }
+  const fl = d.filtros || {};
+  const puede = fl.departamentos ? fl.departamentos.some((x) => x.valor === m.dpto) : fl.departamento === m.dpto;
+  if (!puede) {
+    return h('div', { class: 'cruce-mapa' }, h('p', { class: 'nota-t' },
+      fl.departamentos ? `Todavía no hay 10 consultas de cercanIA en ${nombre}: no se muestran para proteger a las personas.` : `Tu usuario ve las consultas de ${fl.departamento_fijo || 'tu región'}.`));
+  }
+  const b = h('button', { type: 'button', class: 'cruce-mapa__enlace' }, ico('tablero'), `Ver las consultas de ${nombre} en cercanIA`, ico('flecha'));
+  b.addEventListener('click', () => {
+    pestana = 'resumen';
+    irA('consultas');
+    if (fl.departamentos && fl.departamento !== m.dpto) {
+      lienzo.classList.add('cargando');
+      ctx.enviar('portal.filtrar', { departamento: m.dpto, municipio: null }).finally(() => lienzo.classList.remove('cargando'));
+    }
+  });
+  return h('div', { class: 'cruce-mapa' }, b);
 }
 
 function pintarAlcance(d) {
@@ -517,7 +563,7 @@ function vistaTerritorio(d, m) {
     h('div', {},
       h('h2', {}, 'Crúzalo con las zonas calientes'),
       h('p', { class: 'nota-t' }, 'El mapa muestra, con datos oficiales de 2025, dónde hay más demanda de justicia y la ayuda queda más lejos. Úsalo junto a estas consultas para decidir dónde abrir una casa de justicia o llevar una jornada.')),
-    botonT('Ver zonas calientes', 'flecha', () => irA('zonas'), 'secundario'));
+    botonT(nombreDepto(d) ? `Ver ${nombreDepto(d)} en el mapa` : 'Ver zonas calientes', 'flecha', () => verEnMapa((d.filtros || {}).departamento), 'secundario'));
   if (!b || !(b.filas || []).length) {
     return h('div', { class: 'rejilla' },
       estado('pin', d.filtros && d.filtros.municipio

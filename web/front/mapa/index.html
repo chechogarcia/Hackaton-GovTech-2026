@@ -616,7 +616,7 @@ function estadoMapa() {
       stats: STATS.map(([k, n]) => ({ nombre: n, valor: fmtV(k, m.v[k]), alerta: P75[k] != null && m.v[k] != null && m.v[k] >= P75[k] && m.v[k] > 0 })) };
   }
   return { nivel, metrica, metricas: Object.entries(METRICAS).map(([id, X]) => ({ id, corto: X.corto, largo: X.largo, desc: X.desc })),
-    ruta, ficha, reparto: repartoMpios(), rampa: PARADAS.map(hex), fuente: datos.fuente };
+    ruta, ficha, reparto: repartoMpios(), rampa: PARADAS.map(hex), fuente: datos.fuente, dpto: dptoActual ? dptoActual.id : null };
 }
 function resaltar(clave) {
   const [tipo, id] = (clave || ':').split(':');
