@@ -5,7 +5,7 @@ import psycopg
 import streamlit as st
 from psycopg_pool import PoolTimeout
 
-from core import db, divipola, documentos, flujo, kapso, monto, pasaporte, registro, rutas, ubicacion, voz
+from core import db, divipola, documentos, flujo, kapso, monto, papeles, pasaporte, registro, rutas, ubicacion, voz
 
 log = logging.getLogger(__name__)
 
@@ -18,6 +18,7 @@ def volver_a_empezar() -> None:
     st.session_state.pop("resultado", None)
     st.session_state.pop("aviso_voz", None)
     st.session_state.pop("hechos_documento", None)
+    st.session_state.pop("papeles_que_tiene", None)
 
 
 def guardar_resultado(r: flujo.Resultado) -> None:
@@ -325,6 +326,47 @@ def mostrar_papeles(g: dict | None, de_la_ficha: list[str]) -> None:
     st.caption(g["si_no_sabe"])
 
 
+def pedir_papel(papel: dict) -> None:
+    """Abre la petición con el papel ya escrito. La persona dice qué entidad lo tiene."""
+    s = st.session_state
+    s.pet, s.pet_paso, s.pet_pista = papeles.empezar_peticion(papel, s.get("pet")), "entidad", papel["quien"]
+    for clave in ("pet_aprobada", "pet_entregada", "pet_guardada"):
+        s.pop(clave, None)
+    st.switch_page("paginas/peticion.py")
+
+
+def revisar_papeles(r: flujo.Resultado) -> None:
+    nombres = papeles.lista(r)
+    if not nombres:
+        return
+    d = papeles.datos()
+    t, tiene = d["textos"], st.session_state.get("papeles_que_tiene")
+    with st.expander(t["titulo"], expanded=tiene is not None):
+        st.write(t["explica"])
+        with st.form("papeles", border=False):
+            marcados = {n for n in nombres if st.checkbox(n[:1].upper() + n[1:], value=n in (tiene or ()), key=f"papel_{n}")}
+            if st.form_submit_button(t["boton"], width="stretch"):
+                st.session_state.papeles_que_tiene = tiene = marcados
+        if tiene is None:
+            return
+        faltan = papeles.faltantes(nombres, tiene)
+        if not faltan:
+            st.success(t["completo"])
+            return
+        st.markdown(f"**{t['faltan']} {len(faltan)} de {len(nombres)}**")
+        for i, p in enumerate(faltan):
+            with st.container(border=True):
+                st.markdown(f"**{p['nombre']}**  \n_{p['etiqueta']}_")
+                if p["quien"]:
+                    st.write(f"**{t['quien']}:** {p['quien']}")
+                st.write(p["como"])
+                if p["pedido"] and st.button(f"✉️ {t['pedir']}", key=f"pedir_papel_{i}", width="stretch"):
+                    pedir_papel(p)
+        st.info(t["no_esperes"])
+        if not d["aprobada"]:
+            st.caption(t["revision"])
+
+
 def mostrar_entender(g: dict | None) -> None:
     if g and g["entender"]:
         with st.expander("💡 Entender mejor"):
@@ -376,6 +418,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
         st.write(fila["requisito_previo"])
 
     mostrar_papeles(guia, fila["llevar"])
+    revisar_papeles(r)
     if fila["canal_alternativo"] != "ninguno":
         st.markdown("**Sin salir de casa**")
         st.write(fila["canal_alternativo"])
