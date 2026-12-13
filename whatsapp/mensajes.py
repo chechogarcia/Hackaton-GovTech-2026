@@ -153,17 +153,51 @@ def _remision_hablada(r: Resultado) -> str:
     return "\n".join(p for p in [*partes, PIE] if p)
 
 
+def sedes(entidad: str, municipio: str, datos: dict) -> str:
+    """La sede que más conviene, completa, y las otras en una línea."""
+    elegidas = ubicacion.mejores(entidad, municipio, datos)
+    if not elegidas:
+        return ""
+    mejor, *otras = elegidas
+    partes = [
+        "⭐ *La opción que más te conviene*",
+        f"*{mejor['nombre']}*",
+        f"{mejor['motivo']}." if mejor["motivo"] else "",
+        *ubicacion.detalles(mejor),
+        *(f"{t.rstrip('.')}." for t in (mejor["servicio"], mejor["limites"], mejor["nota"]) if t),
+        ubicacion.llegar_a(mejor),
+        f"Página oficial: {mejor['enlace']}" if mejor.get("enlace") else f"Fuente: {mejor['fuente']}",
+        "\n*Otras opciones*" if otras else "",
+        *(
+            f"• *{s['nombre']}*: {'. '.join(x[2:] for x in ubicacion.detalles(s))}"
+            + (f". {s['motivo']}" if s.get("km") else "")
+            for s in otras
+        ),
+    ]
+    return "\n".join(p for p in partes if p)
+
+
+def pedir_lugar(r: Resultado) -> str:
+    """Invita a decir el municipio o la localidad cuando hace falta para elegir la sede."""
+    if r.tipo != "ruta" or not r.clasificacion:
+        return ""
+    datos = r.clasificacion.datos
+    falta = ubicacion.falta_lugar(ubicacion.lugar(r.fila), datos.get("municipio", ""), datos)
+    if falta == "localidad":
+        return "📍 ¿En qué *localidad* de Bogotá estás? Escríbela y te digo cuál sede te queda más cerca."
+    if falta == "municipio":
+        return (
+            "📍 ¿En qué *municipio* estás? Si estás en Bogotá, escribe tu *localidad*. "
+            "Te digo cuál sede te conviene más."
+        )
+    return ""
+
+
 def _ruta(r: Resultado, municipio: str) -> str:
     fila, texto, datos = r.fila, r.explicacion or {}, r.clasificacion.datos
     abogado = monto.abogado(fila, datos)
     acuerdo, lugar = rutas.primero_acuerdo(fila), ubicacion.lugar(fila)
     directorio, encuentro = ubicacion.directorio(lugar), rutas.encuentro(fila)
-    sedes = "\n\n".join(
-        f"📍 *{s['nombre']}*\n{s['direccion']}\n🕒 {s['horario']}\n📞 {s['telefono']}\n"
-        + ubicacion.como_llegar(s["nombre"], s["municipio"], s["direccion"])
-        + f"\nPágina oficial: {s['fuente']}"
-        for s in ubicacion.sedes(fila, municipio, datos)
-    )
     competente, apoyo = rutas.competente(fila), fila.get("apoyo")
     puerta = "Si no funciona, acude a" if acuerdo else "Empieza por" if competente else "Puedes acudir a"
     resuelve = f"⚖️ *Autoridad competente* (quien resuelve el asunto):\n{competente}" if competente else ""
@@ -186,7 +220,7 @@ def _ruta(r: Resultado, municipio: str) -> str:
         f"*Sin salir de casa*\n{fila['canal_alternativo']}"
         if fila["canal_alternativo"] != "ninguno"
         else "",
-        sedes,
+        sedes(lugar, municipio, datos),
         f"*Cómo llegar: {lugar}*\n{ubicacion.como_llegar(lugar, municipio)}\n"
         + (f"{directorio['nombre']}: {directorio['url']}\n" if directorio else "")
         + "Confirma la dirección y el horario antes de ir."

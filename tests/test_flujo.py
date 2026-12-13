@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from core import config, flujo, interprete, llm, monto, rutas, ubicacion, validador
+from core import config, divipola, flujo, interprete, llm, monto, rutas, ubicacion, validador
 from core.config import RAIZ
 from core.interprete import Clasificacion
 from whatsapp import mensajes
@@ -277,14 +277,67 @@ def test_senales_van_en_el_esquema_y_no_se_preguntan(tabla_reglas):
 
 
 # --- Apoyos de la tabla: sedes, abogado y aviso de seguridad (tabla real) ---
-def test_sedes_solo_en_su_municipio():
+CONSULTORIO, CASA = "Consultorio jurídico universitario", "Casa de Justicia"
+CENTRO = "Centro de conciliación en derecho de una entidad pública"
+
+
+def test_todas_las_entidades_de_la_tabla_tienen_sedes():
     reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
-    fila = next(f for f in reales if f["id"] == "civ_deu_005")
-    assert all(s["direccion"] and s["fuente"] for s in ubicacion.sedes(fila, "Bogotá D.C."))
-    assert ubicacion.sedes(fila, "bogota") and not ubicacion.sedes(fila, "Medellín")
-    assert not ubicacion.sedes(fila, rutas.DESCONOCIDO)
-    cerca = {s["direccion"] for s in ubicacion.sedes(fila, "Bosa", {"monto": "3 millones"})}
-    assert {s["direccion"] for s in ubicacion.sedes(fila, "Bosa", {"monto": "100 millones"})} < cerca
+    lugares = {ubicacion.lugar(f) for f in reales} - {""}
+    # En insolvencia no todo centro está autorizado: no se sugiere ninguno.
+    sin_sede = {x for x in lugares if not ubicacion.mejores(x, "Bogotá")}
+    assert not {x for x in sin_sede if "insolvencia" not in x}
+
+
+def test_la_sede_depende_de_la_localidad():
+    nombres = {
+        x: [s["nombre"] for s in ubicacion.mejores(CONSULTORIO, "Bogotá", {"localidad": x})]
+        for x in ("Suba", "Bosa", "Usaquén", "Teusaquillo")
+    }
+    assert len({n[0] for n in nombres.values()}) >= 3
+    assert all(len(set(n)) == 3 for n in nombres.values())
+    for x in ("Suba", "Kennedy", "Usme", "Fontibón"):
+        mejor = ubicacion.mejores(CASA, x)[0]
+        assert x in mejor["motivo"] and mejor["municipio"].startswith("Bogotá")
+
+
+def test_las_sedes_confirmadas_reemplazan_a_las_del_directorio():
+    bosa = [s["direccion"] for s in ubicacion.mejores(CASA, "Bosa")]
+    assert "Carrera 81D No. 59A-59 Sur" in bosa and not any("81 A" in d for d in bosa)
+
+
+def test_por_el_valor_no_sugiere_centros_universitarios():
+    for m in ("3 millones", "200 millones"):
+        tipos = {s["tipo"] for s in ubicacion.mejores(CONSULTORIO, "Medellín", {"monto": m})}
+        assert ("consultorio_juridico" in tipos) == (m == "3 millones")
+    assert ubicacion.mejores(CENTRO, "Bogotá", {"monto": "200 millones"})
+
+
+def test_sin_sede_en_el_municipio_da_la_mas_cercana_y_una_local():
+    sedes = ubicacion.mejores(CONSULTORIO, "El Encanto")
+    assert sedes[0]["km"] > 0 and "línea recta" in sedes[0]["motivo"]
+    quibdo = ubicacion.mejores("Comisaría de Familia", "Quibdó")  # no tiene comisaría registrada
+    assert quibdo[0]["km"] > 0 and quibdo[1]["tipo"] == "comisaria_familia_por_confirmar"
+
+
+def test_todos_los_municipios_tienen_a_donde_ir():
+    assert len(divipola.municipios()) == 1122
+    for codigo, nombre in list(divipola.municipios().items())[::25]:
+        lugar = f"{nombre} {divipola.departamentos()[codigo[:2]]}"
+        for entidad in (CONSULTORIO, CASA, CENTRO, "Comisaría de Familia", "Centro zonal del ICBF"):
+            assert ubicacion.mejores(entidad, lugar), (lugar, entidad)
+
+
+def test_localidades_y_nombres_repetidos():
+    assert divipola.localidad_en("quiero que me suba el sueldo, vivo en Bogotá") is None
+    assert divipola.localidad_en("vivo en Suba, Bogotá") == "Suba"
+    assert divipola.codigo_municipio("Armenia") == "63001"
+    assert divipola.codigo_municipio("Ciudad Bolívar") == divipola.BOGOTA
+    assert divipola.codigo_municipio("Ciudad Bolívar, Antioquia") == "05101"
+    assert ubicacion.falta_lugar(CASA, "desconocido") == "municipio"
+    assert ubicacion.falta_lugar(CASA, "Bogotá") == "localidad"
+    assert not ubicacion.falta_lugar(CASA, "Bogotá", {"localidad": "Suba"})
+    assert not ubicacion.falta_lugar("Línea de emergencias 123", "")
 
 
 def test_aviso_de_seguridad_solo_si_hay_encuentro():
@@ -296,10 +349,11 @@ def test_aviso_de_seguridad_solo_si_hay_encuentro():
 def test_whatsapp_muestra_sedes_abogado_y_seguridad():
     reales = json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))
     fila = next(f for f in reales if f["id"] == "civ_deu_005")
-    c = Clasificacion("deuda", fila["subcategoria"], "alta", False, {"municipio": "Bogotá"})
+    c = Clasificacion("deuda", fila["subcategoria"], "alta", False, {"municipio": "Bogotá", "localidad": "Teusaquillo"})
     texto = mensajes.resultado(flujo.Resultado("ruta", False, c, fila=fila))
     assert "¿Puedes hablar con esa persona sin peligro?" in texto and "¿Necesitas abogado?" in texto
-    assert "Calle 20 No. 7-17" in texto and "travelmode=transit" in texto
+    assert "La opción que más te conviene" in texto and "Otras opciones" in texto
+    assert "travelmode=transit" in texto and "Teusaquillo" in texto
 
 
 # --- Monto: la persona dice cuánto dinero es y el código hace la cuenta ---

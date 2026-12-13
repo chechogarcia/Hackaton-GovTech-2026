@@ -71,6 +71,16 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 **Si la persona habla de hacerse daño,** la app no muestra ninguna ruta legal, solo las líneas 106 y 123, y no guarda esa consulta en las estadísticas ni en el pasaporte.
 
+## Cómo elige la sede
+
+La app no manda a todo el mundo al mismo sitio. El código (no la IA) compara 4.274 lugares gratuitos de los 1.122 municipios del país, tomados de datos abiertos de MinJusticia, ICBF, MinTIC, MEN y la Defensoría, y reunidos por los abogados del equipo. Elige en este orden:
+
+1. El **tipo de entidad** que pide la ruta. Por el valor del caso, descarta los centros que no pueden atenderlo.
+2. La **cercanía**. En Bogotá usa la localidad y estima la ubicación con la calle y la carrera, con un error típico de 0,8 km. Nunca usa el GPS.
+3. El **horario**: prefiere las sedes que atienden más días u horas.
+
+Muestra la mejor opción con su motivo y hasta dos alternativas. Si en el municipio no hay esa entidad, muestra la más cercana y una entidad local que también orienta.
+
 ## Resultados de la evaluación
 
 `scripts/evaluar.py` corre los relatos de [`data/casos.csv`](data/casos.csv) con el flujo y los modelos reales. Resultado del 13 de diciembre de 2026:
@@ -114,7 +124,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 
 - **WhatsApp funciona con el número de pruebas de Kapso.** Cada celular se registra antes a mano, así que el público no puede escribirle directamente. La web ofrece la misma orientación, sin registro.
 - Cubre arriendo, deudas, cuota de alimentos, convivencia, daños y protección frente a la violencia en la familia. Para otros temas (trabajo, salud, consumo, servicios públicos, centrales de riesgo, custodia, divorcio, herencias, estafas y comparendos, entre otros) da una orientación breve tomada de las fichas de los abogados ([`data/temas.json`](data/temas.json)) y remite a una persona. El resto se remite directamente.
-- Solo muestra dirección, horario y teléfono de cuatro sedes de Bogotá, confirmadas en sus páginas oficiales ([`data/sedes.json`](data/sedes.json)). En los demás casos abre una búsqueda en Google Maps y enlaza los directorios oficiales.
+- Las direcciones, los horarios y los teléfonos vienen de directorios oficiales, pero algunos pueden estar desactualizados y menos de la mitad publica su horario. Por eso la app pide confirmar antes de ir. Cuatro sedes de Bogotá se confirmaron en su página oficial ([`data/sedes.json`](data/sedes.json)).
 - En WhatsApp, quien manda una nota de voz recibe el texto completo y un audio con lo esencial. El audio lo genera gTTS, un servicio de Google que recibe el texto de la respuesta, nunca el relato ni el teléfono.
 
 ## Tecnología

@@ -5,7 +5,7 @@ El relato solo existe durante `iniciar`: no se guarda en el estado ni en logs.
 import logging
 from dataclasses import dataclass, field
 
-from core import interprete, monto, redactor, rutas, validador, verificador
+from core import divipola, interprete, monto, redactor, rutas, validador, verificador
 from core.interprete import Clasificacion
 from core.llm import ErrorLLM
 from core.texto import normalizar
@@ -77,6 +77,9 @@ def iniciar(relato: str) -> Resultado:
         motivo = AUTOLESION if interprete.dice_autolesion(relato) else "error_tecnico"
         return Resultado("remision", riesgo=alerta, motivo=motivo)
     c.autolesion = c.autolesion or interprete.dice_autolesion(relato)
+    if divipola.codigo_municipio(c.datos.get("municipio")) == divipola.BOGOTA:
+        if localidad := divipola.localidad_en(relato):
+            c.datos["localidad"] = localidad  # para elegir la sede más cercana
     proteccion = rutas.de_proteccion(c.datos) is not None
     c.riesgo = c.riesgo or alerta or proteccion or c.autolesion
     if proteccion or interprete.hay_alerta(relato, accidentes=False):

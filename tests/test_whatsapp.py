@@ -7,7 +7,9 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from core import db, kapso, llm, pasaporte, registro
+from core import db, flujo, kapso, llm, pasaporte, registro, rutas
+from core.config import RAIZ
+from core.interprete import Clasificacion
 from whatsapp import bot, conversacion, mensajes
 
 TEL = "+573000000000"
@@ -232,3 +234,23 @@ def test_el_codigo_llega_por_whatsapp_y_no_se_ve(monkeypatch):
     assert enviados[0][0] == TEL and "482913" in enviados[0][1]
     assert not at.exception and "codigo_demo" not in at.session_state
     assert "482913" not in " ".join(e.value for t in ("info", "markdown", "warning") for e in at.get(t))
+
+
+def test_dice_su_localidad_y_recibe_la_sede_mas_cercana(bot_listo, monkeypatch):
+    fila = next(f for f in _rutas_reales() if f["id"] == "pol_con_004")
+    datos = {"municipio": "desconocido"}
+    c = Clasificacion("convivencia", fila["subcategoria"], "alta", False, datos)
+    monkeypatch.setattr(flujo, "iniciar", lambda relato: flujo.Resultado("ruta", False, c, fila=fila))
+    monkeypatch.setattr(rutas, "rutas", lambda: [fila])
+    decir("hola"), decir("sí")
+    assert "En qué *municipio*" in decir("mi vecino hace mucho ruido")
+    r = decir("Bogotá")
+    assert "La opción que más te conviene" in r and "En qué *localidad*" in r
+    r = decir("Suba")
+    assert "Queda en Suba" in r and "Estadísticas" in r and "¿En qué" not in r
+    assert "Responde *SÍ* o *NO*" in decir("cualquier cosa")
+    assert "Mi pasaporte" in decir("no")
+
+
+def _rutas_reales():
+    return json.loads((RAIZ / "data" / "rutas.json").read_text(encoding="utf-8"))

@@ -7,7 +7,7 @@ from dataclasses import asdict
 
 from psycopg.types.json import Json
 
-from core import db, flujo, pasaporte, registro, rutas
+from core import db, divipola, flujo, pasaporte, registro, rutas, ubicacion
 from core.flujo import Pregunta, Resultado
 from core.interprete import Clasificacion, hay_alerta
 from core.texto import normalizar
@@ -158,12 +158,38 @@ def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:
         guardar(telefono, "relato")
         return [*respuestas, mensajes.OTRA]
     guardar(telefono, "estadisticas", _a_datos(r))
+    if lugar := mensajes.pedir_lugar(r):
+        respuestas.append(lugar)
     return [*respuestas, mensajes.oferta("estadisticas")]
+
+
+def _sedes(telefono: str, texto: str, datos: dict) -> list[str]:
+    """La persona dijo dónde está, en vez de responder la pregunta opcional."""
+    r = _a_resultado(datos)
+    if not mensajes.pedir_lugar(r):
+        return []
+    lugar = texto[:60]
+    if localidad := divipola.localidad(lugar):
+        nuevos = {"municipio": "Bogotá", "localidad": localidad}
+    elif codigo := divipola.codigo_municipio(lugar):
+        departamento = divipola.departamentos()[codigo[:2]]
+        nuevos = {"municipio": f"{divipola.municipios()[codigo]} {departamento}"}
+        if codigo == divipola.BOGOTA:
+            nuevos = {"municipio": "Bogotá"}
+    else:
+        return []
+    r.clasificacion.datos.update(nuevos)
+    guardar(telefono, "estadisticas", _a_datos(r))
+    c = r.clasificacion.datos
+    respuestas = [mensajes.sedes(ubicacion.lugar(r.fila), c["municipio"], c), mensajes.pedir_lugar(r)]
+    return [*(x for x in respuestas if x), mensajes.oferta("estadisticas")]
 
 
 def _estadisticas(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     if orden not in SI | NO:
-        return _repetir(texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}")
+        return _sedes(telefono, texto, datos) or _repetir(
+            texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}"
+        )
     r = _a_resultado(datos)
     if orden in SI:
         registro.guardar(r, "whatsapp")

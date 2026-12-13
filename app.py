@@ -190,6 +190,29 @@ def mostrar_pregunta(r: flujo.Resultado) -> None:
         st.button(etiqueta, key=valor, on_click=responder, args=(valor,), width="stretch")
 
 
+def pedir_localidad(entidad: str, municipio: str, datos: dict[str, str]) -> dict[str, str]:
+    """En Bogotá, la localidad permite elegir la sede más cercana."""
+    if ubicacion.falta_lugar(entidad, municipio, datos) != "localidad":
+        return datos
+    elegida = st.selectbox(
+        "¿En qué localidad de Bogotá estás? (opcional)", divipola.LOCALIDADES,
+        index=None, placeholder="Elige tu localidad", key="localidad",
+    )
+    return {**datos, "localidad": elegida} if elegida else datos
+
+
+def mostrar_sedes(entidad: str, municipio: str, datos: dict[str, str]) -> None:
+    sedes = ubicacion.mejores(entidad, municipio, pedir_localidad(entidad, municipio, datos))
+    if not sedes:
+        return
+    st.markdown("⭐ **La opción que más te conviene**")
+    mostrar_sede(sedes[0])
+    if sedes[1:]:
+        with st.expander(f"Ver otras opciones ({len(sedes) - 1})"):
+            for sede in sedes[1:]:
+                mostrar_sede(sede)
+
+
 def pedir_municipio(r: flujo.Resultado) -> str:
     conocido = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
     elegido = st.session_state.get("municipio_elegido")
@@ -212,15 +235,16 @@ def mostrar_competente(nombre: str) -> None:
 def mostrar_sede(sede: dict) -> None:
     with st.container(border=True):
         st.markdown(f"**{sede['nombre']}**")
-        st.write(f"📍 {sede['direccion']}  \n🕒 {sede['horario']}  \n📞 {sede['telefono']}")
-        st.caption(" ".join(f"{t}." for t in (sede["servicio"], sede["limites"]) if t))
-        como_llegar, pagina = st.columns(2)
-        como_llegar.link_button(
-            "🚌 Cómo llegar",
-            ubicacion.como_llegar(sede["nombre"], sede["municipio"], sede["direccion"]),
-            width="stretch",
-        )
-        pagina.link_button("📋 Página oficial", sede["fuente"], width="stretch")
+        if sede["motivo"]:
+            st.write(f"{sede['motivo']}.")
+        st.write("  \n".join(ubicacion.detalles(sede)))
+        st.caption(" ".join(f"{t.rstrip('.')}." for t in (sede["servicio"], sede["limites"], sede["nota"]) if t))
+        como_llegar, pagina = st.columns(2) if sede.get("enlace") else (st, None)
+        como_llegar.link_button("🚌 Cómo llegar", ubicacion.llegar_a(sede), width="stretch")
+        if pagina:
+            pagina.link_button("📋 Página oficial", sede["enlace"], width="stretch")
+        else:
+            st.caption(f"Fuente: {sede['fuente']}")
 
 
 def calcular_abogado_arriendo() -> None:
@@ -305,8 +329,7 @@ def mostrar_ruta(r: flujo.Resultado) -> None:
     if lugar:
         st.markdown(f"**Cómo llegar:** {lugar}")
         municipio = pedir_municipio(r)
-        for sede in ubicacion.sedes(fila, municipio, r.clasificacion.datos):
-            mostrar_sede(sede)
+        mostrar_sedes(lugar, municipio, r.clasificacion.datos)
         st.link_button(
             "🗺️ Buscar en Google Maps", ubicacion.como_llegar(lugar, municipio), width="stretch"
         )

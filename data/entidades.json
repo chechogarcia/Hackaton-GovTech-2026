@@ -1,0 +1,92 @@
+{
+  "nota": "Qué lugares del directorio sirven para cada entidad de la tabla de rutas, en orden de preferencia. `respaldo` se usa si el municipio no tiene ninguno. Se basa en las necesidades que definieron los abogados en el Directorio Nacional (13 de diciembre de 2026).",
+  "topes_salarios": {
+    "nota": "Atención de consultorios y centros universitarios, según la ficha de la Universidad Nacional y la tabla de rutas.",
+    "consultorio_juridico": 50,
+    "consultorio_juridico_sede_universidad": 50,
+    "centro_conciliacion_consultorio": 50
+  },
+  "servicios": {
+    "alcaldia": "Alcaldía: pregunta quién te atiende",
+    "casa_justicia": "Orientación y mediación gratuitas",
+    "centro_conciliacion_consultorio": "Centro de conciliación universitario, gratuito",
+    "centro_conciliacion_publico": "Centro de conciliación de una entidad pública, gratuito",
+    "comisaria_familia": "Comisaría de familia, gratuita",
+    "comisaria_familia_por_confirmar": "Comisaría por confirmar",
+    "consultorio_juridico": "Consultorio jurídico gratuito, atendido por estudiantes supervisados",
+    "consultorio_juridico_sede_universidad": "Sede de la universidad: pregunta dónde atiende el consultorio",
+    "defensoria_casa_derechos": "Defensoría del Pueblo, orientación gratuita",
+    "defensoria_conciliacion": "Centro de conciliación de la Defensoría, gratuito",
+    "defensoria_regional": "Defensoría del Pueblo, orientación gratuita",
+    "icbf_centro_zonal": "Centro zonal del ICBF, gratuito",
+    "personeria": "Personería: orientación gratuita"
+  },
+  "entidades": {
+    "Consultorio jurídico universitario": {
+      "tipos": [
+        "consultorio_juridico",
+        "consultorio_juridico_sede_universidad"
+      ],
+      "respaldo": [
+        "defensoria_regional",
+        "defensoria_casa_derechos"
+      ]
+    },
+    "Casa de Justicia": {
+      "tipos": [
+        "casa_justicia"
+      ],
+      "respaldo": [
+        "personeria",
+        "alcaldia"
+      ]
+    },
+    "Centro de conciliación en derecho de una entidad pública": {
+      "tipos": [
+        "centro_conciliacion_publico",
+        "centro_conciliacion_consultorio"
+      ],
+      "respaldo": [
+        "defensoria_conciliacion",
+        "casa_justicia",
+        "personeria"
+      ]
+    },
+    "Centro público de conciliación en derecho de familia": {
+      "tipos": [
+        "centro_conciliacion_consultorio",
+        "defensoria_conciliacion"
+      ],
+      "respaldo": [
+        "icbf_centro_zonal",
+        "comisaria_familia"
+      ]
+    },
+    "Centro zonal del ICBF": {
+      "tipos": [
+        "icbf_centro_zonal"
+      ],
+      "respaldo": [
+        "comisaria_familia"
+      ]
+    },
+    "Comisaría de Familia": {
+      "tipos": [
+        "comisaria_familia"
+      ],
+      "respaldo": [
+        "comisaria_familia_por_confirmar",
+        "alcaldia"
+      ]
+    },
+    "Defensoría del Pueblo": {
+      "tipos": [
+        "defensoria_regional",
+        "defensoria_casa_derechos"
+      ],
+      "respaldo": [
+        "personeria"
+      ]
+    }
+  }
+}

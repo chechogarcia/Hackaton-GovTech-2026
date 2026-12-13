@@ -9,7 +9,13 @@
     "materias": "Convivencia, arriendos, familia, vecinos. En la misma sede: Comisaría de Familia, Inspecciones 7A y 7B y Fiscalía",
     "limites": "",
     "fuente": "https://scj.gov.co/atencion-ciudadano/casas-de-justicia",
-    "verificado": "2026-12-13"
+    "verificado": "2026-12-13",
+    "tipos": [
+      "casa_justicia"
+    ],
+    "reemplaza": [
+      "PA01919"
+    ]
   },
   "D04": {
     "municipio": "Bogotá",
@@ -21,7 +27,11 @@
     "materias": "Mediación, facilitadores. En la misma sede: ICBF, Comisaría Bosa 3, Juzgado 4.º de Pequeñas Causas y Medicina Legal",
     "limites": "",
     "fuente": "https://scj.gov.co/atencion-ciudadano/casas-de-justicia",
-    "verificado": "2026-12-12"
+    "verificado": "2026-12-12",
+    "tipos": [
+      "casa_justicia"
+    ],
+    "reemplaza": []
   },
   "D07": {
     "municipio": "Bogotá",
@@ -37,7 +47,13 @@
     "si_supera": {
       "salarios": 150,
       "texto": "Por el valor de tu caso, solo atiende a personas de estratos 1 y 2 o con protección especial"
-    }
+    },
+    "tipos": [
+      "centro_conciliacion_publico"
+    ],
+    "reemplaza": [
+      "PA00377"
+    ]
   },
   "D08": {
     "municipio": "Bogotá",
@@ -50,6 +66,13 @@
     "limites": "Atención por estudiantes supervisados",
     "fuente": "https://derecho.bogota.unal.edu.co/centro-conciliacion/",
     "verificado": "2026-12-12",
-    "tope_salarios": 50
+    "tipos": [
+      "consultorio_juridico",
+      "centro_conciliacion_consultorio"
+    ],
+    "reemplaza": [
+      "PA00180",
+      "PA00403"
+    ]
   }
 }
