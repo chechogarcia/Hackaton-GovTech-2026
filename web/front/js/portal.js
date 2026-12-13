@@ -733,7 +733,7 @@ function vistaAcceso(d) {
     h('dl', { class: 'acceso-t__datos' },
       h('div', {}, h('dd', { class: 'num' }, '1.120'), h('dt', {}, 'municipios con datos oficiales de 2025')),
       h('div', {}, h('dd', { class: 'num' }, '10'), h('dt', {}, 'casos mínimo por grupo: nadie puede ser reconocido')),
-      h('div', {}, h('dd', { class: 'num' }, '0'), h('dt', {}, 'relatos, nombres o teléfonos guardados'))));
+      h('div', {}, h('dd', { class: 'num' }, '0'), h('dt', {}, 'relatos, nombres o teléfonos en estas estadísticas'))));
 
   return [lado, h('section', { class: 'acceso-t__derecha' }, h('div', { class: 'acceso-t__caja' }, form, demo))];
 }

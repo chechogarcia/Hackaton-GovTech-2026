@@ -61,6 +61,11 @@ def _ir(datos: dict) -> None:
         st.session_state["web_seccion"] = seccion
 
 
+def _inicio(datos: dict) -> None:
+    """El marco de Streamlit bloquea los enlaces de la pieza: la vuelta la hace el servidor."""
+    st.session_state["web_inicio"] = True
+
+
 @st.cache_data(show_spinner=False, max_entries=200)
 def _audio_de(texto: str) -> bytes:
     return voz.leer(texto)
@@ -77,7 +82,7 @@ def _leer(datos: dict) -> None:
         avisar("No pudimos preparar el audio. Puedes leer el texto en pantalla.")
 
 
-GENERAL: dict[str, Callable[[dict], None]] = {"ir": _ir, "leer": _leer}
+GENERAL: dict[str, Callable[[dict], None]] = {"ir": _ir, "inicio": _inicio, "leer": _leer}
 
 
 def _modulo(seccion: str):
@@ -141,14 +146,16 @@ def armar_vista() -> dict:
     }
 
 
-def mostrar(seccion: str | None = None) -> None:
-    """Página de Streamlit que monta la web nueva. `seccion` elige con qué parte abre."""
+def mostrar(seccion: str | None = None, inicio=None) -> None:
+    """Página de Streamlit que monta la web nueva. `seccion` elige con qué parte abre; `inicio` es a dónde volver."""
     if seccion and "web_seccion" not in st.session_state:
         st.session_state["web_seccion"] = seccion
     st.html(CSS)
     atender(st.session_state.get("cercania"))
+    if st.session_state.pop("web_inicio", False) and inicio is not None:
+        st.switch_page(inicio)
     _componente(vista=armar_vista(), key="cercania", default=None)
 
 
-def mostrar_portal() -> None:
-    mostrar("portal")
+def mostrar_portal(inicio=None) -> None:
+    mostrar("portal", inicio)

@@ -31,7 +31,7 @@ Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta vio
 | Orientación | Web y WhatsApp, con el mismo flujo | Ciudadanía |
 | Pedir a una entidad | Web | Quien necesite un papel, una información o una respuesta de una entidad |
 | Mi pasaporte | Web | Quien quiera guardar sus orientaciones y seguir sus procesos judiciales y sus peticiones |
-| Panel para entidades | Web, con usuario y contraseña | Funcionarios autorizados |
+| Panel para entidades | Web, con correo y contraseña | Funcionarios autorizados. Para el jurado hay una cuenta de demostración pública |
 
 ## Cómo evitamos las respuestas inventadas
 
@@ -156,7 +156,9 @@ El modelo no siempre responde igual: en otras corridas acertó entre 61 y 63. Po
 | Documentos PDF para llevar | Reales. El formato y la lista de requisitos están pendientes de aprobación de los abogados. |
 | Guías y orientación breve de otros temas | Tomadas de las fichas de los abogados, pendientes de su aprobación final. |
 | Derecho de petición | Real. Formato aprobado por el abogado Esteban Arce. La persona entrega el escrito; la app no lo envía. Los avisos por WhatsApp están desactivados. |
-| Datos del panel | **Simulados** para la demostración, con un aviso visible |
+| Consultas del panel | **Simuladas** para la demostración, con un aviso visible |
+| Cifras del mapa del panel | Datos oficiales de 2025. Fuentes: Rama Judicial (SIERJU), Policía Nacional, MinJusticia y DANE |
+| Cuenta de demostración del panel | **Pública a propósito:** el correo y la contraseña aparecen en la pantalla de acceso para que el jurado pueda entrar. Solo ve datos agregados. Para quitarla, configura el secreto `DEMO_CORREO = "no"`. Las demás cuentas las crea el equipo y su contraseña nunca está en el repositorio. |
 | Estado de procesos judiciales | Consulta real a la Rama Judicial por medio de Croma |
 | Código de acceso al pasaporte | Llega por WhatsApp. Si `DEMO_MODE` está activo, aparece en pantalla con un aviso de "Modo demostración". |
 
@@ -179,7 +181,8 @@ El modelo no siempre responde igual: en otras corridas acertó entre 61 y 63. Po
 
 ```
 app.py            Orientación en la web
-paginas/          Pedir a una entidad, Mi pasaporte, Tus datos y Panel para entidades
+paginas/          Pedir a una entidad, Mi pasaporte y Tus datos
+web/              Panel para entidades
 core/             Flujo de orientación, sin depender del canal
 whatsapp/         Bot de WhatsApp
 data/             Rutas, remisiones, alertas, textos y casos

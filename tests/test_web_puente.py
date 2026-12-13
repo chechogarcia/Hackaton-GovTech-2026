@@ -67,3 +67,15 @@ def test_vista_rota_no_tumba_la_pagina(estado, monkeypatch):
     vista = puente.armar_vista()
     assert vista["datos"] == {"pantalla": "error"}
     assert vista["aviso"]["tipo"] == "error"
+
+
+def test_volver_al_inicio_cambia_de_pagina(estado, monkeypatch):
+    idas = []
+    monkeypatch.setattr(puente.st, "html", lambda *_: None)
+    monkeypatch.setattr(puente.st, "switch_page", idas.append)
+    monkeypatch.setattr(puente, "_componente", lambda **_: None)
+    monkeypatch.setattr(puente, "armar_vista", dict)
+    estado["cercania"] = {"n": 5, "accion": "general.inicio", "datos": {}}
+    puente.mostrar_portal("pagina de inicio")
+    puente.mostrar_portal("pagina de inicio")  # al volver al portal, el mismo mensaje no lo saca otra vez
+    assert idas == ["pagina de inicio"]

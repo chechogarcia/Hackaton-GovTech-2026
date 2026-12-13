@@ -588,13 +588,20 @@ def orientacion() -> None:
     st.caption("Esto es orientación, no asesoría jurídica.")
 
 
+inicio = st.Page(orientacion, title="Orientación", icon="🚪", default=True)
+
+
+def portal_entidades() -> None:
+    puente.mostrar_portal(inicio)
+
+
 st.navigation(
     [
-        st.Page(orientacion, title="Orientación", icon="🚪", default=True),
+        inicio,
         st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
         st.Page("paginas/peticion.py", title="Pedir a una entidad", icon="✉️"),
         st.Page("paginas/tus_datos.py", title="Tus datos", icon="🔒"),
         # La web nueva (web/): el panel se rehízo desde cero. El anterior sigue en paginas/.
-        st.Page(puente.mostrar_portal, title="Panel para entidades", icon="📊", url_path="panel_entidades"),
+        st.Page(portal_entidades, title="Panel para entidades", icon="📊", url_path="panel_entidades"),
     ]
 ).run()

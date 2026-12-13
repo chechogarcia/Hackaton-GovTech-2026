@@ -25,6 +25,14 @@ raiz.append(barra, principal, pie, ui.h('div', { class: 'avisos', 'aria-live': '
 
 document.body.addEventListener('scroll', () => barra.classList.toggle('con-borde', document.body.scrollTop > 8), { passive: true });
 
+// El marco de Streamlit bloquea los enlaces que salen de la pieza: se lo pedimos al servidor.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[target="_top"][href="/"]');
+  if (!a) return;
+  e.preventDefault();
+  enviar('general.inicio');
+});
+
 // ---------- Escuchar esta pantalla ----------
 let reproductor = null;
 let ultimoAudio = 0;
