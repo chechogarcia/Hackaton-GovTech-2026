@@ -4,7 +4,7 @@
 
 Hackathon GovTech 2026 · Reto de Justicia propuesto por MinJusticia.
 
-<!-- ENLACE-WEB: agregar aquí el enlace público de Streamlit Cloud -->
+**Pruébala aquí:** https://hackaton-govtech-2026-bujaoqz4cnmbkwxnp6tu7o.streamlit.app/
 
 > Esto es orientación, no asesoría jurídica.
 
