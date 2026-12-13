@@ -25,7 +25,7 @@ def bot_listo(request, monkeypatch):
         monkeypatch.setenv("DATABASE_URL", os.environ["TEST_DATABASE_URL"])
         db.crear_tablas()
         with db.conexion() as c:
-            c.execute("truncate pasaportes, orientaciones, radicados, codigos_acceso, conversaciones")
+            c.execute("truncate pasaportes, orientaciones, radicados, peticiones, codigos_acceso, conversaciones")
     else:
         estado, pasaportes = {}, {}
         monkeypatch.setattr(conversacion, "leer", estado.get)

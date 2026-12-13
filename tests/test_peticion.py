@@ -61,8 +61,7 @@ def test_enlace_de_correo_no_lleva_datos_fuera_del_cuerpo():
 def test_mensaje_al_entregar_calcula_la_fecha():
     texto = peticion.mensaje_radicada("la Comisaría", HOY, 15)
     assert "15 días hábiles" in texto and "martes 5 de enero de 2027" in texto
-    assert "te avisamos" not in texto  # sin seguimiento guardado no se promete el aviso
-    assert "te avisamos" in peticion.mensaje_radicada("la Comisaría", HOY, 15, con_aviso=True)
+    assert "Anota esta fecha" in texto and "avisamos" not in texto  # no prometemos avisos
 
 
 def fila(**cambios):

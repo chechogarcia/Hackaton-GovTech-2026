@@ -1,10 +1,10 @@
-# Una vez al día (8:00 a. m. en Colombia) pide al servicio de WhatsApp que envíe los avisos
+# Pide al servicio de WhatsApp que envíe los avisos
 # de los derechos de petición que vencen hoy o que ya se vencieron.
 # Requiere el secreto del repositorio AVISOS_SECRET, igual al de Render.
 name: Avisos de peticiones
+# DESACTIVADO: solo corre a mano. Para activarlo hace falta una plantilla de WhatsApp aprobada
+# por Meta y el secreto. Después se agrega: schedule: [{cron: "0 13 * * *"}]
 on:
-  schedule:
-    - cron: "0 13 * * *"
   workflow_dispatch:
 jobs:
   avisos:

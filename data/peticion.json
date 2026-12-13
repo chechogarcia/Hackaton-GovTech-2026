@@ -116,8 +116,8 @@
     "radicada": "Tu petición a {entidad} quedó entregada el {fecha_radicacion}. Por ley tienen {dias} días hábiles para responderte: hasta el {fecha_limite}.",
     "vence_hoy": "Hoy, {fecha_limite}, es el último día para que {entidad} te responda la petición. Si ya te respondieron, cuéntanos en Mi pasaporte.",
     "vencida": "{entidad} no te respondió a tiempo. El plazo era el {fecha_limite}. Puedes presentar una acción de tutela para que te respondan. Es gratis y no necesitas abogado. Te ayudan gratis: {ayuda}.",
-    "prorroga": "{entidad} pidió más tiempo. Ahora tienen hasta el {fecha_limite}. Ese día te avisamos.",
-    "te_avisamos": "Ese día te avisamos por WhatsApp."
+    "prorroga": "{entidad} pidió más tiempo. Ahora tienen hasta el {fecha_limite}.",
+    "anota": "Anota esta fecha."
   },
   "tutela": {
     "norma": "Constitución Política, art. 86; Decreto 2591 de 1991, arts. 10 y 14",

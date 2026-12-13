@@ -11,7 +11,7 @@ import streamlit as st
 from psycopg_pool import PoolTimeout
 from streamlit.errors import StreamlitAPIException
 
-from core import db, peticion, plazos, seguimiento
+from core import db, peticion, plazos, seguimiento, ubicacion
 from core.peticion import Pedido, Peticion
 
 log = logging.getLogger(__name__)
@@ -27,7 +27,7 @@ def ir(paso: str) -> None:
 
 
 def empezar_de_nuevo() -> None:
-    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada"):
+    for clave in ("pet", "pet_paso", "pet_aprobada", "pet_entregada", "pet_guardada"):
         st.session_state.pop(clave, None)
 
 
@@ -52,7 +52,9 @@ def preguntar_entidad(p: Peticion) -> None:
     st.subheader("¿A qué entidad le quieres escribir?")
     st.write("Es la entidad que tiene el papel o la información, o la que debe resolver lo que pides.")
     resultado = st.session_state.get("resultado")
-    sugerida = (resultado.fila or {}).get("autoridad", "") if resultado and getattr(resultado, "fila", None) else ""
+    fila = getattr(resultado, "fila", None)
+    # El lugar al que enviamos, no el primer paso («Propuesta de pago…»). Vacío si es una línea telefónica.
+    sugerida = ubicacion.lugar(fila) if fila and not resultado.riesgo else ""
     if sugerida and not p.entidad:
         st.button(f"Usar: {sugerida}", on_click=lambda: setattr(p, "entidad", sugerida) or siguiente(),
                   width="stretch")
@@ -218,13 +220,14 @@ def enviar(p: Peticion) -> None:
 
 def registrar_entrega(p: Peticion) -> None:
     st.subheader("¿Ya la entregaste?")
-    st.write("Dinos cuándo y te decimos hasta qué día tienen para responderte.")
-    with st.form("entrega"):
-        fecha = st.date_input("Fecha en que la entregaste", value=hoy(), max_value=hoy(), format="DD/MM/YYYY")
-        radicado = st.text_input("Número de radicado (si te lo dieron)", max_chars=60)
-        listo = st.form_submit_button("Ya la entregué", type="primary", width="stretch")
-    if listo:
-        st.session_state.pet_entregada = {"fecha": fecha, "radicado": radicado.strip()}
+    if not st.session_state.get("pet_guardada"):  # ya guardada, la fecha se corrige en Mi pasaporte
+        st.write("Dinos cuándo y te decimos hasta qué día tienen para responderte.")
+        with st.form("entrega"):
+            fecha = st.date_input("Fecha en que la entregaste", value=hoy(), max_value=hoy(), format="DD/MM/YYYY")
+            radicado = st.text_input("Número de radicado (si te lo dieron)", max_chars=60)
+            listo = st.form_submit_button("Ya la entregué", type="primary", width="stretch")
+        if listo:
+            st.session_state.pet_entregada = {"fecha": fecha, "radicado": radicado.strip()}
     entrega = st.session_state.get("pet_entregada")
     if not entrega:
         return
@@ -237,7 +240,7 @@ def mostrar_plazos(p: Peticion, fecha: date) -> None:
         limite = plazos.sumar_habiles(fecha, dias)
         with st.container(border=True):
             st.markdown(f"**{TIPOS[tipo]['etiqueta']}**")
-            st.success(peticion.mensaje_radicada(p.entidad, fecha, dias, bool(st.session_state.get("pet_guardada"))))
+            st.success(peticion.mensaje_radicada(p.entidad, fecha, dias))
             st.caption(f"{TIPOS[tipo]['norma']}. {peticion.datos()['computo']['nota']}")
             if limite < hoy():
                 st.error(peticion.mensaje("vencida", entidad=p.entidad, fecha_limite=plazos.fecha_larga(limite),
@@ -251,18 +254,18 @@ def mostrar_plazos(p: Peticion, fecha: date) -> None:
 def ofrecer_seguimiento(p: Peticion, fecha: date, radicado: str) -> None:
     pasaporte_id = st.session_state.get("pasaporte")
     if not pasaporte_id or not db.disponible():
-        st.info("Para que te avisemos por WhatsApp el día que vence, entra a **Mi pasaporte** y vuelve aquí. "
-                "Si no, anota la fecha.")
+        st.info("Anota la fecha. Si quieres guardarla para verla después, entra a **Mi pasaporte** y vuelve aquí.")
         try:
             st.page_link("paginas/mi_pasaporte.py", label="Ir a Mi pasaporte", icon="🪪")
         except StreamlitAPIException:  # página abierta fuera del menú (pruebas)
             pass
         return
     if st.session_state.get("pet_guardada"):
-        st.success("Guardada en Mi pasaporte. Te avisamos por WhatsApp el día que vence.")
+        st.success("Guardada en Mi pasaporte. Entra ese día para ver qué puedes hacer si no te respondieron. "
+                   "Si la fecha de entrega quedó mal, quítala de Mi pasaporte y empieza otra vez.")
         return
     st.caption("Solo guardamos la entidad, el radicado y las fechas. No guardamos el escrito ni tus datos.")
-    if st.button("🔔 Avísame por WhatsApp", type="primary", width="stretch"):
+    if st.button("📌 Guardar la fecha en Mi pasaporte", type="primary", width="stretch"):
         try:
             seguimiento.registrar(pasaporte_id, p.entidad, fecha, peticion.plazos_de(p), radicado)
         except seguimiento.NoPermitido as e:

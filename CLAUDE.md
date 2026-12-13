@@ -232,6 +232,8 @@ Reglas de coincidencia:
 
 **Documentos para llevar:** `core/documentos.py` arma dos PDF (pasos para la persona y resumen para quien atiende) con código, sin LLM, en la web y en WhatsApp, y solo con ruta clara. Se crean en memoria y nunca se guardan en nuestro sistema. En WhatsApp se ofrecen antes de las estadísticas, y los hechos que escribe la persona van directo al PDF, nunca al estado de la conversación. Los requisitos del trámite y los datos que faltan salen de `data/requisitos.json` (de las fichas de los abogados, pendiente de aprobación): lo que no se sabe dice «No consta» y nunca se piden datos personales. Sus textos están en `data/documentos.json`; mientras `aprobada` sea false, el PDF dice que el formato está en revisión.
 
+**Derecho de petición:** `paginas/peticion.py` y `core/peticion.py` arman el escrito con código, sin LLM, desde `data/peticion.json` (mientras `aprobada` sea false, la página lo dice). El nombre, el documento y el contacto viven solo en la sesión: nunca se guardan ni van a la IA. La persona entrega el escrito. No se prometen avisos por WhatsApp: exigen una plantilla aprobada por Meta.
+
 Otros archivos: `data/remision.json` (a quién remitir y contactos de emergencia), `data/temas.json` (orientación breve para temas sin ruta completa, copiada de las fichas de los abogados), `data/alertas.json` (palabras de alerta para riesgo), `data/textos_legales.json` (textos de consentimiento). Todos los redactan o validan los abogados.
 
 **Sedes:** `core/ubicacion.py` (`mejores`) elige la sede con código, nunca con un LLM, desde `data/directorio.json` (lo genera `scripts/directorio_a_json.py` a partir del CSV de los abogados; no editarlo a mano). `data/entidades.json` dice qué tipos de lugar sirven para cada entidad de la tabla y `data/sedes.json` corrige con sedes confirmadas en su página oficial. La columna `sedes` de la tabla ya no decide qué se muestra.
@@ -252,6 +254,9 @@ radicados            id, pasaporte_id, radicado, alias, ultima_consulta, cache_j
 codigos_acceso       telefono, codigo_hash, expira, usado, intentos
 
 conversaciones       telefono, paso, datos_temporales, consentimientos, expira   -- WhatsApp, 1 hora
+
+peticiones           id, pasaporte_id, entidad, tipo, radicado, fecha_radicacion, fecha_limite, estado
+                     -- sin el escrito, sin nombre ni documento
 
 funcionarios         usuario, nombre, entidad, region, password_hash, activo, intentos, bloqueado_hasta
 accesos_panel        usuario, fecha_hora, region
