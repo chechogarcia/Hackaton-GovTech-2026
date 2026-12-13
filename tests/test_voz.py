@@ -91,12 +91,12 @@ def test_la_grabacion_se_suma_a_lo_escrito(monkeypatch, con_clave, caplog):
     assert RELATO not in caplog.text
 
 
-@pytest.mark.parametrize("falla", [True, False])
-def test_si_no_se_entiende_conserva_lo_escrito(monkeypatch, con_clave, falla):
+@pytest.mark.parametrize("dicho", [None, "", "Gracias."])
+def test_si_no_se_entiende_conserva_lo_escrito(monkeypatch, con_clave, dicho):
     def transcribir(audio):
-        if falla:
+        if dicho is None:
             raise voz.ErrorVoz("PRUEBA")
-        return ""
+        return dicho
 
     monkeypatch.setattr(voz, "transcribir", transcribir)
     at = abrir()

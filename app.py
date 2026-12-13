@@ -107,7 +107,7 @@ def agregar_grabacion(audio: bytes) -> str:
     except voz.ErrorVoz as e:
         log.warning("No se pudo pasar la voz a texto (%s)", e)
         return "No pudimos pasar tu voz a texto. Inténtalo otra vez o escríbelo."
-    if not dicho:
+    if len(dicho.split()) < 2:  # en silencio, Whisper inventa una palabra, como «Gracias.»
         return "No te escuchamos bien. Inténtalo otra vez o escríbelo."
     texto = f"{escrito} {dicho}".strip()
     st.session_state.relato = texto[:MAX_CARACTERES]
