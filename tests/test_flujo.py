@@ -1,5 +1,6 @@
 """Pruebas sin red: el LLM se reemplaza por respuestas fijas."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -129,6 +130,21 @@ def test_alerta_funciona_si_falla_el_llm(simular, monkeypatch):
 
 def test_alerta_exige_palabras_completas():
     assert not interprete.hay_alerta("el perro come pegado a mi puerta")
+
+
+def test_alerta_reconoce_todas_las_frases_de_los_abogados():
+    frases = (Path(__file__).parent / "datos" / "frases_riesgo.txt").read_text(encoding="utf-8")
+    assert [f for f in frases.splitlines() if not interprete.hay_alerta(f)] == []
+
+
+@pytest.mark.parametrize("relato", [
+    "La EPS no le pone la vacuna a mi bebé", "Me toca pagar un impuesto muy alto",
+    "Quiero obligar a mi vecino a pintar la fachada", "El juez ordenó embargo y secuestro del carro",
+    "Dejaron cortar el agua por no pagar", "Quiero tocar el tema del contrato con el dueño",
+    "Puso un candado en el camino", "Viola el reglamento del conjunto", "Me pagaron con un cheque",
+])
+def test_alerta_no_se_activa_con_usos_normales(relato):
+    assert not interprete.hay_alerta(relato)
 
 
 @pytest.mark.parametrize("cambio,rechazo", [

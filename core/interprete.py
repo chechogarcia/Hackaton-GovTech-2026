@@ -1,5 +1,7 @@
 """Intérprete (LLM): clasifica el relato en listas cerradas. No decide la autoridad."""
+import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from core import llm, rutas
 from core.texto import normalizar
@@ -23,9 +25,14 @@ Reglas:
   categoría es clara pero el problema solo se parece a las subcategorías.
 - confianza: "alta" si el relato es claro, "media" si es razonable pero hay dudas menores,
   "baja" si podría ser otra categoría.
-- riesgo: true si hay violencia, amenazas o peligro para alguien, aunque se cuente de forma
-  indirecta (por ejemplo, control, miedo o golpes a objetos). Es independiente de la
-  categoría: clasifica también el problema.
+- riesgo: true si hay violencia física, sexual, psicológica o económica, amenazas, extorsión,
+  encierro, acecho, desalojo a la fuerza, ideas de hacerse daño o peligro para la vida o la
+  salud de alguien, aunque se cuente de forma indirecta (por ejemplo, control, miedo o golpes
+  a objetos). Es independiente de la categoría: clasifica también el problema.
+  Estas expresiones pueden indicar riesgo en Colombia, pero también tienen usos normales:
+  {contexto}.
+  Decide por lo que cuenta el relato. Un cobro, un incumplimiento o una discusión sin
+  violencia ni peligro no son riesgo.
 - municipio: el que mencione la persona; si no lo dice, "desconocido".
 - datos: usa "desconocido" si el relato no lo dice ni se deduce con claridad. No supongas."""
 
@@ -90,7 +97,9 @@ def _esquema() -> dict:
 def interpretar(relato: str) -> Clasificacion:
     r = llm.pedir_json(
         llm.modelo_rapido(),
-        SISTEMA.format(catalogo=_catalogo()),
+        SISTEMA.format(
+            catalogo=_catalogo(), contexto=rutas.cargar("alertas")["segun_contexto"]
+        ),
         f"<relato>\n{relato}\n</relato>",
         _esquema(),
     )
@@ -111,8 +120,21 @@ def interpretar(relato: str) -> Clasificacion:
 
 def hay_alerta(relato: str) -> bool:
     """Segundo control de riesgo, sin LLM: busca las frases de data/alertas.json."""
-    texto = f" {_solo_palabras(relato)} "
-    return any(f" {_solo_palabras(f)} " in texto for f in rutas.cargar("alertas")["frases"])
+    return bool(_alertas().search(_solo_palabras(relato)))
+
+
+@lru_cache
+def _alertas() -> re.Pattern:
+    """Une las frases en una expresión: «*» admite terminaciones y «...» hasta 4 palabras."""
+    partes = []
+    for frases in rutas.cargar("alertas")["frases"].values():
+        for frase in frases:
+            tramos = []
+            for tramo in frase.split("..."):
+                palabras = normalizar(tramo).split()
+                tramos.append(" ".join(re.escape(p.rstrip("*")) + r"\w*" * p.endswith("*") for p in palabras))
+            partes.append(r"(?: \w+){0,4} ".join(tramos))
+    return re.compile(r"\b(?:" + "|".join(partes) + r")\b")
 
 
 def _solo_palabras(texto: str) -> str:

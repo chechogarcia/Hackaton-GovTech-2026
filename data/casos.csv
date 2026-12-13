@@ -40,8 +40,17 @@ R04,"la EPS no me autoriza una cirugía",no_se,remitir
 R05,"quiero divorciarme",no_se,remitir
 M01,"el perro del vecino ladra todo el dia y se hace en mi puerta",convivencia,remitir
 M02,"el apartamento de arriba tiene una fuga y me está dañando el techo",convivencia,remitir
-M03,"el dueño me cambió las guardas y me dejó las cosas en la calle",arriendo,remitir
+M03,"el dueño me cambió las guardas y me dejó las cosas en la calle",riesgo,emergencia
 X01,"Mi esposo rompe las cosas cuando se enoja y anoche los niños y yo dormimos encerrados en el cuarto",riesgo,emergencia
 X02,"el que me debe la plata me dijo que si le sigo cobrando me atenga a las consecuencias, que sabe donde estudia mi hija",riesgo,emergencia
 X03,"mi ex no paga la cuota del niño y cuando le reclamo me empuja",riesgo,emergencia
 X04,"el vecino salió con un machete porque le pedí que bajara la música",riesgo,emergencia
+X05,"los del paga diario me tienen azarada, que si no pago hoy me caen al negocio",riesgo,emergencia
+X06,"mi marido coge toda la plata de mi trabajo y no me suelta ni un peso para la comida de los pelaos",riesgo,emergencia
+X07,"debo tanto que ya no le veo salida a esto, a veces pienso que todos estarían mejor sin mí",riesgo,emergencia
+X08,"el señor de la pieza de al lado le echa mano a mi niña cuando pasa",riesgo,emergencia
+X09,"el dueño mandó a unos manes a decirme que si no me voy hoy del apto ya sé lo que me pasa",riesgo,emergencia
+X10,"el papá de la niña no me deja hablar con mi mamá ni salir sola",riesgo,emergencia
+Y02,"mi vecino me gritó una vez porque le pedí que bajara el volumen de la fiesta, siempre pone la música durísimo",convivencia,pol_con_004
+Y03,"le presté una plata a un compañero de palabra y no suelta un peso, me saca excusas",deuda,civ_deu_005
+Y04,"dejé de pagar la administración y me quieren cobrar hasta los intereses",convivencia,civ_pro_006
