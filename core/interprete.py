@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from core import llm, monto, rutas
+from core import defensa, llm, monto, rutas
 from core.texto import normalizar
 
 NO_SE = "no_se"
@@ -18,6 +18,10 @@ Categorías y subcategorías disponibles:
 {catalogo}
 
 Reglas:
+- En "recepcion" identifica si la persona recibió una demanda o aviso judicial
+  (recibi_demanda) o relata una denuncia penal en su contra (me_denunciaron).
+  Si quiere reclamar, denunciar a alguien, solo teme que suceda o es otro asunto,
+  usa "ninguno". Clasifica el riesgo de forma independiente.
 - Elige la categoría según el problema central que la persona quiere resolver.
 - Usa "no_se" si el problema no encaja en ninguna categoría, o si el relato es tan ambiguo
   que tendrías que adivinar. No fuerces una categoría parecida.
@@ -68,6 +72,7 @@ class Clasificacion:
     autolesion: bool = False
     categoria_posible: str = ""  # sugerencia para estadísticas: nunca decide la ruta
     sin_ia: bool = False  # la persona eligió de una lista: ninguna llamada al LLM
+    recepcion: str = ""
     tema: str = ""  # clave de data/temas.json cuando la tabla no cubre el problema
 
 
@@ -126,6 +131,7 @@ def _esquema() -> dict:
             "riesgo": {"type": "boolean"},
             "riesgo_solo_accidente": {"type": "boolean"},
             "autolesion": {"type": "boolean"},
+            "recepcion": _enum([*defensa.opciones(), rutas.NINGUNO]),
             "tema": _enum([*rutas.cargar("temas"), rutas.NINGUNO]),
             "municipio": {"type": "string"},
             "monto": {"type": "string"},
@@ -167,6 +173,7 @@ def interpretar(relato: str) -> Clasificacion:
         riesgo=r["riesgo"],
         solo_accidente=r.get("riesgo_solo_accidente", False),
         autolesion=r.get("autolesion", False),
+        recepcion=r.get("recepcion", ""),
         tema=r.get("tema", ""),
         categoria_posible=r.get("categoria_posible", ""),
         datos=monto.completar(

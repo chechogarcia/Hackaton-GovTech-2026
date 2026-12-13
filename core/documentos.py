@@ -350,3 +350,38 @@ def entidad(r: flujo.Resultado, municipio: str = "", hechos: str = "") -> bytes:
         pdf.ln(1)
     pdf.texto(f"Ficha: {fila['id']}", 8.5, GRIS)
     return pdf.bytes()
+
+
+def lectura_facil(clave: str, hojas: list) -> bytes:
+    """Solo frases del catálogo y referencias temporales, nunca el archivo recibido."""
+    from core import defensa
+
+    d = rutas.cargar("defensa")
+    ficha = d["rutas"][clave]
+    pdf = _Pdf("Mi documento en palabras sencillas", "CercanIA | Orientación, no asesoría jurídica", 12)
+    if not d["aprobada"]:
+        pdf.texto(d["aviso"], color=ROJO)
+    pdf.texto(ficha["calma"])
+    pdf.texto(d["urgente"], estilo="B")
+    pdf.texto(d["lectura"]["aviso"])
+    for i, hoja in enumerate(hojas, 1):
+        pdf.seccion(f"Hoja {i}")
+        if hoja.resumen:
+            pdf.texto(hoja.resumen, estilo="B")
+        elif not hoja.explicaciones:
+            pdf.texto("No pude identificar el contenido de esta hoja. Revísala con un abogado.")
+        for titulo, nota in hoja.explicaciones:
+            pdf.dato(titulo, nota)
+        if hoja.marcas:
+            pdf.dato("Referencias de tiempo para verificar, sin calcular vencimientos", " / ".join(hoja.marcas))
+    pdf.seccion("Qué hacer hoy")
+    for i, paso in enumerate(d["pasos"], 1):
+        pdf.texto(f"{i}. {paso}")
+    pdf.texto(d["ayuda"])
+    pdf.texto(ficha["pedir"])
+    contacto = defensa.contacto()
+    pdf.dato(contacto["nombre"], contacto["contacto"])
+    pdf.dato("Puedes decir", ficha["frase"])
+    for norma in ficha["fuentes"]:
+        pdf.texto(norma, 10, GRIS)
+    return pdf.bytes()

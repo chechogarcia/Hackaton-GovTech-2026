@@ -17,7 +17,8 @@ def sin_secretos_reales(monkeypatch):
     monkeypatch.setattr(config, "_secretos_locales", dict)
     for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL", "CROMA_API_KEY", "DEMO_MODE",
                   "KAPSO_API_KEY", "KAPSO_PHONE_NUMBER_ID", "KAPSO_WEBHOOK_SECRET", "KAPSO_URL",
-                  "GROQ_API_KEY"):
+                  "GROQ_API_KEY", "SMTP_HOST", "SMTP_PORT", "SMTP_USUARIO", "SMTP_CLAVE", "SMTP_REMITENTE",
+                  "SMTP_TLS", "AVISOS_SECRET"):
         monkeypatch.delenv(clave, raising=False)
 
 

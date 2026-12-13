@@ -43,43 +43,65 @@ class Peticion:
     entidad: str = ""
     ciudad: str = ""
     pedidos: list[Pedido] = field(default_factory=list)
-    hechos: str = ""
+    hechos: list[str] = field(default_factory=list)
     nombre: str = ""
+    tipo_documento: str = "CC"  # clave de data/peticion.json → tipos_documento
     cedula: str = ""
-    direccion: str = ""
+    celular: str = ""
     correo: str = ""
-    telefono: str = ""
+    direccion: str = ""
     anexos: list[str] = field(default_factory=list)
+    # Desde la orientación: la situación y la norma salen de la fila firmada por los abogados.
+    situacion: str = ""
+    norma: str = ""
+
+
+MAX_HECHOS = 10
+
+
+# --- Datos que ya dio la persona ---------------------------------------------------------
+
+
+def dividir_hechos(texto: str) -> list[str]:
+    """Parte el relato en frases para numerarlas (PRIMERO, SEGUNDO…). La persona las corrige."""
+    frases = [f.strip(" -•\n\t") for f in re.split(r"(?<=[.!?])\s+|\n+", texto or "")]
+    hechos = [f"{f[:1].upper()}{f[1:]}" for f in frases if len(f.split()) >= 2]
+    return [h if h.endswith((".", "!", "?")) else f"{h}." for h in hechos][:MAX_HECHOS]
+
+
+def desde_orientacion(fila: dict | None, datos_extraidos: dict | None, relato: str = "") -> Peticion:
+    """Llena lo que la persona ya contó en la orientación. Nada se envía sin su revisión."""
+    p = Peticion()
+    if fila:
+        p.entidad = fila.get("autoridad", "")
+        p.situacion = fila.get("descripcion_corta", "")
+        p.norma = fila.get("fundamento") or fila.get("norma", "")
+    municipio = (datos_extraidos or {}).get("municipio", "")
+    if municipio and municipio != "desconocido":
+        p.ciudad = municipio
+    p.hechos = dividir_hechos(relato)
+    return p
 
 
 # --- Qué falta preguntar -----------------------------------------------------------------
 
 # Orden de las preguntas: una por pantalla. La ley pide autoridad, nombre, documento,
 # dirección, objeto y razones (los textos de las preguntas no son contenido jurídico).
-PREGUNTAS = (
-    ("entidad", "¿A qué entidad le quieres escribir?"),
-    ("pedidos", "¿Qué le quieres pedir?"),
-    ("hechos", "Cuéntanos por qué lo pides"),
-    ("nombre", "¿Cuál es tu nombre completo?"),
-    ("cedula", "¿Cuál es tu número de documento?"),
-    ("contacto", "¿Dónde quieres recibir la respuesta?"),
-    ("ciudad", "¿En qué ciudad o municipio estás?"),
-)
+PREGUNTAS = ("entidad", "pedidos", "hechos", "nombre", "cedula", "contacto", "ciudad")
 
 
 def faltantes(p: Peticion) -> list[str]:
     """Campos que faltan, en el orden en que se preguntan."""
-    vacios = []
-    for campo, _ in PREGUNTAS:
-        if campo == "pedidos":
-            falta = not p.pedidos
-        elif campo == "contacto":
-            falta = not (p.direccion.strip() or p.correo.strip())
-        else:
-            falta = not getattr(p, campo).strip()
-        if falta:
-            vacios.append(campo)
-    return vacios
+    vacios = {
+        "entidad": not p.entidad.strip(),
+        "pedidos": not p.pedidos,
+        "hechos": not p.hechos,
+        "nombre": not p.nombre.strip(),
+        "cedula": not p.cedula.strip(),
+        "contacto": not (p.correo.strip() or p.direccion.strip()),
+        "ciudad": not p.ciudad.strip(),
+    }
+    return [c for c in PREGUNTAS if vacios[c]]
 
 
 def correo_valido(correo: str) -> bool:
@@ -87,7 +109,11 @@ def correo_valido(correo: str) -> bool:
 
 
 def documento_valido(cedula: str) -> bool:
-    return bool(re.fullmatch(r"[0-9]{5,12}", re.sub(r"[\s.]", "", cedula)))
+    return bool(re.fullmatch(r"[0-9A-Za-z]{5,15}", re.sub(r"[\s.-]", "", cedula)))
+
+
+def celular_valido(celular: str) -> bool:
+    return not celular.strip() or bool(re.fullmatch(r"\+?[0-9]{7,15}", re.sub(r"[\s()-]", "", celular)))
 
 
 # --- Plazos ------------------------------------------------------------------------------
@@ -110,49 +136,87 @@ def prorroga_valida(radicacion: date, dias: int, nueva: date) -> bool:
     return radicacion < nueva <= tope
 
 
-# --- El escrito --------------------------------------------------------------------------
+# --- El escrito, según el modelo del equipo ----------------------------------------------
 
 
 def _limpio(texto: str) -> str:
-    return re.sub(r"[ \t]+", " ", texto.strip())[:MAX_TEXTO]
+    return re.sub(r"\s+", " ", (texto or "").strip())[:MAX_TEXTO]
 
 
-def _contacto(p: Peticion) -> list[str]:
-    lineas = []
-    if p.direccion.strip():
-        lineas.append(f"Dirección: {_limpio(p.direccion)}")
+def _ordinal(i: int, genero: str) -> str:
+    lista = datos()["ordinales"][genero]
+    return lista[i] if i < len(lista) else f"{i + 1}."
+
+
+def _romano(n: int) -> str:
+    return ("I", "II", "III", "IV", "V", "VI")[n - 1]
+
+
+def nombre_documento(p: Peticion) -> str:
+    return datos()["tipos_documento"].get(p.tipo_documento, datos()["tipos_documento"]["CC"])
+
+
+def bloques(p: Peticion, hoy: date) -> list[tuple[str, str]]:
+    """El escrito como (estilo, texto). Estilos: normal, negrita, titulo, item, espacio."""
+    pl, t = datos()["plantilla"], tipos()
+    fecha = f"{hoy.day} de {plazos.MESES[hoy.month - 1]} de {hoy.year}"
+    doc = _limpio(p.cedula)
+    b: list[tuple[str, str]] = [
+        ("normal", pl["lugar_fecha"].format(ciudad=_limpio(p.ciudad), fecha=fecha)),
+        ("espacio", ""),
+        ("normal", pl["saludo"]),
+        ("negrita", _limpio(p.entidad)),
+        ("negrita", pl["esd"]),
+        ("espacio", ""),
+        ("asunto", pl["asunto"]),
+        ("espacio", ""),
+        ("normal", pl["introduccion"].format(nombre=_limpio(p.nombre), tipo_documento=nombre_documento(p),
+                                             documento=doc)),
+        ("titulo", pl["titulo_hechos"]),
+        *(("item", f"{_ordinal(i, 'masculino')}. {_limpio(h)}") for i, h in enumerate(p.hechos)),
+        ("titulo", pl["titulo_consideraciones"]),
+    ]
+    if p.situacion:
+        b.append(("normal", pl["consideraciones_ruta"].format(situacion=_limpio(p.situacion).rstrip("."),
+                                                              norma=_limpio(p.norma).rstrip("."))))
+    b.append(("normal", pl["consideraciones_base"].format(plazos="; ".join(t[k]["en_escrito"] for k, _ in plazos_de(p)))))
+    b.append(("titulo", pl["titulo_peticion"]))
+    b += [("item", f"{_ordinal(i, 'femenino')}. {_limpio(x.texto)}") for i, x in enumerate(p.pedidos)]
+    seccion = 4
+    if p.anexos:
+        b.append(("titulo", pl["titulo_anexos"]))
+        b += [("item", f"{i}. {_limpio(a)}") for i, a in enumerate(p.anexos, 1)]
+        seccion = 5
+    b.append(("titulo", pl["titulo_notificaciones"].format(numero=_romano(seccion))))
+    b.append(("normal", _limpio(p.nombre)))
+    if p.celular.strip():
+        b.append(("normal", pl["celular"].format(celular=_limpio(p.celular))))
     if p.correo.strip():
-        lineas.append(f"Correo electrónico: {_limpio(p.correo)}")
-    if p.telefono.strip():
-        lineas.append(f"Teléfono: {_limpio(p.telefono)}")
-    return lineas
+        b.append(("normal", pl["correo"].format(correo=_limpio(p.correo))))
+    if p.direccion.strip():
+        b.append(("normal", pl["direccion"].format(direccion=_limpio(p.direccion))))
+    sigla = "C.C." if p.tipo_documento == "CC" else nombre_documento(p)
+    b += [
+        ("espacio", ""),
+        ("normal", pl["cierre"]),
+        ("espacio", ""),
+        ("espacio", ""),
+        ("normal", pl["firma"]),
+        ("normal", _limpio(p.nombre)),
+        ("normal", pl["documento_firma"].format(sigla=sigla, documento=doc)),
+    ]
+    return b
 
 
 def formal(p: Peticion, hoy: date) -> str:
-    """El escrito para la entidad. Sigue los requisitos que la plantilla toma de la ley."""
-    d, t = datos(), tipos()
-    pl = d["plantilla"]
-    nombres_tipos = ", ".join(t[k]["asunto"] for k, _ in plazos_de(p))
-    textos_plazos = "; ".join(t[k]["en_escrito"] for k, _ in plazos_de(p))
-    partes = [
-        pl["lugar_fecha"].format(ciudad=_limpio(p.ciudad), fecha=f"{hoy.day} de {plazos.MESES[hoy.month - 1]} de {hoy.year}"),
-        pl["destinatario"].format(entidad=_limpio(p.entidad)),
-        pl["asunto"].format(tipos=nombres_tipos),
-        pl["introduccion"].format(nombre=_limpio(p.nombre), cedula=_limpio(p.cedula)),
-        pl["titulo_hechos"],
-        _limpio(p.hechos),
-        pl["titulo_peticiones"],
-        "\n".join(f"{i}. {_limpio(x.texto)}" for i, x in enumerate(p.pedidos, 1)),
-        pl["titulo_fundamentos"],
-        pl["fundamentos"].format(plazos=textos_plazos),
-        pl["titulo_anexos"],
-        "\n".join(f"{i}. {_limpio(a)}" for i, a in enumerate(p.anexos, 1)) or pl["sin_anexos"],
-        pl["titulo_notificaciones"],
-        "\n".join([pl["notificaciones"], *_contacto(p)]),
-        pl["cierre"],
-        f"\n\n______________________________\n{_limpio(p.nombre)}\nDocumento n.º {_limpio(p.cedula)}",
-    ]
-    return "\n\n".join(partes)
+    """El escrito para la entidad en texto plano (correo y pantalla)."""
+    lineas = []
+    for estilo, texto in bloques(p, hoy):
+        if estilo == "titulo":
+            lineas += ["", texto, ""]
+        else:
+            lineas.append(texto)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lineas)).strip()
 
 
 def sencillo(p: Peticion) -> str:
@@ -160,14 +224,16 @@ def sencillo(p: Peticion) -> str:
     s, t = datos()["sencillo"], tipos()
     contacto = " y ".join(x for x in (p.correo.strip(), p.direccion.strip()) if x) or "—"
     lineas = [
+        s["empatia"],
         s["a_quien"].format(entidad=_limpio(p.entidad)),
         s["pedidos"],
         *(f"{i}. {_limpio(x.texto)}" for i, x in enumerate(p.pedidos, 1)),
         s["por_que"],
-        _limpio(p.hechos),
+        *(f"- {_limpio(h)}" for h in p.hechos),
+        s["por_que_ley"],
         *(s["plazo"].format(tipo=t[k]["etiqueta"], dias=n) for k, n in plazos_de(p)),
         s["respuesta"].format(contacto=contacto),
-        s["gratis"],
+        s["frase"],
     ]
     return "\n\n".join(lineas)
 
@@ -184,31 +250,49 @@ def _latin(texto: str) -> str:
 
 
 def pdf(p: Peticion, hoy: date) -> bytes:
-    """El escrito en PDF, en memoria. Nunca se guarda."""
+    """El escrito en PDF con la forma del modelo, en memoria. Nunca se guarda."""
     from fpdf import FPDF
     from fpdf.enums import XPos, YPos
 
     doc = FPDF(format="Letter")
     doc.set_title("Derecho de peticion")
-    doc.set_margins(25, 22, 25)
-    doc.set_auto_page_break(True, margin=22)
+    doc.set_margins(30, 25, 30)
+    doc.set_auto_page_break(True, margin=25)
     doc.add_page()
-    titulos = {v for k, v in datos()["plantilla"].items() if k.startswith("titulo_")}
-    for parrafo in formal(p, hoy).split("\n\n"):
-        doc.set_font("Times", "B" if parrafo in titulos else "", 12)
-        doc.multi_cell(0, 6, _latin(parrafo), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-        doc.ln(3)
+    siguiente = {"new_x": XPos.LMARGIN, "new_y": YPos.NEXT}
+    for estilo, texto in bloques(p, hoy):
+        texto = _latin(texto)
+        if estilo == "espacio":
+            doc.ln(5)
+        elif estilo == "titulo":
+            doc.ln(5)
+            doc.set_font("Helvetica", "B", 11)
+            doc.multi_cell(0, 6, texto, align="C", **siguiente)
+            doc.ln(3)
+        elif estilo == "asunto":
+            doc.set_font("Helvetica", "", 11)
+            doc.set_x(doc.l_margin + 15)
+            doc.multi_cell(0, 6, f"**ASUNTO:** {texto.split(':', 1)[1].strip()}", markdown=True, **siguiente)
+        elif estilo == "item":
+            etiqueta, resto = texto.split(" ", 1)
+            doc.set_font("Helvetica", "", 11)
+            doc.multi_cell(0, 6, f"**{etiqueta}** {resto}", markdown=True, align="J", **siguiente)
+            doc.ln(1)
+        else:
+            doc.set_font("Helvetica", "B" if estilo == "negrita" else "", 11)
+            doc.multi_cell(0, 6, texto, align="J", **siguiente)
+            doc.ln(1)
     if not datos().get("aprobada"):
-        doc.set_font("Times", "I", 8)
+        doc.ln(4)
+        doc.set_font("Helvetica", "I", 7)
         doc.multi_cell(0, 4, "Formato en revision por los abogados del equipo CercanIA.")
     return bytes(doc.output())
 
 
 def enlace_correo(p: Peticion, hoy: date, correo_entidad: str) -> str:
     """Abre el correo de la persona con el escrito listo. Abrir el enlace no prueba el envío."""
-    asunto = datos()["plantilla"]["asunto"].format(tipos="").replace(" ()", "")
-    cuerpo = formal(p, hoy)
-    return f"mailto:{quote(correo_entidad.strip())}?subject={quote(asunto)}&body={quote(cuerpo)}"
+    asunto = datos()["envio"]["asunto_correo"].format(nombre=_limpio(p.nombre))
+    return f"mailto:{quote(correo_entidad.strip())}?subject={quote(asunto)}&body={quote(formal(p, hoy))}"
 
 
 # --- Seguimiento -------------------------------------------------------------------------

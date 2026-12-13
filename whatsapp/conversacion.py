@@ -8,7 +8,7 @@ from dataclasses import asdict
 
 from psycopg.types.json import Json
 
-from core import db, divipola, documentos, flujo, pasaporte, registro, rutas, ubicacion
+from core import db, defensa, divipola, documentos, flujo, pasaporte, registro, rutas, ubicacion
 from core.flujo import Pregunta, Resultado
 from core.interprete import Clasificacion, dice_autolesion, hay_alerta
 from core.texto import normalizar
@@ -130,7 +130,7 @@ def atender(telefono: str, texto: str) -> list[str]:
 
 
 def _relato(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
-    if len(texto.split()) < 3:
+    if len(texto.split()) < 3 and not defensa.detectar(texto):
         return ["Cuéntame un poco más para poder orientarte."]
     return _mostrar(telefono, flujo.iniciar(texto[:MAX_CARACTERES]), primera=True)
 

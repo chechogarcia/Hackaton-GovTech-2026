@@ -1,0 +1,73 @@
+{
+  "aprobada": false,
+  "aviso": "Guía en revisión por el equipo jurídico. Para un caso real, confirma la información con un abogado.",
+  "urgente": "Busca ayuda hoy. Si tienes una cita pronto, una fecha límite o estás detenido, dilo al empezar. No esperes a terminar esta lectura para pedir ayuda.",
+  "ayuda": "Te recomendamos hablar con un abogado, aunque en algunos casos puedas responder por tu cuenta. Si no puedes pagar, pide orientación gratuita. Pregunta si pueden representarte. Eso depende de tu situación y del caso.",
+  "contacto": "Defensoría del Pueblo",
+  "pasos": [
+    "Guarda el mensaje, el sobre y todas las hojas. Anota qué día y a qué hora te llegaron.",
+    "Busca quién te escribió, qué te pide y si hay una fecha o un plazo. Si tienes dudas, confirma el mensaje por un canal oficial que encuentres por tu cuenta.",
+    "Muéstrale todo al abogado. Pídele que revise cuánto tiempo tienes y cómo responder. La fecha del papel puede ser distinta del día en que lo recibiste."
+  ],
+  "rutas": {
+    "recibi_demanda": {
+      "nombre": "Recibí una demanda o una notificación",
+      "calma": "Es normal que te asustes al leer algo así. Vamos paso a paso. Recibir un mensaje no significa que ya hayas perdido un caso.",
+      "orientacion": "Si alguien presentó una demanda, le pidió a un juez que decida algo. Si solo tienes un aviso, primero revisa de qué se trata y a quién va dirigido. Podrían estar citándote por otro motivo.",
+      "entidad": "Consultorio jurídico universitario",
+      "pedir": "Puedes empezar por un consultorio jurídico universitario. Allí revisan si pueden ayudarte gratis. Si no sabes dónde hay uno, llama a la Defensoría y pide orientación.",
+      "frase": "Me llegó un documento y no sé cómo responder. ¿Me ayudan a entender qué me piden, si tengo un plazo y dónde conseguir un abogado gratis?",
+      "fuentes": {
+        "Procesos civiles · Ley 1564 de 2012, artículos 73 y 96": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+        "Consultorios jurídicos · Ley 2113 de 2021, artículos 8 y 9": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026"
+      }
+    },
+    "me_denunciaron": {
+      "nombre": "Me denunciaron",
+      "calma": "Respira un momento. Que alguien te haya denunciado no significa que seas culpable. Puedes pedir ayuda desde ahora.",
+      "orientacion": "Si te dijeron que hay una denuncia en tu contra, pide ayuda para confirmar qué pasó. Si te citaron, revisa si te llaman como testigo o porque te están investigando.",
+      "entidad": "Defensoría del Pueblo",
+      "pedir": "Si es un asunto penal y no tienes abogado, pide un defensor público en la Defensoría del Pueblo. Si estás detenido, pide hablar con un abogado ahora. Si ya tienes uno, avísale hoy.",
+      "frase": "Me dijeron que hay una denuncia en mi contra. Necesito hablar con un abogado. ¿Cómo puedo pedir un defensor público?",
+      "fuentes": {
+        "Defensa penal · Ley 906 de 2004, artículos 8, 118 y 119": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787"
+      }
+    }
+  },
+  "lectura": {
+    "aviso": "Esta guía explica las palabras que encontró el lector. Puede omitir partes o leerlas mal. Compara cada dato con el original. No confirma que el documento sea auténtico ni calcula cuándo vence un plazo.",
+    "asuntos": [
+      [["alimentos", "cuota alimentaria", "cuotas alimentarias"], "apoyo económico para cubrir necesidades básicas"],
+      [["restitución de inmueble", "restitución del inmueble"], "una petición para que se devuelva un inmueble"],
+      [["arrendamiento", "canon de arrendamiento", "cánones de arrendamiento"], "un contrato de arriendo"],
+      [["pagaré", "letra de cambio", "mandamiento de pago", "obligación dineraria", "cobro de dinero"], "el cobro de dinero"],
+      [["embargo", "embargar", "embargado"], "una posible restricción sobre dinero o bienes"],
+      [["custodia", "cuidado personal del menor"], "quién se encarga del cuidado de un niño o niña"],
+      [["conciliación"], "la posibilidad de llegar a un acuerdo con ayuda de otra persona"],
+      [["denuncia penal", "noticia criminal", "investigación penal"], "un hecho que podría investigarse como delito"]
+    ],
+    "acciones": [
+      [["se suspende", "se aplaza", "reprogramar", "se reprograma", "se cancela"], "Se menciona un cambio o una suspensión. Confirma si la fecha que ves todavía sirve."],
+      [["se cita", "deberá comparecer", "se fija fecha", "cítese", "convóquese"], "Hay una referencia a una cita. Confirma a quién llaman y si debe asistir en persona o por internet."],
+      [["córrase traslado", "correr traslado", "se corre traslado", "para que conteste", "para que se pronuncie"], "Se menciona una oportunidad para responder. Busca a quién se la dan y desde qué momento se cuenta."],
+      [["líbrese mandamiento", "librar mandamiento", "se libra mandamiento"], "El texto habla de una orden de pago. Revisa con tu abogado si la orden se dirige a ti y qué opciones tienes."],
+      [["inadmitir", "inadmite", "inadmitida"], "Se menciona una demanda que necesita correcciones. Pregunta quién debe hacerlas."],
+      [["requiérase", "se requiere a", "deberá aportar"], "Se pide a alguien que haga o entregue algo. Confirma quién debe hacerlo y qué le piden."]
+    ],
+    "claves": [
+      [["auto admisorio", "admite la demanda", "admitir la demanda"], "Admisión de la demanda", "Se habla de darle trámite a una demanda. Busca la parte que dice «Resuelve» para ver qué decidió el juez."],
+      [["mandamiento de pago", "mandamiento ejecutivo"], "Orden de pago", "Busca cuánto dinero se menciona, quién lo pide y qué ordenó el juez. Pide que revisen contigo las opciones para responder."],
+      [["traslado", "contestar la demanda", "contestación de la demanda"], "Oportunidad para responder", "Busca qué puedes responder y en cuánto tiempo. Pregunta desde cuándo se cuenta ese tiempo."],
+      [["pretensiones", "solicito al despacho"], "Lo que alguien pide", "Aquí puede aparecer lo que la otra persona quiere conseguir. Una petición y una decisión son cosas distintas."],
+      [["hechos"], "Lo que se cuenta", "Esta parte relata lo ocurrido según quien escribe. Señala lo que quieras aclarar con tu abogado."],
+      [["audiencia", "comparecer", "citación", "se cita"], "Posible cita", "Revisa si debes asistir, en qué calidad, a qué hora y si es por internet o en un lugar. Confirma si la cita sigue en pie."],
+      [["indagación", "investigado", "indiciado", "imputación", "interrogatorio"], "Investigación", "Pide que te expliquen qué se investiga y qué papel tienes. Habla con un abogado antes de dar tu versión."],
+      [["testigo"], "Testigo", "Un testigo cuenta lo que sabe. Confirma si esa palabra se refiere a ti o a otra persona."],
+      [["notificación", "notificar", "notifíquese"], "Aviso de una decisión o actuación", "Identifica qué te están comunicando y conserva la prueba de cuándo recibiste el aviso."],
+      [["resuelve", "ordena", "dispone"], "Parte de la decisión", "Lee los puntos que siguen. Busca a quién se dirige cada uno y qué le pide hacer."],
+      [["radicado", "radicación"], "Número del caso", "Es una referencia para buscar el caso. Tenla a mano al pedir ayuda por un canal oficial."],
+      [["denuncia"], "Denuncia", "Alguien informó de unos hechos. Confirma con un abogado si el documento habla de ti y en qué calidad."],
+      [["demanda"], "Demanda", "Es una solicitud a un juez. Busca quién la presenta, contra quién y qué pide."]
+    ]
+  }
+}

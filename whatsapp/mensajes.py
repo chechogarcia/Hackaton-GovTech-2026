@@ -2,7 +2,7 @@
 import logging
 import re
 
-from core import documentos, monto, rutas, ubicacion, voz
+from core import defensa, documentos, monto, rutas, ubicacion, voz
 from core.flujo import (
     AUTOLESION, OPCIONAL, TEMA_SIN_RUTA, Pregunta, Resultado, abogado, guia, mensaje_remision, tema,
 )
@@ -137,6 +137,18 @@ def resultado(r: Resultado) -> str:
     municipio = r.clasificacion.datos.get("municipio", "") if r.clasificacion else ""
     if r.tipo == "ruta":
         return ConVoz(_ruta(r, municipio), _ruta_hablada(r))
+    d = rutas.cargar("defensa")
+    if ficha := d["rutas"].get(r.motivo):
+        contacto = defensa.contacto()
+        voz_guia = [ficha["calma"], d["urgente"], d["ayuda"], ficha["pedir"], contacto["contacto"]]
+        if not d["aprobada"]:
+            voz_guia.insert(0, d["aviso"])
+        partes = [*voz_guia, contacto["enlace"], ficha["orientacion"], *d["pasos"], ficha["frase"]]
+        for sede in ubicacion.mejores(ficha["entidad"], municipio, r.clasificacion.datos, maximo=1):
+            partes.extend([sede["nombre"], sede["motivo"], *ubicacion.detalles(sede), ubicacion.llegar_a(sede)])
+        partes.extend(ficha["fuentes"])
+        partes.extend([f"No envíes fotos aquí. Para leer el documento, elige «{ficha['nombre']}» en {WEB}", PIE])
+        return ConVoz("\n\n".join(filter(None, partes)), " ".join(voz_guia))
     return ConVoz(_remision(r, municipio), _remision_hablada(r))
 
 

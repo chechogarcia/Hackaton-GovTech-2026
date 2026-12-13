@@ -16,6 +16,7 @@ st.set_page_config(page_title="CercanIA", page_icon="🚪", layout="centered")
 
 
 def volver_a_empezar() -> None:
+    st.session_state.pop("relato_peticion", None)
     st.session_state.pop("resultado", None)
     st.session_state.pop("aviso_voz", None)
     st.session_state.pop("hechos_documento", None)
@@ -144,6 +145,8 @@ def pedir_grabacion() -> None:
 
 
 def mostrar_formulario() -> None:
+    from core import defensa
+
     con_voz = voz.disponible()
     if con_voz:
         pedir_grabacion()
@@ -155,13 +158,24 @@ def mostrar_formulario() -> None:
         max_chars=MAX_CARACTERES,
         placeholder="Cuéntalo con tus palabras, como se lo dirías a un amigo.",
     )
-    if not st.button("¿A dónde voy?", type="primary", width="stretch"):
+    enviar = st.button("¿A dónde voy?", type="primary", width="stretch")
+    st.caption("También puedes elegir una opción sin contar tu historia.")
+    for clave, nombre in defensa.opciones().items():
+        if st.button(nombre, width="stretch"):
+            resultado = flujo.iniciar(relato, seleccion=clave) if relato.strip() else flujo.recibir(clave)
+            guardar_resultado(resultado)
+            st.rerun()
+    if not enviar:
         return
-    if len(relato.split()) < 3:
+    if len(relato.split()) < 3 and not defensa.detectar(relato):
         st.warning("Cuéntanos un poco más para poder orientarte.")
         return
+    # Solo en la memoria de esta sesión, para llenar los hechos si pide un derecho de petición.
     with st.spinner("Buscando a qué puerta tocar…"):
-        guardar_resultado(flujo.iniciar(relato))
+        resultado = flujo.iniciar(relato)
+        if resultado.tipo == "ruta" or resultado.tipo == "pregunta":
+            st.session_state.relato_peticion = relato
+        guardar_resultado(resultado)
     st.rerun()
 
 
@@ -528,7 +542,51 @@ def mostrar_autolesion() -> None:
     st.link_button(f"📋 {apoyo['enlace']['nombre']}", apoyo["enlace"]["url"], width="stretch")
 
 
+def mostrar_defensa(r: flujo.Resultado) -> None:
+    from core import defensa
+    from paginas import lector_defensa
+
+    d = rutas.cargar("defensa")
+    ficha = d["rutas"][r.motivo]
+    st.subheader(ficha["nombre"])
+    st.write(ficha["calma"])
+    st.info(d["urgente"])
+    if not d["aprobada"]:
+        st.warning(d["aviso"])
+    st.write(ficha["orientacion"])
+    st.subheader("Dónde pedir ayuda gratis")
+    st.write(d["ayuda"])
+    st.write(ficha["pedir"])
+    contacto = defensa.contacto()
+    with st.container(border=True):
+        st.markdown(f"**{contacto['nombre']}**")
+        st.write(contacto["contacto"])
+        st.link_button("Pedir orientación gratuita", contacto["enlace"], width="stretch")
+        st.caption("Cuando te atiendan, puedes decir")
+        st.write(ficha["frase"])
+    with st.expander("Buscar una sede cerca de mí"):
+        municipio = pedir_municipio(r)
+        if municipio and not mostrar_sedes(ficha["entidad"], municipio, r.clasificacion.datos):
+            st.info("No encontramos una sede. Puedes usar la línea gratuita de arriba.")
+        if directorio := ubicacion.directorio(ficha["entidad"]):
+            st.link_button(directorio["nombre"], directorio["url"])
+    lector_defensa.mostrar(r.motivo)
+    st.subheader("Qué hacer hoy")
+    for i, paso in enumerate(d["pasos"], 1):
+        st.write(f"{i}. {paso}")
+    with st.expander("¿De dónde sale esta información?"):
+        for nombre, url in ficha["fuentes"].items():
+            st.link_button(nombre, url)
+    for clave, nombre in defensa.opciones().items():
+        if clave != r.motivo and st.button(f"Ver otra opción · {nombre}"):
+            st.session_state.resultado = flujo.recibir(clave, r.riesgo, r.clasificacion.datos)
+            st.rerun()
+
+
 def mostrar_remision(r: flujo.Resultado) -> None:
+    if r.motivo in rutas.cargar("defensa")["rutas"]:
+        mostrar_defensa(r)
+        return
     st.subheader("Es mejor que hables con una persona")
     guia = flujo.guia(r)
     if tema := flujo.tema(r):

@@ -3,6 +3,7 @@
 - **Tú decides** qué nos cuentas. No tienes que hablar de violencia, salud, tus hijos ni otros temas íntimos.
 - **No guardamos tu relato.** Para orientarte no pedimos tu nombre, tu cédula ni tu ubicación exacta. Solo los pedimos si quieres escribirle a una entidad, y no los guardamos.
 - **Una inteligencia artificial lee lo que escribes** para orientarte. Es de otra empresa y está en Estados Unidos.
+- **Leer un documento es opcional.** Usa una copia sin datos personales. El servidor procesa las fotos, el PDF o el fragmento en memoria para reconocer palabras y referencias de tiempo. No los enviamos a una IA externa ni los guardamos en la base de datos, el historial o el pasaporte. Si descargas la guía, queda en tu dispositivo. No envíes documentos por WhatsApp.
 - **Nunca vendemos** tus datos.
 - Si creas un pasaporte, puedes **verlo, descargarlo y borrarlo** cuando quieras.
 
