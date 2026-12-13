@@ -26,9 +26,11 @@ TITULOS = [
 
 @pytest.fixture
 def estado(monkeypatch):
+    """Las pruebas del acceso con usuario corren con el tablero cerrado; las del abierto lo abren."""
     sesion: dict = {}
     monkeypatch.setattr(puente.st, "session_state", sesion)
     monkeypatch.setattr(portal.st, "session_state", sesion)
+    monkeypatch.setattr(portal, "ABIERTO", False)
     return sesion
 
 
@@ -326,6 +328,23 @@ def test_pocos_casos_no_muestra_cifras(base, estado):
     assert v["cifras"] == [] and v["bloques"] == []
     assert v["filtros"]["departamentos"] == [] and v["filtros"]["municipios"] == []
     assert divipola.departamentos()["11"] == "Bogotá D.C."
+
+
+@con_base
+def test_abierto_muestra_el_pais_sin_usuario_ni_registro(base, estado, monkeypatch):
+    monkeypatch.setattr(portal, "ABIERTO", True)
+    v = portal.vista()
+    assert v["pantalla"] == "panel" and v["abierto"] and v["suficientes"]
+    assert v["funcionario"]["region"] == "Nacional" and v["filtros"]["departamento_fijo"] is None
+    assert min(valores_mostrados(v)) >= panel.MINIMO
+    accion("filtrar", {"departamento": "11"})
+    v = portal.vista()
+    assert v["filtros"]["departamento"] == "11" and v["cifras"][0]["valor"] != "1.500"
+    assert accesos() == [] and "funcionario" not in estado
+
+    v = entrar(NACIONAL)  # un funcionario que entra sigue con su usuario y su registro
+    assert v["pantalla"] == "panel" and not v["abierto"]
+    assert accesos()[0][0] == NACIONAL
 
 
 def test_etiquetas_con_tildes():

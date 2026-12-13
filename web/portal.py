@@ -52,6 +52,12 @@ DEPARTAMENTO = "portal_departamento"
 MUNICIPIO = "portal_municipio"
 TERMINADA = "portal_sesion_terminada"
 
+# Para la demostración el tablero se abre sin usuario ni contraseña, con todo el país. Siguen
+# valiendo las mismas reglas: solo datos anónimos y ningún grupo de menos de panel.MINIMO casos.
+# Un funcionario que entra con su usuario sigue viendo solo su región. Con False, vuelve a pedir acceso.
+ABIERTO = True
+VISITANTE = {"usuario": None, "nombre": "Acceso abierto", "entidad": "Demostración", "region": auth.NACIONAL}
+
 
 # --- Etiquetas (las mismas de la página anterior) ---------------------------------------
 
@@ -152,7 +158,7 @@ def _elegir(funcionario: dict, registros: list[dict], departamento, municipio) -
     departamento, municipio = _validos(funcionario, registros, departamento, municipio)
     st.session_state[DEPARTAMENTO] = departamento
     st.session_state[MUNICIPIO] = municipio
-    if funcionario["region"] == auth.NACIONAL:
+    if funcionario["region"] == auth.NACIONAL and funcionario["usuario"]:  # el acceso abierto no tiene usuario
         region = departamento or auth.NACIONAL
         if region != st.session_state.get("region_vista"):
             auth.registrar_acceso(funcionario["usuario"], region)
@@ -202,7 +208,7 @@ def _salir(datos: dict) -> None:
 @_con_base
 def _filtrar(datos: dict) -> None:
     """Una clave que no llega no cambia nada; None es «Todos»."""
-    funcionario = sesion()
+    funcionario = sesion() or (VISITANTE if ABIERTO else None)
     if funcionario is None:
         return
     registros = panel.consultar(funcionario["region"])
@@ -341,6 +347,7 @@ def _vista_panel(funcionario: dict) -> dict:
 
     return {
         "pantalla": "panel",
+        "abierto": funcionario["usuario"] is None,
         "funcionario": {
             "nombre": funcionario["nombre"],
             "entidad": funcionario["entidad"],
@@ -363,6 +370,8 @@ def vista() -> dict:
         funcionario = sesion()
         if funcionario is None:
             terminada = st.session_state.pop(TERMINADA, False)
+            if ABIERTO:
+                return _vista_panel(VISITANTE)
             return {"pantalla": "acceso", "mensaje": SESION_TERMINADA if terminada else None}
         return _vista_panel(funcionario)
     except (psycopg.Error, PoolTimeout) as e:

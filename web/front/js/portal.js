@@ -237,7 +237,9 @@ function pintarLateral(d, dentro) {
       h('p', {}, 'Zonas calientes usa datos oficiales y se ve sin entrar. Las consultas piden usuario y contraseña.')));
   } else avisoLateral.replaceChildren();
 
-  if (dentro) {
+  usuario.hidden = !!(dentro && d.abierto);  // acceso abierto de demostración: no hay a quién mostrar ni de dónde salir
+  if (dentro && d.abierto) usuario.replaceChildren();
+  else if (dentro) {
     const fn = d.funcionario || {};
     const salir = h('button', { type: 'button', class: 'icono-t', 'aria-label': 'Salir', 'data-globo': 'Salir' }, ico('salir'));
     salir.addEventListener('click', () => ctx.enviar('portal.salir'));
