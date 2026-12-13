@@ -1,5 +1,6 @@
 {
   "estado": "PRUEBA",
   "aviso_uso": "Este servicio te orienta: no es asesoría jurídica. Lo que cuentes se procesa con un servicio de inteligencia artificial externo y no lo guardamos. No escribas nombres ni números de documento.",
-  "estadisticas": "Acepto que guarden el tipo de problema y el municipio, sin identificarme, para ayudar a las entidades a planear. Es opcional."
+  "estadisticas": "Acepto que guarden el tipo de problema y el municipio, sin identificarme, para ayudar a las entidades a planear. Es opcional.",
+  "pasaporte": "Acepto que guarden mi número de WhatsApp, el historial de mis orientaciones (sin lo que conté) y los radicados que yo agregue, para poder consultarlos. Es opcional y puedo borrarlo cuando quiera."
 }

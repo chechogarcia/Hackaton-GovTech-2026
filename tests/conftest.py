@@ -12,5 +12,5 @@ from core import config  # noqa: E402
 def sin_secretos_reales(monkeypatch):
     """Las pruebas nunca usan la clave de Claude ni la base de datos reales."""
     monkeypatch.setattr(config, "_secretos_locales", dict)
-    for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL"):
+    for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL", "CROMA_API_KEY", "DEMO_MODE"):
         monkeypatch.delenv(clave, raising=False)

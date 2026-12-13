@@ -37,3 +37,51 @@ create table if not exists accesos_panel (
     region text not null
 );
 alter table accesos_panel enable row level security;
+
+-- demo separa los pasaportes de demostración (el código se ve en pantalla) de los reales:
+-- con DEMO_MODE activo nunca se puede abrir el pasaporte de una persona real.
+create table if not exists pasaportes (
+    id uuid primary key default gen_random_uuid(),
+    telefono text not null,
+    demo boolean not null,
+    creado timestamptz not null default now(),
+    consentimiento_fecha timestamptz not null default now(),
+    unique (telefono, demo)
+);
+alter table pasaportes enable row level security;
+
+-- Solo el día, sin relato.
+create table if not exists orientaciones (
+    id uuid primary key default gen_random_uuid(),
+    pasaporte_id uuid not null references pasaportes on delete cascade,
+    fecha date not null default (now() at time zone interval '-05:00')::date,
+    categoria text not null,
+    ruta_id text,
+    autoridad text
+);
+create index if not exists orientaciones_pasaporte on orientaciones (pasaporte_id);
+alter table orientaciones enable row level security;
+
+create table if not exists radicados (
+    id uuid primary key default gen_random_uuid(),
+    pasaporte_id uuid not null references pasaportes on delete cascade,
+    radicado text not null,
+    alias text not null default '',
+    ultima_consulta timestamptz,
+    cache_json jsonb,
+    unique (pasaporte_id, radicado)
+);
+alter table radicados enable row level security;
+
+create table if not exists codigos_acceso (
+    telefono text not null,
+    demo boolean not null,
+    codigo_hash text not null,
+    solicitado timestamptz not null default now(),
+    expira timestamptz not null,
+    usado boolean not null default false,
+    intentos int not null default 0,
+    bloqueado_hasta timestamptz,
+    primary key (telefono, demo)
+);
+alter table codigos_acceso enable row level security;

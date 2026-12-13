@@ -1,7 +1,13 @@
 """Orientación (web): cuenta tu problema y te decimos a qué puerta tocar."""
-import streamlit as st
+import logging
 
-from core import db, divipola, flujo, registro, rutas, ubicacion
+import psycopg
+import streamlit as st
+from psycopg_pool import PoolTimeout
+
+from core import db, divipola, flujo, pasaporte, registro, rutas, ubicacion
+
+log = logging.getLogger(__name__)
 
 MAX_CARACTERES = 2000
 MENSAJES_REMISION = {
@@ -22,6 +28,31 @@ def guardar_resultado(r: flujo.Resultado) -> None:
     st.session_state.resultado = r
     if st.session_state.get("acepto_estadisticas"):
         registro.guardar(r, "web", st.session_state.get("municipio_elegido"))
+    st.session_state.resultado_guardado = guardar_en_pasaporte(r)
+
+
+def guardar_en_pasaporte(r: flujo.Resultado) -> bool:
+    """Si la persona tiene abierto su pasaporte, agrega la consulta a su historial."""
+    pasaporte_id = st.session_state.get("pasaporte")
+    if not (pasaporte_id and pasaporte.se_puede_guardar(r)):
+        return False
+    try:
+        if not pasaporte.existe(pasaporte_id):
+            return False
+        pasaporte.agregar_orientacion(pasaporte_id, r)
+    except (psycopg.Error, PoolTimeout) as e:
+        log.warning("No se pudo guardar en el pasaporte (%s)", type(e).__name__)
+        return False
+    return True
+
+
+def ofrecer_pasaporte(r: flujo.Resultado) -> None:
+    if not pasaporte.se_puede_guardar(r):
+        return
+    if st.session_state.get("resultado_guardado"):
+        st.caption("Guardamos esta orientación en tu pasaporte.")
+    elif db.disponible() and pasaporte.es_demo():
+        st.page_link("paginas/mi_pasaporte.py", label="Guardar en Mi pasaporte", icon="🪪")
 
 
 def responder(valor: str) -> None:
@@ -185,6 +216,7 @@ def orientacion() -> None:
         {"pregunta": mostrar_pregunta, "ruta": mostrar_ruta, "remision": mostrar_remision}[
             resultado.tipo
         ](resultado)
+        ofrecer_pasaporte(resultado)
         st.button("Volver a empezar", on_click=volver_a_empezar, width="stretch")
 
     st.caption("Esto es orientación, no asesoría jurídica.")
@@ -193,6 +225,7 @@ def orientacion() -> None:
 st.navigation(
     [
         st.Page(orientacion, title="Orientación", icon="🚪", default=True),
+        st.Page("paginas/mi_pasaporte.py", title="Mi pasaporte", icon="🪪"),
         st.Page("paginas/panel_entidades.py", title="Panel para entidades", icon="📊"),
     ]
 ).run()
