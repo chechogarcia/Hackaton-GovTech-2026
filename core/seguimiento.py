@@ -8,6 +8,8 @@ from __future__ import annotations
 import logging
 from datetime import date, datetime, timedelta, timezone
 
+import psycopg
+
 from core import db, kapso, peticion, plazos
 
 log = logging.getLogger(__name__)
@@ -51,13 +53,18 @@ def registrar(pasaporte_id: str, entidad: str, radicacion: date, dias_por_tipo: 
 
 
 def listar(pasaporte_id: str) -> list[dict]:
-    with db.conexion() as c:
-        return c.execute(
-            """select id, entidad, tipo, radicado, fecha_radicacion, fecha_limite, estado,
-                      aviso_hoy, aviso_vencida
-               from peticiones where pasaporte_id = %s order by estado desc, fecha_limite""",
-            (pasaporte_id,),
-        ).fetchall()
+    """Si la tabla aún no existe, no hay peticiones: el resto del pasaporte debe seguir funcionando."""
+    try:
+        with db.conexion() as c:
+            return c.execute(
+                """select id, entidad, tipo, radicado, fecha_radicacion, fecha_limite, estado,
+                          aviso_hoy, aviso_vencida
+                   from peticiones where pasaporte_id = %s order by estado, fecha_limite""",
+                (pasaporte_id,),
+            ).fetchall()
+    except psycopg.errors.UndefinedTable:
+        log.error("Falta crear la tabla peticiones (core/esquema.sql)")
+        return []
 
 
 def marcar_respondida(pasaporte_id: str, peticion_id: str, respondida: bool = True) -> None:
@@ -91,6 +98,10 @@ def quitar(pasaporte_id: str, peticion_id: str) -> None:
 
 def enviar_avisos(dia: date | None = None) -> dict:
     """Envía por WhatsApp los avisos que tocan hoy. Lo llama una vez al día el servicio de avisos.
+
+    DESACTIVADO por ahora: WhatsApp no deja enviar texto libre si la persona no escribió en las
+    últimas 24 horas, y estos avisos salen 10 a 30 días después. Antes de activarlo hace falta una
+    plantilla aprobada por Meta. La página no promete avisos.
 
     Solo pasaportes reales (no de demostración). Marca cada aviso antes de enviarlo para no
     repetirlo si el servicio se llama dos veces. Devuelve conteos, sin teléfonos.

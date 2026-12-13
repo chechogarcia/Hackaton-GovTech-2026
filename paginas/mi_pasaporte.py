@@ -207,7 +207,7 @@ def mostrar_peticiones(pasaporte_id: str) -> None:
     st.page_link("paginas/peticion.py", label="Pedir algo a una entidad", icon="✉️")
     filas = seguimiento.listar(pasaporte_id)
     if not filas:
-        st.caption("Cuando entregues una petición y pidas que te avisemos, la verás aquí.")
+        st.caption("Cuando entregues una petición y guardes la fecha, la verás aquí.")
     tipos, hoy = peticion.tipos(), seguimiento.hoy()
     for f in filas:
         with st.container(border=True):

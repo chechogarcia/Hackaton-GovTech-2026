@@ -22,7 +22,7 @@ La persona escribe, o cuenta con su voz, por ejemplo: *"Mi vecino pone música h
 - qué hacer antes, qué llevar, si puede avanzar sin salir de casa y cómo llegar;
 - si necesita abogado y cómo conseguirlo gratis;
 - su siguiente paso;
-- en la web, dos documentos PDF para llevar: sus pasos en lenguaje claro y un resumen para quien la atienda.
+- dos documentos PDF para llevar, en la web y en WhatsApp: sus pasos en lenguaje claro y un resumen para quien la atienda.
 
 Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta violencia o peligro, muestra **primero** los contactos de emergencia.
 
@@ -74,14 +74,28 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 ## Documentos para llevar
 
-Cuando hay una ruta clara, la web ofrece dos PDF ([`core/documentos.py`](core/documentos.py)):
+Cuando hay una ruta clara, la web y el bot de WhatsApp ofrecen dos PDF ([`core/documentos.py`](core/documentos.py)):
 
 | Documento | Para quién | Qué trae |
 | --- | --- | --- |
 | Mis pasos | La persona | A dónde ir, qué decir, qué llevar y qué hacer si no funciona, en lenguaje claro |
 | Resumen del caso | Quien la atiende | Datos que dio la persona, competencia y su fundamento, normas, requisito previo y soportes |
 
-Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. Por ahora no se envían por WhatsApp ni a las entidades.
+Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. En WhatsApp, el bot pregunta antes de enviarlos, y los archivos quedan en el chat y en Kapso. No se envían a las entidades.
+
+## Derecho de petición con seguimiento
+
+Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
+
+1. **Preguntas, una por pantalla:** entidad, qué pide (con ideas sugeridas), qué pasó (frase por frase), nombre, tipo y número de documento, correo, celular o dirección, y ciudad. Son los requisitos del art. 16 de la Ley 1755 de 2015. Si la persona viene de una orientación, la entidad, la ciudad y los hechos se llenan con lo que ya contó (el relato solo vive en la sesión) y solo se pregunta lo que falta.
+2. **Escrito formal** con el **modelo de PQR del equipo** ([`data/peticion.json`](data/peticion.json) → `plantilla`): lugar y fecha, «Señores, ENTIDAD, E. S. D.», asunto, introducción, I. HECHOS (PRIMERO, SEGUNDO…), II. CONSIDERACIONES (la situación y la norma de la ruta firmada, más los plazos del art. 14), III. PETICIÓN (PRIMERA, SEGUNDA…), anexos si los hay, NOTIFICACIONES y firma. Lo arma el código, sin IA ([`core/peticion.py`](core/peticion.py)). Cambios frente al modelo, aprobados: «con Cédula…» en vez de «identificado» y la cita del Código sin la frase repetida.
+3. **Versión en lenguaje claro** para que la persona revise cada pedido: lo deja, lo cambia, lo quita o agrega otro. Al aprobar se guarda una huella del escrito: si algo cambia, el visto bueno deja de valer.
+4. **Entrega:** con los secretos `SMTP_*` configurados, el botón **Enviar ahora** manda el escrito y el PDF al correo de PQRS de la entidad, con copia a la persona y su correo como dirección de respuesta ([`core/correo.py`](core/correo.py), solo biblioteca estándar). La fecha del envío es la de radicación (Ley 1755, art. 15) y el plazo se calcula de inmediato. Un doble toque no envía dos veces. Sin SMTP, la página ofrece el PDF y un enlace que abre el correo de la persona. La app no inventa correos de entidades: la persona copia el de la página oficial. El proveedor de correo trata datos personales, así que la política de datos debe mencionarlo antes de activarlo.
+5. **Plazo:** con la fecha de entrega, [`core/plazos.py`](core/plazos.py) calcula días hábiles con los festivos de la Ley 51 de 1983. Son 10 días para copias o información, 15 para lo general y 30 para consultas (Ley 1755, art. 14). Por ejemplo, 15 días hábiles desde el 13 de diciembre de 2026 vencen el martes 5 de enero de 2027.
+6. **Seguimiento:** con Mi pasaporte abierto, la pestaña **Mis peticiones** muestra cuántos días faltan y permite marcar «Ya me respondieron» o registrar una prórroga (máximo el doble del plazo). Solo se guardan la entidad, el tipo, el radicado y las fechas. El escrito, el nombre y el documento no se guardan.
+7. **Avisos por WhatsApp: preparados, pero desactivados.** WhatsApp exige una plantilla aprobada por Meta para escribirle a alguien días después. La web no los promete: pide anotar la fecha.
+
+Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato, basado en el modelo de PQR del equipo, lo aprobó el abogado Esteban Arce ese mismo día.
 
 ## Cómo elige la sede
 
@@ -120,7 +134,8 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
-- Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad.
+- Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad. Si los pide por WhatsApp, pasan por WhatsApp y por Kapso, que los conserva en su plataforma.
+- El nombre, el documento y el contacto solo se piden para armar un derecho de petición. No van a la IA y no se guardan. Por defecto la persona entrega el escrito; solo si el equipo configura el correo (`SMTP_*`) y la persona pulsa «Enviar ahora», el escrito sale a la entidad por ese proveedor de correo.
 - El pasaporte se puede descargar desde la web y borrar por completo, desde la web o desde WhatsApp.
 - El panel solo muestra datos agregados. Los grupos con menos de 10 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
 - Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.
@@ -230,17 +245,3 @@ python scripts/hoja_a_json.py data/tabla_rutas.csv
 ## Equipo
 
 Tres abogados y un desarrollador. Todo el código se escribió durante el evento.
-
-## Derecho de petición con seguimiento
-
-Cuando a la persona le falta un papel o una información que tiene una entidad, la web ofrece **Pedir a una entidad** (`paginas/peticion.py`). También aparece debajo de cada ruta.
-
-1. **Preguntas, una por pantalla:** entidad, qué pide (con ideas sugeridas), qué pasó (frase por frase), nombre, tipo y número de documento, correo, celular o dirección, y ciudad. Son los requisitos del art. 16 de la Ley 1755 de 2015. Si la persona viene de una orientación, la entidad, la ciudad y los hechos se llenan con lo que ya contó (el relato solo vive en la sesión) y solo se pregunta lo que falta.
-2. **Escrito formal** con el **modelo de PQR del equipo** ([`data/peticion.json`](data/peticion.json) → `plantilla`): lugar y fecha, «Señores, ENTIDAD, E. S. D.», asunto, introducción, I. HECHOS (PRIMERO, SEGUNDO…), II. CONSIDERACIONES (la situación y la norma de la ruta firmada, más los plazos del art. 14), III. PETICIÓN (PRIMERA, SEGUNDA…), anexos si los hay, NOTIFICACIONES y firma. Lo arma el código, sin IA ([`core/peticion.py`](core/peticion.py)). Cambios frente al modelo, aprobados: «con Cédula…» en vez de «identificado» y la cita del Código sin la frase repetida.
-3. **Versión en lenguaje claro** para que la persona revise cada pedido: lo deja, lo cambia, lo quita o agrega otro. Al aprobar se guarda una huella del escrito: si algo cambia, el visto bueno deja de valer.
-4. **Entrega:** con los secretos `SMTP_*` configurados, el botón **Enviar ahora** manda el escrito y el PDF al correo de PQRS de la entidad, con copia a la persona y su correo como dirección de respuesta ([`core/correo.py`](core/correo.py), solo biblioteca estándar). La fecha del envío es la de radicación (Ley 1755, art. 15) y el plazo se calcula de inmediato. Un doble toque no envía dos veces. Sin SMTP, la página ofrece el PDF y un enlace que abre el correo de la persona. La app no inventa correos de entidades: la persona copia el de la página oficial. El proveedor de correo trata datos personales, así que la política de datos debe mencionarlo antes de activarlo.
-5. **Plazo:** con la fecha de entrega, [`core/plazos.py`](core/plazos.py) calcula días hábiles con los festivos de la Ley 51 de 1983. Son 10 días para copias o información, 15 para lo general y 30 para consultas (Ley 1755, art. 14). Por ejemplo, 15 días hábiles desde el 13 de diciembre de 2026 vencen el martes 5 de enero de 2027.
-6. **Seguimiento:** con Mi pasaporte abierto, la pestaña **Mis peticiones** muestra cuántos días faltan y permite marcar «Ya me respondieron» o registrar una prórroga (máximo el doble del plazo). Solo se guardan la entidad, el tipo, el radicado y las fechas. El escrito, el nombre y el documento no se guardan.
-7. **Avisos por WhatsApp:** `.github/workflows/avisos.yml` llama cada día a las 8:00 a. m. a `POST /avisos` del servicio de Render. Avisa el día del vencimiento y, si se vence sin respuesta, explica la tutela y remite a la Personería, la Defensoría o un consultorio jurídico. Requiere `AVISOS_SECRET` en Render y en los secretos de GitHub. No se envían avisos a pasaportes de demostración.
-
-Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026. El formato fue aprobado por el equipo jurídico el 13 de diciembre de 2026 (`"aprobada": true`).

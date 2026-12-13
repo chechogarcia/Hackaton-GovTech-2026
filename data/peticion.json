@@ -1,5 +1,5 @@
 {
-  "estado": "Aprobado por el equipo jurídico el 13 de diciembre de 2026. Normas verificadas con Croma (Función Pública) el 13 de diciembre de 2026.",
+  "estado": "Aprobada por el abogado Esteban Arce el 13 de diciembre de 2026. Normas verificadas con Croma (Función Pública) el mismo día.",
   "aprobada": true,
   "fuentes": [
     {
@@ -130,8 +130,8 @@
     "radicada": "Tu petición a {entidad} quedó entregada el {fecha_radicacion}. Por ley tienen {dias} días hábiles para responderte: hasta el {fecha_limite}.",
     "vence_hoy": "Hoy, {fecha_limite}, es el último día para que {entidad} te responda la petición. Si ya te respondieron, cuéntanos en Mi pasaporte.",
     "vencida": "{entidad} no te respondió a tiempo. El plazo era el {fecha_limite}. Puedes presentar una acción de tutela para que te respondan. Es gratis y no necesitas abogado. Te ayudan gratis: {ayuda}.",
-    "prorroga": "{entidad} pidió más tiempo. Ahora tienen hasta el {fecha_limite}. Ese día te avisamos.",
-    "te_avisamos": "Ese día te avisamos por WhatsApp."
+    "prorroga": "{entidad} pidió más tiempo. Ahora tienen hasta el {fecha_limite}.",
+    "anota": "Anota esta fecha."
   },
   "tutela": {
     "norma": "Constitución Política, art. 86; Decreto 2591 de 1991, arts. 10 y 14",
@@ -139,7 +139,7 @@
     "ayuda": "la Personería de tu municipio, la Defensoría del Pueblo (01 8000 914 814) o un consultorio jurídico",
     "ayuda_norma": "Ley 1755 de 2015, art. 23"
   },
-  "modelo": "MODELO PQR del equipo (PDF entregado el 13 de diciembre de 2026). Formato aprobado por el equipo jurídico el 13 de diciembre de 2026. Cambios aprobados por Esteban Arce el 13 de diciembre de 2026: «con Cédula de Ciudadanía No.» en lugar de «identificado», nombre completo del Código (Ley 1437 de 2011) sin la frase repetida, artículos 15 y 16 sustituidos por la Ley 1755, anexos solo si la persona aporta documentos.",
+  "modelo": "MODELO PQR del equipo (PDF entregado el 13 de diciembre de 2026). Cambios aprobados por Esteban Arce el 13 de diciembre de 2026: «con Cédula de Ciudadanía No.» en lugar de «identificado», nombre completo del Código (Ley 1437 de 2011) sin la frase repetida, artículos 15 y 16 sustituidos por la Ley 1755, anexos solo si la persona aporta documentos.",
   "tipos_documento": {
     "CC": "Cédula de Ciudadanía",
     "CE": "Cédula de Extranjería",

@@ -302,14 +302,14 @@ def mensaje(clave: str, **valores) -> str:
     return datos()["mensajes"][clave].format(**valores)
 
 
-def mensaje_radicada(entidad: str, radicacion: date, dias: int, con_aviso: bool = False) -> str:
-    """Solo promete el aviso si la petición quedó guardada para seguimiento."""
+def mensaje_radicada(entidad: str, radicacion: date, dias: int) -> str:
+    """No promete avisos: WhatsApp exige una plantilla aprobada para escribir días después."""
     limite = plazos.sumar_habiles(radicacion, dias)
     texto = mensaje(
         "radicada", entidad=entidad, fecha_radicacion=plazos.fecha_larga(radicacion),
         dias=dias, fecha_limite=plazos.fecha_larga(limite),
     )
-    return f"{texto} {mensaje('te_avisamos')}" if con_aviso else texto
+    return f"{texto} {mensaje('anota')}"
 
 
 def aviso_del_dia(fila: dict, hoy: date) -> tuple[str, str] | None:

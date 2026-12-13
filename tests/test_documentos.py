@@ -95,3 +95,38 @@ def test_los_codigos_de_la_tabla_se_muestran_con_tildes():
     etiquetas = rutas.cargar("documentos")["etiquetas"]
     for f in rutas.rutas():
         assert {f["categoria"], f["tipo_responsabilidad"], f["prioridad"]} <= set(etiquetas), f["id"]
+
+
+# --- Requisitos y datos que faltan (fichas para el funcionario) ---
+def test_requisitos_apuntan_a_rutas_y_tramites_reales():
+    tabla = rutas.cargar("requisitos")
+    assert set(tabla["rutas"]) <= set(IDS)
+    assert all(r["tramite"] in {"", *tabla["tramites"]} and r["faltan"] for r in tabla["rutas"].values())
+
+
+def test_los_requisitos_muestran_solo_lo_que_se_sabe(escrito):
+    documentos.entidad(ruta("civ_deu_005", monto="3 millones"), hechos="Le presté y no paga")
+    assert "Estimación razonada de la cuantía: $3.000.000, según la persona" in escrito()
+    assert "Descripción de los hechos: Consta en la sección 2" in escrito()
+    assert "Individualización de las partes: No consta" in escrito()
+    assert "pendiente de revisión por los abogados" in escrito()
+
+
+def test_sin_datos_nada_se_da_por_cumplido(escrito):
+    documentos.entidad(ruta("civ_deu_005"))
+    assert "Estimación razonada de la cuantía: No consta" in escrito()
+    assert "Consta en la sección 2" not in escrito()
+
+
+def test_con_peligro_no_se_muestran_los_requisitos_de_conciliar(escrito):
+    documentos.entidad(ruta("civ_deu_005", riesgo=True))
+    assert "Solicitud de conciliación" not in escrito() and "quien convoca" not in escrito()
+    assert "Información que falta" in escrito()
+    documentos.entidad(ruta("fam_ali_001", riesgo=True))
+    assert "Fijación de cuota ante el ICBF".lower() not in escrito().lower()
+
+
+def test_una_ruta_sin_ficha_no_inventa_requisitos(escrito):
+    sin_ficha = next(i for i in IDS if i not in rutas.cargar("requisitos")["rutas"])
+    documentos.entidad(ruta(sin_ficha))
+    assert "Requisitos y qué consta" not in escrito()

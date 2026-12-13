@@ -88,7 +88,7 @@ def base(monkeypatch):
     monkeypatch.setenv("DEMO_MODE", "true")
     db.crear_tablas()
     with db.conexion() as c:
-        c.execute("truncate pasaportes, orientaciones, radicados, codigos_acceso")
+        c.execute("truncate pasaportes, orientaciones, radicados, peticiones, codigos_acceso")
 
 
 def sql(texto):
@@ -170,6 +170,7 @@ def boton(at, texto):
 
 @con_base
 def test_pagina_recorrido(base, monkeypatch):
+    monkeypatch.setattr("streamlit.page_link", lambda *a, **k: None)  # la página se abre fuera del menú
     at = AppTest.from_file("../paginas/mi_pasaporte.py", default_timeout=60).run()
     at.text_input[0].input("300 000 0000")
     boton(at, "Pedir código").click().run()
@@ -182,7 +183,7 @@ def test_pagina_recorrido(base, monkeypatch):
     assert boton(at, "Crear mi pasaporte").disabled
     at.checkbox[0].check().run()
     boton(at, "Crear mi pasaporte").click().run()
-    assert not at.exception and len(at.tabs) == 2
+    assert not at.exception and len(at.tabs) == 3
     simular_croma(monkeypatch, Respuesta(200, RESPUESTA))
     at.text_input[0].input("123")
     boton(at, "Agregar").click().run()

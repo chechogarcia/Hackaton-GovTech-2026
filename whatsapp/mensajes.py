@@ -1,11 +1,14 @@
 """Textos del bot. El contenido jurídico sale de la fila y de los archivos de data/."""
+import logging
 import re
 
-from core import monto, rutas, ubicacion, voz
+from core import documentos, monto, rutas, ubicacion, voz
 from core.flujo import (
     AUTOLESION, OPCIONAL, TEMA_SIN_RUTA, Pregunta, Resultado, abogado, guia, mensaje_remision, tema,
 )
 from core.interprete import dice_autolesion
+
+log = logging.getLogger(__name__)
 
 WEB = "https://cercania-justicia.streamlit.app"
 PIE = "_Esto es orientación, no asesoría jurídica._"
@@ -47,6 +50,18 @@ class ConVoz(str):
     def __new__(cls, texto: str, voz: str):
         mensaje = super().__new__(cls, texto)
         mensaje.voz = voz
+        return mensaje
+
+
+class Archivo(ConVoz):
+    """Un PDF para enviar. El texto es lo que acompaña al archivo; el audio no lo lee."""
+
+    pdf: bytes
+    nombre: str
+
+    def __new__(cls, texto: str, pdf: bytes, nombre: str):
+        mensaje = super().__new__(cls, texto, "")
+        mensaje.pdf, mensaje.nombre = pdf, nombre
         return mensaje
 
 
@@ -312,6 +327,33 @@ def _remision(r: Resultado, municipio: str) -> str:
         PIE,
     ]
     return "\n\n".join(p for p in partes if p)
+
+
+def ofrecer_documentos(r: Resultado) -> str:
+    """Va junto a la respuesta o a la sede. Con riesgo, advierte antes de enviar nada."""
+    t = rutas.cargar("documentos")["whatsapp"]
+    partes = [t["oferta"], t["riesgo"] if r.riesgo else "", NO_ENTENDI]
+    return ConVoz("\n\n".join(p for p in partes if p), t["voz"])
+
+
+def documentos_pdf(r: Resultado, hechos: str) -> list[str]:
+    """Los mismos dos PDF de la web, en memoria. Si algo falla, la conversación sigue."""
+    t, datos = rutas.cargar("documentos")["whatsapp"], r.clasificacion.datos
+    municipio = datos.get("municipio", "")
+    try:
+        elegidas = ubicacion.mejores(ubicacion.lugar(r.fila), municipio, datos)
+        necesita = monto.abogado(r.fila, datos)
+        pdfs = (
+            documentos.ciudadano(
+                r, elegidas[0] if elegidas else None, abogado(r.fila, necesita, guia(r)) if necesita else ""
+            ),
+            documentos.entidad(r, municipio, hechos),
+        )
+    except Exception as e:  # noqa: BLE001
+        log.error("No se pudieron crear los documentos (%s)", type(e).__name__)
+        return [t["error"]]
+    textos = (t["ciudadano"], t["entidad"])
+    return [Archivo(*x) for x in zip(textos, pdfs, documentos.nombres(r))]
 
 
 def oferta(tipo: str) -> str:

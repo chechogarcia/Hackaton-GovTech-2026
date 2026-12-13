@@ -155,3 +155,63 @@ def test_envia_por_correo_una_sola_vez(smtp):
     assert "Por ley tienen 10 días hábiles" in texto(at)
     at.run()  # volver a cargar no reenvía
     assert len(smtp.recibidos) == 1
+
+
+# --- Guardar en Mi pasaporte y entidad sugerida ---
+def _lista(entidad):
+    from core.peticion import Pedido, Peticion
+    return Peticion(entidad=entidad, ciudad="Y", pedidos=[Pedido("Copia.", "informacion")],
+                    hechos=["H."], nombre="N", cedula="1000000001", correo="a@b.co")
+
+
+def _entregar(at, p):
+    from core import peticion, seguimiento
+    at.session_state.pet, at.session_state.pet_paso = p, "enviar"
+    at.session_state.pet_aprobada = peticion.huella(p, seguimiento.hoy())
+    at.run()
+    at.button(key="FormSubmitter:entrega-Ya la entregué").click().run()
+    boton(at, "📌 Guardar").click().run()
+    assert "Guardada en Mi pasaporte" in texto(at) and "avisamos" not in texto(at)
+
+
+def test_la_segunda_peticion_tambien_se_guarda(monkeypatch):
+    from core import db, seguimiento
+    guardadas = []
+    monkeypatch.setattr(db, "disponible", lambda: True)
+    monkeypatch.setattr(seguimiento, "registrar", lambda _, entidad, *a: guardadas.append(entidad))
+    at = AppTest.from_file("../paginas/peticion.py", default_timeout=30)
+    at.session_state.pasaporte = "prueba"
+    _entregar(at.run(), _lista("Entidad A"))
+    boton(at, "Empezar otra").click().run()
+    _entregar(at, _lista("Entidad B"))
+    assert guardadas == ["Entidad A", "Entidad B"]
+
+
+def test_sugiere_el_lugar_y_no_el_primer_paso():
+    import json
+    from pathlib import Path
+
+    from core import flujo
+    from core.interprete import Clasificacion
+    filas = json.loads((Path(__file__).parent.parent / "data/rutas.json").read_text(encoding="utf-8"))
+    f = next(x for x in filas if x["autoridad"].startswith("Propuesta de pago") and x["acudir_a"])
+    for riesgo in (False, True):
+        at = AppTest.from_file("../paginas/peticion.py", default_timeout=30)
+        c = Clasificacion(f["categoria"], f["subcategoria"], "alta", riesgo, {})
+        at.session_state.resultado = flujo.Resultado("ruta", riesgo, c, fila=f)
+        at.session_state.pet_paso = "entidad"
+        at.run()
+        usar = [b.label for b in at.button if b.label.startswith("Usar:")]
+        assert usar == ([] if riesgo else [f"Usar: {f['acudir_a']}"])
+
+
+def test_sin_la_tabla_el_pasaporte_sigue(monkeypatch):
+    import psycopg
+
+    from core import db, seguimiento
+
+    def falla():
+        raise psycopg.errors.UndefinedTable()
+
+    monkeypatch.setattr(db, "conexion", falla)
+    assert seguimiento.listar("prueba") == []

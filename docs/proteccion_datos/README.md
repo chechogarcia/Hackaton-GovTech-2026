@@ -14,5 +14,6 @@ Los abogados del equipo prepararon estos documentos para la entidad que adopte C
 | Salida rápida | Hecho en la web cuando hay señales de peligro |
 | Relato fuera de enlaces y registros técnicos | Hecho |
 | Datos del responsable y del oficial de datos | **Falta.** Se llenan en `data/responsable.json` |
-| GPS, nombre, cédula, edad y género | No se piden |
+| GPS, edad y género | No se piden |
+| Nombre y cédula | Solo se piden para armar un derecho de petición. No van a la IA ni se guardan |
 | Contratos con proveedores, estudio de impacto, registro ante la SIC y capacitación | Le corresponden a la entidad que lo adopte, antes de abrirlo al público |
