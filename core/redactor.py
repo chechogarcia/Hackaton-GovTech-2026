@@ -5,6 +5,9 @@ from core import llm
 
 CAMPOS = (
     "descripcion_corta",
+    "autoridad_competente",
+    "alcance",
+    "fundamento",
     "autoridad",
     "acudir_a",
     "requisito_previo",
@@ -22,6 +25,9 @@ Reglas:
 - Usa únicamente la información de la ficha. No agregues autoridades, normas, plazos,
   costos, montos, teléfonos ni pasos que no estén en ella.
 - No menciones ninguna ley, decreto, código o artículo distinto de los de la ficha.
+- "autoridad_competente" es quien resuelve el asunto y "fundamento" es la norma que lo dice.
+  "autoridad" es la puerta por donde conviene empezar. Si son distintas, di cuál resuelve el
+  caso y por cuál empieza, sin mandar a la persona directamente a un juzgado.
 - A veces "autoridad" no es una entidad sino un primer paso que la persona da por su cuenta
   (por ejemplo, un acuerdo o una solicitud escrita). En ese caso "acudir_a" es la entidad a la
   que va si ese paso no funciona: explica los dos en ese orden y no digas que el primero es
@@ -37,7 +43,8 @@ Reglas:
 - Escribe texto corrido, sin títulos, listas ni formato.
 
 Campos de la respuesta:
-- por_que: por qué empezar por esa autoridad o ese paso en este caso, con la norma de la ficha (máximo 2 frases).
+- por_que: quién resuelve este asunto, con la norma de la ficha, y por qué empezar por esa
+  puerta o ese paso (máximo 2 frases).
 - antes: qué debe hacer antes de ir, según requisito_previo (máximo 2 frases). Si es
   "ninguno", di que puede ir directamente.
 - siguiente_paso: lo primero que puede hacer hoy (1 frase)."""

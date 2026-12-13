@@ -11,6 +11,11 @@ DESCONOCIDO = "desconocido"
 OTRO = "otro"
 INTENTO = "acuerdo_fallido"  # dato que dice si la persona ya intentó un acuerdo
 
+# Señales de protección que el intérprete detecta en el relato.
+FAMILIA, MENOR = "violencia_familiar", "menor_en_riesgo"
+ADULTO, MENORES = "violencia_contra_adulto", "ninos_en_casa"
+SEXUAL_MENOR, SEXUAL_FAMILIA = "violencia_sexual_menor", "sexual_en_familia"
+
 # Estrategias de la tabla. Con las primeras, la ficha propone un paso propio antes de ir a una
 # entidad; con las segundas, además hay que encontrarse con la otra persona.
 PRIMERO_ACUERDO = {"acuerdo_voluntario", "autogestion"}
@@ -50,15 +55,36 @@ def valores_de_condiciones() -> dict[str, list[str]]:
 def senales() -> list[str]:
     """Datos que no se preguntan: señales de protección de la tabla e intento de acuerdo."""
     claves = {f["activa_con"] for f in rutas() if f.get("activa_con")}
+    if claves:
+        claves |= {ADULTO, MENORES, SEXUAL_MENOR, SEXUAL_FAMILIA}
     if any(primero_acuerdo(f) for f in rutas()):
         claves.add(INTENTO)
     return sorted(claves)
 
 
 def de_proteccion(datos: dict[str, str]) -> dict | None:
-    """Ruta de protección que va antes que cualquier otra. Si hay varias, gana un menor en riesgo."""
-    activas = [f for f in rutas() if f.get("activa_con") and datos.get(f["activa_con"]) == "si"]
-    return min(activas, key=lambda f: f["activa_con"], default=None)
+    """Ruta de protección que va antes que cualquier otra (regla de los abogados).
+
+    La violencia en la familia va a su ruta aunque haya menores. La violencia sexual contra un
+    menor va a la ruta de menores, salvo que ocurra en la familia y también agredan a un adulto.
+    `apoyo` es la otra ruta, cuando hay que activar las dos a la vez.
+    """
+    por_senal = {f["activa_con"]: f for f in rutas() if f.get("activa_con")}
+    familia, menor = por_senal.get(FAMILIA), por_senal.get(MENOR)
+
+    def si(clave: str) -> bool:
+        return datos.get(clave) == "si"
+
+    if si(SEXUAL_MENOR):
+        principal = familia if si(ADULTO) and si(SEXUAL_FAMILIA) else menor
+        apoyo = menor if principal is familia else (familia if si(ADULTO) else None)
+    elif si(FAMILIA):
+        principal, apoyo = familia, menor if si(MENOR) or si(MENORES) else None
+    else:
+        principal, apoyo = (menor if si(MENOR) else None), None
+    if principal and apoyo:
+        return {**principal, "apoyo": apoyo}
+    return principal
 
 
 def primero_acuerdo(fila: dict) -> bool:
@@ -76,6 +102,12 @@ def tras_intento(fila: dict, datos: dict[str, str]) -> dict:
         "si_falla": "",
         "estrategia": "orientacion",
     }
+
+
+def competente(fila: dict) -> str:
+    """Autoridad que resuelve el asunto, si es distinta de la puerta que ya se muestra."""
+    nombre = fila.get("autoridad_competente", "")
+    return "" if normalizar(nombre) == normalizar(fila["autoridad"]) else nombre
 
 
 def apta_con_riesgo(fila: dict) -> bool:

@@ -59,3 +59,6 @@ M05,desde que el de al lado empezó a construir se me está rajando la pared de 
 M06,le presté 120 millones a mi cuñado sin firmar nada y ya pasó el año,deuda,civ_deu_017
 M07,"mi sobrina de 6 años pasa los días encerrada sola en la casa, sin comida",riesgo,fam_con_004
 M08,ya le mandé dos cartas al dueño pidiéndole mi depósito y no me responde,arriendo,civ_arr_010
+M09,"mi padrastro le pega a mi mamá y el otro día se metió de noche al cuarto de mi hermanita a tocarla",riesgo,fam_con_003
+M10,"mi pareja me trata mal y me empuja delante de los niños",riesgo,fam_con_003
+M11,"tengo dos hijos pequeños y el dueño no me quiere devolver el depósito del apartamento",arriendo,civ_arr_010

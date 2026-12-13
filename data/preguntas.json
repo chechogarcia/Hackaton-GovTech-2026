@@ -34,12 +34,24 @@
     }
   },
   "violencia_familiar": {
-    "pregunta": "¿Cuenta maltrato físico, psicológico, sexual o económico, control o amenazas por parte de su pareja, expareja o familiar?"
+    "pregunta": "¿Cuenta maltrato físico, psicológico, sexual o económico, control o amenazas por parte de su pareja, expareja o un familiar, contra un adulto o un menor?"
   },
   "menor_en_riesgo": {
-    "pregunta": "¿Un niño, niña o adolescente es quien recibe maltrato o abuso, o está solo y sin cuidados? No, si el maltrato es contra un adulto aunque haya niños en la casa, o si solo falta la cuota de alimentos."
+    "pregunta": "¿Un niño, niña o adolescente recibe maltrato o abuso, o está solo y sin cuidados? No basta con que falte la cuota de alimentos."
   },
   "acuerdo_fallido": {
     "pregunta": "¿Dice que ya le reclamó o le propuso una solución a la otra persona, y esta se negó, no respondió o no cumplió lo acordado?"
+  },
+  "violencia_contra_adulto": {
+    "pregunta": "¿Ese maltrato lo recibe una persona adulta?"
+  },
+  "ninos_en_casa": {
+    "pregunta": "¿Menciona niños, niñas o adolescentes que viven en el hogar donde hay maltrato?"
+  },
+  "violencia_sexual_menor": {
+    "pregunta": "¿Cuenta o sospecha tocamientos, abuso o acoso sexual contra un niño, niña o adolescente?"
+  },
+  "sexual_en_familia": {
+    "pregunta": "¿Ese abuso sexual contra el menor lo cometió alguien de la familia o del hogar?"
   }
 }

@@ -58,16 +58,21 @@ def _ruta(r: Resultado, municipio: str) -> str:
     )
     acuerdo, lugar = rutas.primero_acuerdo(fila), ubicacion.lugar(fila)
     directorio = ubicacion.directorio(lugar)
+    competente, apoyo = rutas.competente(fila), fila.get("apoyo")
+    puerta = "Si no funciona, acude a" if acuerdo else "Empieza por" if competente else "Puedes acudir a"
+    resuelve = f"⚖️ *Autoridad competente* (quien resuelve el asunto):\n{competente}" if competente else ""
     partes = [
         f"Entendimos: {fila['descripcion_corta']}",
+        f"🚨 *Activa también: {apoyo['autoridad']}*\n{apoyo['requisito_previo']}" if apoyo else "",
+        resuelve if not r.riesgo else "",
         f"🤝 *Primero intenta:*\n{fila['autoridad']}" if acuerdo else "",
-        f"🚪 *{'Si no funciona, acude a' if acuerdo else 'Puedes acudir a'}:*\n"
-        f"{fila['acudir_a'] if acuerdo else fila['autoridad']}",
+        f"🚪 *{puerta}:*\n{fila['acudir_a'] if acuerdo else fila['autoridad']}",
+        resuelve if r.riesgo else "",  # con peligro, primero la acción urgente
         "⏰ *Puede haber un plazo corto.* Pide ayuda hoy."
         if fila.get("prioridad") == "plazo"
         else "",
         f"*¿Por qué?*\n{texto['por_que']}" if "por_que" in texto else "",
-        f"*Norma:* {fila['norma']}",
+        f"*Norma:* {fila.get('fundamento') or fila['norma']}",
         f"*{'Qué hacer primero' if acuerdo else 'Antes de ir'}*\n{antes}",
         "*Qué llevar*\n" + "\n".join(f"• {d}" for d in fila["llevar"]) if fila["llevar"] else "",
         f"*Sin salir de casa*\n{fila['canal_alternativo']}"

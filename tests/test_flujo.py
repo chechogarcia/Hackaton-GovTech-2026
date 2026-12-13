@@ -198,6 +198,7 @@ def test_tabla_real_bien_formada(monkeypatch):
     filas = rutas.rutas()
     assert len({f["id"] for f in filas}) == len(filas)
     columnas = {*fila("x", "y", "z"), "aprobada", "acudir_a", "estrategia", "prioridad",
+                "autoridad_competente", "alcance", "fundamento",
                 "metodos", "activa_con"}
     preguntas = rutas.cargar("preguntas")
     for f in filas:
@@ -252,12 +253,22 @@ def test_si_ya_lo_intento_pasa_a_la_entidad(tabla_reglas):
 
 def test_la_proteccion_va_antes_que_el_conflicto(tabla_reglas):
     assert seguir(True, violencia_familiar="si").fila["id"] == "violencia"
-    assert seguir(True, violencia_familiar="si", menor_en_riesgo="si").fila["id"] == "menor"
+    r = seguir(True, violencia_familiar="si", ninos_en_casa="si")
+    assert (r.fila["id"], r.fila["apoyo"]["id"]) == ("violencia", "menor")
+    assert seguir(True, violencia_familiar="si", menor_en_riesgo="si").fila["id"] == "violencia"
+    assert seguir(True, menor_en_riesgo="si").fila["id"] == "menor"
+    assert seguir(ninos_en_casa="si").fila["id"] == "acuerdo"  # tener niños no es un riesgo
+    sexual = {"violencia_sexual_menor": "si", "violencia_familiar": "si"}
+    assert seguir(True, **sexual).fila["id"] == "menor"
+    r = seguir(True, **sexual, violencia_contra_adulto="si")
+    assert (r.fila["id"], r.fila["apoyo"]["id"]) == ("menor", "violencia")
+    r = seguir(True, **sexual, violencia_contra_adulto="si", sexual_en_familia="si")
+    assert (r.fila["id"], r.fila["apoyo"]["id"]) == ("violencia", "menor")
     assert seguir(True, "no_se", violencia_familiar="si").fila["id"] == "violencia"
 
 
 def test_senales_van_en_el_esquema_y_no_se_preguntan(tabla_reglas):
-    assert rutas.senales() == ["acuerdo_fallido", "menor_en_riesgo", "violencia_familiar"]
+    assert {"acuerdo_fallido", "menor_en_riesgo", "violencia_familiar"} < set(rutas.senales())
     datos = interprete._esquema()["properties"]["datos"]["properties"]
     assert datos["violencia_familiar"]["enum"] == ["si", "no"]
     assert "violencia_familiar" not in rutas.valores_de_condiciones()

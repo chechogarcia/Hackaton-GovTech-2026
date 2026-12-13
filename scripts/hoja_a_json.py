@@ -22,7 +22,8 @@ COLUMNAS = [
 ]
 PUEDEN_IR_VACIAS = {"condiciones", "si_falla", "llevar", "canal_alternativo"}
 # Opcionales: si la hoja no las trae, la app funciona sin ellas.
-OPCIONALES = ["acudir_a", "estrategia", "prioridad", "metodos", "activa_con"]
+TEXTOS_OPCIONALES = ["autoridad_competente", "alcance", "fundamento", "acudir_a"]
+OPCIONALES = [*TEXTOS_OPCIONALES, "estrategia", "prioridad", "metodos", "activa_con"]
 CODIGOS = ("id", "categoria", "subcategoria", "tipo_responsabilidad")
 TIPOS = {"contractual", "extracontractual", "no_aplica"}
 
@@ -87,10 +88,12 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
             condiciones[clave] = valor.strip() if clave == "municipio" else _codigo(valor)
         fila["condiciones"] = condiciones
         # Columna opcional: mientras falte una aprobación, la app avisa que está en revisión.
-        fila["aprobada"] = normalizar(original.get("aprobada", "")) == "si"
+        # «Sin firma» en aval_profesional significa que falta el visto bueno de un abogado.
+        firmada = normalizar(original.get("aval_profesional", "")) != "sin firma"
+        fila["aprobada"] = normalizar(original.get("aprobada", "")) == "si" and firmada
         for c in OPCIONALES:
             valor = original.get(c, "")
-            fila[c] = valor if c == "acudir_a" else _codigo(valor)
+            fila[c] = valor if c in TEXTOS_OPCIONALES else _codigo(valor)
         fila["metodos"] = [_codigo(m) for m in _lista(original.get("metodos", ""))]
         for m in set(fila["metodos"]) - set(rutas.cargar("mecanismos")):
             errores.append(f"{lugar}: el método {m} no está en data/mecanismos.json")
@@ -101,7 +104,7 @@ def convertir(hoja: list[dict[str, str]]) -> tuple[list[dict], list[str], list[s
 
     pendientes = sum(not f["aprobada"] for f in filas)
     if pendientes:
-        avisos.append(f"{pendientes} de {len(filas)} filas sin «si» en la columna aprobada")
+        avisos.append(f"{pendientes} de {len(filas)} filas sin «si» en aprobada o sin firma de un abogado")
 
     ids = [f["id"] for f in filas]
     errores += [f"El id {i} está repetido" for i in sorted({i for i in ids if i and ids.count(i) > 1})]

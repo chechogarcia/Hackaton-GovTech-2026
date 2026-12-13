@@ -134,24 +134,38 @@ def pedir_municipio(r: flujo.Resultado) -> str:
     )
 
 
+def mostrar_competente(nombre: str) -> None:
+    with st.container(border=True):
+        st.markdown("Autoridad competente")
+        st.subheader(f"⚖️ {nombre}")
+        st.caption("Es quien resuelve este asunto. Empieza por el paso que te mostramos.")
+
+
 def mostrar_ruta(r: flujo.Resultado) -> None:
     fila, texto = r.fila, r.explicacion or {}
     st.caption(f"Entendimos: {fila['descripcion_corta']}")
-    acuerdo = rutas.primero_acuerdo(fila)
+    acuerdo, competente = rutas.primero_acuerdo(fila), rutas.competente(fila)
+    if fila.get("apoyo"):
+        st.error(f"**Activa también: {fila['apoyo']['autoridad']}.** {fila['apoyo']['requisito_previo']}")
+    if competente and not r.riesgo:
+        mostrar_competente(competente)
     with st.container(border=True):
-        st.markdown("Primero intenta" if acuerdo else "Puedes acudir a")
+        st.markdown("Primero intenta" if acuerdo else "Empieza por" if competente else "Puedes acudir a")
         st.subheader(f"{'🤝' if acuerdo else '🚪'} {fila['autoridad']}")
         if acuerdo:
             st.markdown("Si no funciona, acude a")
             st.subheader(f"🚪 {fila['acudir_a']}")
+    if competente and r.riesgo:  # con peligro, primero la acción urgente
+        mostrar_competente(competente)
     if fila.get("prioridad") == "plazo":
         st.warning("**Puede haber un plazo corto.** Pide ayuda hoy.")
 
     st.markdown("**¿Por qué?**")
     if "por_que" in texto:
         st.write(texto["por_que"])
-    st.info(f"**Norma:** {fila['norma']}")
-    with st.expander("Leer el texto de la norma"):
+    st.info(f"**Norma:** {fila.get('fundamento') or fila['norma']}")
+    with st.expander("Ver todas las normas y leer el texto"):
+        st.caption(fila["norma"])
         st.write(fila["texto_norma"])
 
     st.markdown("**Qué hacer primero**" if acuerdo else "**Antes de ir**")

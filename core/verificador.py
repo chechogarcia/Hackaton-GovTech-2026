@@ -20,6 +20,7 @@ Esto NO es un problema:
 - usar palabras más sencillas o explicar un término;
 - decir "hoy" o "hoy mismo" al sugerir el primer paso, o sugerir pedir una cita, averiguar o
   reunir documentos para hacer lo que dice la ficha;
+- nombrar la autoridad_competente de la ficha además de la puerta por donde se empieza;
 - decir que puede ir directamente si la ficha no pide nada antes.
 
 Compara únicamente con la ficha: no uses lo que sepas de derecho ni evalúes si es correcta.

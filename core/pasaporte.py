@@ -155,7 +155,7 @@ def agregar_orientacion(pasaporte_id: str, r: Resultado) -> None:
             """insert into orientaciones (pasaporte_id, categoria, ruta_id, autoridad)
                values (%s, %s, %s, %s)""",
             (pasaporte_id, categoria, r.fila["id"] if r.fila else None,
-             r.fila["autoridad"] if r.fila else None),
+             (r.fila.get("autoridad_competente") or r.fila["autoridad"]) if r.fila else None),
         )
 
 
