@@ -12,7 +12,7 @@ from threading import Lock
 
 from fastapi import BackgroundTasks, FastAPI, Request, Response
 
-from core import config, kapso, voz
+from core import config, kapso, rutas, voz
 from core.texto import normalizar
 from whatsapp import conversacion, mensajes
 
@@ -105,6 +105,15 @@ def responder_con_voz(telefono: str, respuestas: list[str]) -> None:
         log.error("No se pudo enviar la respuesta en audio: %s", e)
 
 
+def enviar_archivo(telefono: str, archivo: mensajes.Archivo) -> None:
+    """Si el PDF no sale, se avisa y la conversación sigue."""
+    try:
+        kapso.enviar_documento(telefono, archivo.pdf, archivo.nombre, str(archivo))
+    except kapso.ErrorEnvio as e:
+        log.error("No se pudo enviar un documento: %s", e)
+        kapso.enviar(telefono, rutas.cargar("documentos")["whatsapp"]["error"])
+
+
 def procesar(telefono: str, texto: str, id_audio: str = "") -> None:
     """Nunca registra el teléfono ni el contenido del mensaje."""
     with _turnos[telefono]:
@@ -120,7 +129,10 @@ def procesar(telefono: str, texto: str, id_audio: str = "") -> None:
             respuestas = [mensajes.ERROR]
         try:
             for respuesta in respuestas:
-                kapso.enviar(telefono, respuesta, mensajes.botones(respuesta))
+                if isinstance(respuesta, mensajes.Archivo):
+                    enviar_archivo(telefono, respuesta)
+                else:
+                    kapso.enviar(telefono, respuesta, mensajes.botones(respuesta))
         except kapso.ErrorEnvio as e:
             log.error("No se pudo enviar una respuesta: %s", e)
             return

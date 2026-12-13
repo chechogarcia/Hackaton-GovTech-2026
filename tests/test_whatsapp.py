@@ -7,7 +7,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from core import db, flujo, kapso, llm, pasaporte, registro, rutas
+from core import db, documentos, flujo, kapso, llm, pasaporte, registro, rutas
 from core.config import RAIZ
 from core.interprete import Clasificacion
 from whatsapp import bot, conversacion, mensajes
@@ -64,13 +64,14 @@ def test_recorrido_completo(bot_listo):
     r = decir("2" if list(conversacion.leer(TEL)["datos"]["pregunta"]["opciones"])[1] == "si" else "1")
     assert "PRUEBA Autoridad C" in r and "Motivo." in r and "Cali" in r
     assert "SECRETO" not in repr(conversacion.leer(TEL))
+    assert "dos PDF" in r and "Estadísticas" in decir("no")
     assert "Mi pasaporte" in decir("no") and not bot_listo
     assert "Creamos tu pasaporte" in decir("SI")
     assert len(pasaporte.historial(pasaporte.buscar(TEL))) == 1
 
     decir("nuevo")
     decir("el papá no paga la cuota")
-    decir("no sé")  # también vale el texto de la opción
+    decir("no sé")  # también vale el texto de la opción; sin ruta no hay documentos
     assert "en tu pasaporte" in decir("sí")
     assert [canal for _, canal in bot_listo] == ["whatsapp"]
     assert "No se pude" not in decir("borrar mi pasaporte") and pasaporte.buscar(TEL)
@@ -251,13 +252,14 @@ def test_dice_su_localidad_y_recibe_la_sede_mas_cercana(bot_listo, monkeypatch):
     assert "Estadísticas" not in r
     assert "No encontré ese lugar" in decir("por la casa de mi tía")
     r = decir("Vivo en Suba.")
-    assert "Queda en Suba" in r and "Estadísticas" in r and "¿En qué" not in r
+    assert "Queda en Suba" in r and "dos PDF" in r and "¿En qué" not in r
     assert "Responde *SÍ* o *NO*" in decir("cualquier cosa")
+    assert "Estadísticas" in decir("no")
     assert "Mi pasaporte" in decir("no")
 
     decir("nuevo"), decir("mi vecino hace mucho ruido")
     r = decir("Saltar")
-    assert "Estadísticas" in r and "conviene" not in r
+    assert "dos PDF" in r and "conviene" not in r
 
 
 def test_entiende_como_dicen_el_lugar():
@@ -270,6 +272,98 @@ def test_entiende_como_dicen_el_lugar():
     ):
         d = conversacion._donde(texto)
         assert (d.get("municipio"), d.get("localidad")) == (municipio, localidad), texto
+
+
+@pytest.fixture
+def con_ruta(bot_listo, monkeypatch):
+    """Deja la conversación en la oferta de los documentos, con una ruta real."""
+    def _con_ruta(id_="civ_deu_005", riesgo=False, **datos):
+        reales = _rutas_reales()
+        fila = next(f for f in reales if f["id"] == id_)
+        datos = {"municipio": "Cali", **datos}
+        c = Clasificacion(fila["categoria"], fila["subcategoria"], "alta", riesgo, datos)
+        explicacion = {"por_que": "Motivo.", "antes": "Previo redactado.", "siguiente_paso": "Paso."}
+        monkeypatch.setattr(flujo, "iniciar", lambda relato: flujo.Resultado(
+            "ruta", riesgo, c, fila=fila, explicacion=explicacion))
+        monkeypatch.setattr(rutas, "rutas", lambda: reales)
+        decir("hola"), decir("sí")
+        return decir("me deben una plata hace meses")
+    return _con_ruta
+
+
+def test_envia_los_dos_documentos(con_ruta, monkeypatch):
+    escrito, original = [], documentos._limpio
+    monkeypatch.setattr(documentos, "_limpio", lambda t: escrito.append(original(t)) or escrito[-1])
+    oferta = con_ruta()
+    assert "dos PDF" in oferta and "revisa tu celular" not in oferta
+    pide = decir("sí")
+    assert mensajes.botones(pide) == ("Saltar",) and len(pide) <= kapso.LIMITE_BOTONES
+    ciudadano, entidad, sigue = conversacion.atender(TEL, "Le presté SECRETO en enero")
+    assert ciudadano.pdf.startswith(b"%PDF") and entidad.pdf.startswith(b"%PDF")
+    assert (ciudadano.nombre, entidad.nombre) == ("mis_pasos.pdf", "resumen_del_caso.pdf")
+    texto = " ".join(escrito)
+    assert "Le presté SECRETO en enero" in texto and "Previo redactado." in texto and "Cali" in texto
+    assert "Estadísticas" in sigue and "SECRETO" not in repr(conversacion.leer(TEL))
+
+
+def test_documentos_sin_hechos_y_con_riesgo(con_ruta):
+    oferta = con_ruta("fam_con_003", riesgo=True, violencia_familiar="si", ninos_en_casa="si")
+    assert "revisa tu celular" in oferta
+    r = conversacion._a_resultado(conversacion.leer(TEL)["datos"])
+    assert r.fila["apoyo"]["id"] == "fam_con_004"  # no se pierde la ruta que se activa a la vez
+    decir("sí")
+    archivos = [x for x in conversacion.atender(TEL, "Saltar") if isinstance(x, mensajes.Archivo)]
+    assert [a.nombre for a in archivos] == ["documento_1.pdf", "documento_2.pdf"]
+
+
+def test_un_peligro_en_los_hechos_muestra_primero_la_ayuda(con_ruta):
+    con_ruta(), decir("sí")
+    r = conversacion.atender(TEL, "me amenazó con matarme")
+    assert "123" in r[0] and r[1].nombre == "documento_1.pdf"
+    con_ruta(), decir("nuevo"), decir("me deben una plata hace meses"), decir("sí")
+    r = conversacion.atender(TEL, "a veces me quiero morir")
+    assert "106" in r[0] and not any(isinstance(x, mensajes.Archivo) for x in r)
+
+
+def test_si_falla_el_pdf_la_conversacion_sigue(con_ruta, monkeypatch):
+    monkeypatch.setattr(documentos, "entidad", lambda *a: 1 / 0)
+    con_ruta(), decir("sí")
+    r = decir("saltar")
+    assert "No pudimos enviar" in r and "Estadísticas" in r
+
+
+def test_el_bot_envia_el_archivo(enviados, monkeypatch):
+    archivos = []
+    monkeypatch.setattr(conversacion, "atender", lambda t, m: [
+        mensajes.Archivo("Tus pasos", b"%PDF", "a.pdf"), "sigue"])
+    monkeypatch.setattr(kapso, "enviar_documento", lambda *a: archivos.append(a))
+    publicar(evento("x"))
+    assert archivos == [(TEL, b"%PDF", "a.pdf", "Tus pasos")] and enviados == [(TEL, "sigue")]
+
+    def falla(*_):
+        raise kapso.ErrorEnvio("x")
+
+    monkeypatch.setattr(kapso, "enviar_documento", falla)
+    publicar(evento("x", id="2"))
+    assert "No pudimos enviar" in enviados[1][1] and enviados[2] == (TEL, "sigue")
+
+
+def test_kapso_sube_y_envia_el_pdf(monkeypatch):
+    pedidos = []
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"id": "m9"}
+
+    monkeypatch.setattr(kapso.requests, "post", lambda url, **k: pedidos.append((url, k)) or R())
+    monkeypatch.setenv("KAPSO_API_KEY", "PRUEBA")
+    monkeypatch.setenv("KAPSO_PHONE_NUMBER_ID", "9")
+    kapso.enviar_documento(TEL, b"%PDF", "mis_pasos.pdf", "Tus pasos")
+    assert pedidos[0][0].endswith("/9/media") and pedidos[0][1]["data"]["type"] == "application/pdf"
+    assert pedidos[1][1]["json"]["type"] == "document"
+    assert pedidos[1][1]["json"]["document"] == {"id": "m9", "filename": "mis_pasos.pdf", "caption": "Tus pasos"}
 
 
 def _rutas_reales():

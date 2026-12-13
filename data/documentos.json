@@ -15,6 +15,15 @@
     "entidad": "⬇️ Resumen del caso (para quien te atienda)",
     "error": "No pudimos preparar los documentos. Toda la información está en esta página."
   },
+  "whatsapp": {
+    "oferta": "📄 *Llévate tu caso en un documento (opcional)*\nTe puedo enviar dos PDF: uno con tus pasos, en lenguaje claro, y otro para entregarle a quien te atienda. Quedarán en este chat y en el sistema de Kapso.",
+    "riesgo": "⚠️ Si otra persona revisa tu celular, es más seguro no pedirlos. No necesitas ningún documento para pedir ayuda.",
+    "voz": "Al final te preguntamos por escrito si quieres tus documentos en PDF",
+    "hechos": "✍️ ¿Qué quieres que lea quien te atienda? Cuenta en un solo mensaje qué pasó, cuándo y qué has intentado. Lo copiaré tal cual en el documento y nosotros no lo guardamos. No escribas nombres ni números de documento.\n\nSi prefieres llenarlo a mano, escribe *SALTAR*.",
+    "ciudadano": "Tus pasos",
+    "entidad": "Resumen para quien te atienda",
+    "error": "No pudimos enviar el documento. Toda la información está en este chat."
+  },
   "ciudadano": {
     "titulo": "Tus pasos",
     "aviso": "Esto es orientación, no asesoría jurídica. Confirma la dirección y el horario antes de ir."
