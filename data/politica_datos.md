@@ -15,7 +15,7 @@ CercanIA es un servicio **gratis** que te orienta. Te dice a dónde ir, qué ped
 ### Qué datos usamos
 
 - **Lo que cuentas, escrito o con tu voz.** Para entender tu problema. **No lo guardamos.**
-- **Los documentos que descargas.** Para que los lleves a donde vas. Si agregas lo que pasó, ese texto no va a la inteligencia artificial. **No guardamos** los documentos ni se los enviamos a nadie: tú decides a quién se los muestras.
+- **Los documentos que descargas o pides por WhatsApp.** Para que los lleves a donde vas. Si agregas lo que pasó, ese texto no va a la inteligencia artificial. **No guardamos** los documentos ni se los enviamos a ninguna entidad: tú decides a quién se los muestras. Si los pides por WhatsApp, quedan en tu chat y en el sistema de Kapso.
 - **Tu municipio o localidad, si lo dices.** Para mostrarte la sede que más te conviene. Solo lo guardamos si aceptas las estadísticas; en WhatsApp, también mientras dura la conversación.
 - **El tipo de problema y tu municipio, sin saber quién eres.** Para las estadísticas, **solo si aceptas**. Los guardamos sin límite de tiempo, porque nadie puede saber que son tuyos.
 - **Tu pasaporte, solo si aceptas.** Tu número de WhatsApp, la lista de tus orientaciones y los radicados que agregues. Lo guardamos hasta que lo borres.
@@ -33,7 +33,7 @@ CercanIA es para **mayores de 18 años**. Si hablas de tus hijos, no escribas su
 - **Anthropic (Claude), en Estados Unidos.** Entiende tu problema y redacta la respuesta. Recibe lo que escribes, **completo**. Antes quitamos los teléfonos, cédulas, correos, direcciones y placas que logramos detectar.
 - **Groq, en Estados Unidos.** Convierte tu voz en texto. Recibe el audio sin ningún filtro.
 - **Google, en Estados Unidos.** Lee en voz alta nuestros textos y muestra los mapas. Recibe el texto que se lee y, si tocas «Cómo llegar», la dirección de la sede.
-- **WhatsApp y Kapso, fuera de Colombia.** Llevan los mensajes. Reciben tu número y tus mensajes. Kapso los guarda en su sistema.
+- **WhatsApp y Kapso, fuera de Colombia.** Llevan los mensajes. Reciben tu número, tus mensajes y los documentos que pidas. Kapso los guarda en su sistema.
 - **Supabase, en Estados Unidos.** Guarda las estadísticas, los pasaportes y los datos de la conversación de WhatsApp.
 - **Streamlit y Render, fuera de Colombia.** Hacen funcionar la página y el WhatsApp. Los datos pasan por sus servidores.
 - **Croma y la Rama Judicial.** Consultan el estado de tu proceso. Reciben el radicado que agregues.

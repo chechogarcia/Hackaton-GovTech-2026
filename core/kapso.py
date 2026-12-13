@@ -1,4 +1,4 @@
-"""Mensajes y audios de WhatsApp con Kapso. Lo usan el bot y el acceso al pasaporte."""
+"""Mensajes, audios y documentos de WhatsApp con Kapso. Lo usan el bot y el acceso al pasaporte."""
 from urllib.parse import quote, urlsplit
 
 import requests
@@ -75,6 +75,19 @@ def enviar_audio(telefono: str, mp3: bytes) -> None:
         files={"file": ("respuesta.mp3", mp3, "audio/mpeg")},
     )
     _mensaje(telefono, {"type": "audio", "audio": {"id": _dato(r, "id")}})
+
+
+def enviar_documento(telefono: str, pdf: bytes, nombre: str, texto: str = "") -> None:
+    if not disponible():
+        raise ErrorEnvio("Faltan los datos de Kapso")
+    r = _pedir(
+        "post",
+        f"{_base()}/{config.obtener('KAPSO_PHONE_NUMBER_ID')}/media",
+        data={"messaging_product": "whatsapp", "type": "application/pdf"},
+        files={"file": (nombre, pdf, "application/pdf")},
+    )
+    documento = {"id": _dato(r, "id"), "filename": nombre, **({"caption": texto} if texto else {})}
+    _mensaje(telefono, {"type": "document", "document": documento})
 
 
 def descargar(id_audio: str) -> bytes:

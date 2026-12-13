@@ -51,6 +51,7 @@ def test_recorrido_con_voz(canal, caplog):
     assert "https://" in ruta and "PRUEBA Autoridad C" in ruta
     assert "PRUEBA Autoridad C" in audio and "no asesoría jurídica" in audio
     assert "https://" not in audio and "*" not in audio and "SECRETO" not in audio
+    assert "dos PDF" in canal["textos"][-1] and "Estadísticas" in hablar(canal, "No.")
     assert "Mi pasaporte" in hablar(canal, "No.")
 
 

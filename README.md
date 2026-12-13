@@ -22,7 +22,7 @@ La persona escribe, o cuenta con su voz, por ejemplo: *"Mi vecino pone música h
 - qué hacer antes, qué llevar, si puede avanzar sin salir de casa y cómo llegar;
 - si necesita abogado y cómo conseguirlo gratis;
 - su siguiente paso;
-- en la web, dos documentos PDF para llevar: sus pasos en lenguaje claro y un resumen para quien la atienda.
+- dos documentos PDF para llevar, en la web y en WhatsApp: sus pasos en lenguaje claro y un resumen para quien la atienda.
 
 Si la app no tiene certeza, **no adivina**: remite a una persona. Si detecta violencia o peligro, muestra **primero** los contactos de emergencia.
 
@@ -74,14 +74,14 @@ Ningún componente de IA busca en internet. Si una explicación se rechaza, la p
 
 ## Documentos para llevar
 
-Cuando hay una ruta clara, la web ofrece dos PDF ([`core/documentos.py`](core/documentos.py)):
+Cuando hay una ruta clara, la web y el bot de WhatsApp ofrecen dos PDF ([`core/documentos.py`](core/documentos.py)):
 
 | Documento | Para quién | Qué trae |
 | --- | --- | --- |
 | Mis pasos | La persona | A dónde ir, qué decir, qué llevar y qué hacer si no funciona, en lenguaje claro |
 | Resumen del caso | Quien la atiende | Datos que dio la persona, competencia y su fundamento, normas, requisito previo y soportes |
 
-Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. Por ahora no se envían por WhatsApp ni a las entidades.
+Los arma el código con la ficha de los abogados y la explicación ya validada: no se llama a la IA otra vez. La persona puede agregar los hechos con sus palabras; ese texto no va a la IA ni se guarda. El nombre y el documento se llenan a mano. No es una remisión oficial ni prueba de conciliación. En 23 rutas, el resumen para quien atiende también compara los requisitos del trámite con lo que se sabe y lista los datos que faltan ([`data/requisitos.json`](data/requisitos.json)); lo que no se sabe dice «No consta». **Los abogados todavía deben aprobar el formato** ([`data/documentos.json`](data/documentos.json)) y los PDF lo dicen. En WhatsApp, el bot pregunta antes de enviarlos, y los archivos quedan en el chat y en Kapso. No se envían a las entidades.
 
 ## Cómo elige la sede
 
@@ -120,7 +120,7 @@ El caso que falla es *"desde que el de al lado empezó a construir se me está r
 - **En WhatsApp, los mensajes también pasan por WhatsApp y por Kapso, que los conserva en su plataforma.** Quien no quiera eso puede usar la web.
 - Hay tres consentimientos separados: el aviso de uso (obligatorio), las estadísticas anónimas (opcional) y el pasaporte (opcional). Rechazar los opcionales no impide recibir orientación.
 - Las estadísticas no guardan teléfono ni identificador, ni tienen vínculo con los pasaportes.
-- Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad.
+- Los documentos PDF se crean en memoria cuando la persona los pide. No los guardamos ni se los enviamos a ninguna entidad. Si los pide por WhatsApp, pasan por WhatsApp y por Kapso, que los conserva en su plataforma.
 - El pasaporte se puede descargar desde la web y borrar por completo, desde la web o desde WhatsApp.
 - El panel solo muestra datos agregados. Los grupos con menos de 10 casos se juntan con otros. Los funcionarios nunca ven pasaportes.
 - Cuando un caso no tiene una ruta clara, la IA sugiere de qué podría tratarse (por ejemplo, trabajo o salud). El panel lo muestra aparte, como sugerencia sin confirmar. No cambia la orientación ni los demás conteos.

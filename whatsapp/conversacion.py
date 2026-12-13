@@ -1,16 +1,16 @@
 """Conversación de WhatsApp: mismo flujo de core/, un mensaje a la vez.
 
-El estado dura 1 hora y guarda la clasificación, nunca el relato. Las preguntas opcionales
-(estadísticas y pasaporte) van después de la respuesta, para no demorarla.
+El estado dura 1 hora y guarda la clasificación, nunca el relato ni los hechos que van al PDF. Las
+preguntas opcionales (documentos, estadísticas y pasaporte) van después de la respuesta.
 """
 import re
 from dataclasses import asdict
 
 from psycopg.types.json import Json
 
-from core import db, divipola, flujo, pasaporte, registro, rutas, ubicacion
+from core import db, divipola, documentos, flujo, pasaporte, registro, rutas, ubicacion
 from core.flujo import Pregunta, Resultado
-from core.interprete import Clasificacion, hay_alerta
+from core.interprete import Clasificacion, dice_autolesion, hay_alerta
 from core.texto import normalizar
 from whatsapp import mensajes
 
@@ -54,18 +54,22 @@ def olvidar(telefono: str) -> None:
 def _a_datos(r: Resultado) -> dict:
     d = asdict(r)
     d["fila"] = r.fila["id"] if r.fila else None
-    d["explicacion"] = None
-    return d
+    return d  # la explicación sale de la fila, no del relato: se usa en el PDF
 
 
 def _a_resultado(d: dict) -> Resultado:
     fila = next((f for f in rutas.rutas() if f["id"] == d["fila"]), None)
+    if fila:
+        datos = d["clasificacion"]["datos"]
+        proteccion = rutas.de_proteccion(datos)  # puede traer otra ruta que se activa a la vez
+        fila = proteccion if proteccion and proteccion["id"] == fila["id"] else fila
+        fila = flujo.sin_topes(rutas.tras_intento(fila, datos), datos)
     return Resultado(
         **{
             **d,
             "clasificacion": Clasificacion(**d["clasificacion"]) if d["clasificacion"] else None,
             "pregunta": Pregunta(**d["pregunta"]) if d["pregunta"] else None,
-            "fila": rutas.tras_intento(fila, d["clasificacion"]["datos"]) if fila else None,
+            "fila": fila,
         }
     )
 
@@ -161,8 +165,17 @@ def _mostrar(telefono: str, r: Resultado, primera: bool = False) -> list[str]:
         guardar(telefono, "relato")
         return [*respuestas, mensajes.OTRA]
     lugar = mensajes.pedir_lugar(r)
-    guardar(telefono, "lugar" if lugar else "estadisticas", _a_datos(r))
-    return [*respuestas, lugar or mensajes.oferta("estadisticas")]
+    if lugar:
+        guardar(telefono, "lugar", _a_datos(r))
+        return [*respuestas, lugar]
+    return [*respuestas, _opcionales(telefono, r)]
+
+
+def _opcionales(telefono: str, r: Resultado) -> str:
+    """Primera pregunta opcional: los documentos si hay ruta; si no, las estadísticas."""
+    con_documentos = documentos.se_puede(r)
+    guardar(telefono, "documentos" if con_documentos else "estadisticas", _a_datos(r))
+    return mensajes.ofrecer_documentos(r) if con_documentos else mensajes.oferta("estadisticas")
 
 
 def _donde(texto: str) -> dict[str, str]:
@@ -182,8 +195,7 @@ def _donde(texto: str) -> dict[str, str]:
 def _lugar(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     """Un paso propio: las preguntas opcionales esperan a que la persona diga dónde está."""
     if orden in SALTAR:
-        guardar(telefono, "estadisticas", datos)
-        return [mensajes.oferta("estadisticas")]
+        return [_opcionales(telefono, _a_resultado(datos))]
     nuevos = _donde(texto)
     if not nuevos:
         return _repetir(texto, mensajes.LUGAR_DESCONOCIDO)
@@ -192,8 +204,34 @@ def _lugar(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
     c.update(nuevos)
     sedes = mensajes.sedes(ubicacion.lugar(r.fila), c["municipio"], c)
     falta = mensajes.pedir_lugar(r)  # dijo «Bogotá»: con la localidad se elige mejor
-    guardar(telefono, "lugar" if falta else "estadisticas", _a_datos(r))
-    return [x for x in (sedes, falta or mensajes.oferta("estadisticas")) if x]
+    if falta:
+        guardar(telefono, "lugar", _a_datos(r))
+    return [x for x in (sedes, falta or _opcionales(telefono, r)) if x]
+
+
+def _documentos(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    if orden not in SI | NO:
+        return _repetir(texto, f"{mensajes.NO_ENTENDI} {mensajes.OTRA}")
+    if orden in SI:
+        guardar(telefono, "hechos", datos)
+        return [rutas.cargar("documentos")["whatsapp"]["hechos"]]
+    guardar(telefono, "estadisticas", datos)
+    return [mensajes.oferta("estadisticas")]
+
+
+def _hechos(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
+    """Lo que escribe la persona va directo al PDF: no se guarda ni pasa por el intérprete."""
+    if orden in SI:
+        return [rutas.cargar("documentos")["whatsapp"]["hechos"]]
+    hechos = "" if orden in SALTAR else texto
+    if dice_autolesion(hechos):
+        guardar(telefono, "relato")
+        return [mensajes.autolesion(), mensajes.OTRA]
+    r = _a_resultado(datos)
+    alerta = [mensajes.emergencia()] if hechos and hay_alerta(hechos) else []
+    r.riesgo = r.riesgo or bool(alerta)
+    guardar(telefono, "estadisticas", datos)
+    return [*alerta, *mensajes.documentos_pdf(r, hechos), mensajes.oferta("estadisticas")]
 
 
 def _estadisticas(telefono: str, texto: str, orden: str, datos: dict) -> list[str]:
@@ -246,6 +284,8 @@ _PASOS = {
     "relato": _relato,
     "pregunta": _pregunta,
     "lugar": _lugar,
+    "documentos": _documentos,
+    "hechos": _hechos,
     "estadisticas": _estadisticas,
     "pasaporte": _pasaporte,
     "borrar": _borrar,
